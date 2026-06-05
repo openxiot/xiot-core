@@ -1,0 +1,63 @@
+package cn.geekcity.xiot.crypto.srp.ng;
+
+import java.math.BigInteger;
+
+class SrpNG3072 implements SrpNG {
+
+    private static final String _N =
+            "FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74"+
+                    "020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F1437"+
+                    "4FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7ED"+
+                    "EE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF05"+
+                    "98DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB"+
+                    "9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3B"+
+                    "E39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF695581718"+
+                    "3995497CEA956AE515D2261898FA051015728E5A8AAAC42DAD33170D04507A33"+
+                    "A85521ABDF1CBA64ECFB850458DBEF0A8AEA71575D060C7DB3970F85A6E1E4C7"+
+                    "ABF5AE8CDB0933D71E8C94E04A25619DCEE3D2261AD2EE6BF12FFA06D98A0864"+
+                    "D87602733EC86A64521F2B18177B200CBBE117577A615D6C770988C0BAD946E2"+
+                    "08E24FA074E5AB3143DB5BFCE0FD108E4B82D120A93AD2CAFFFFFFFFFFFFFFFF";
+    private static final int _g = 5;
+
+    /**
+     * k = H(N | g)
+     */
+    private static final String _NG_SHA512 =
+            "A9C2E2559BF0EBB53F0CBBF62282906BEDE7F2182F00678211FBD5BDE5B28503" +
+            "3A4993503B87397F9BE5EC02080FEDBC0835587AD039060879B8621E8C3659E0";
+
+    /**
+     * H(N) xor H(g)
+     */
+    private static final String _NG_SHA512_XOR =
+            "B3D63EF6AAFB2E9796DAE006FE60F20E5326FE1E1C52A5021EB21747CA33DFEA" +
+            "8FF203BD45A2544395D73D19899C174A683C9E783296DD1693EBC71CF5A53DA3";
+
+    private final BigInteger N;
+    private final BigInteger g;
+
+    SrpNG3072() {
+        N = new BigInteger(_N, 16);
+        g = BigInteger.valueOf(_g);
+    }
+
+    @Override
+    public BigInteger N() {
+        return N;
+    }
+
+    @Override
+    public BigInteger g() {
+        return g;
+    }
+
+    @Override
+    public byte[] ng_digest() {
+        return _NG_SHA512.getBytes();
+    }
+
+    @Override
+    public byte[] ng_digest_xor() {
+        return _NG_SHA512_XOR.getBytes();
+    }
+}

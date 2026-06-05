@@ -1,0 +1,13 @@
+{
+  "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+  "jdbcUrl" : "jdbc:h2:tcp://192.168.0.12/c:/h2/test;MODE=MySQL",
+  "connectionTimeout": 10000,
+  "idleTimeout" : 3000,
+  "maxLifetime": 10000,
+  "minimumIdle" : 5000,
+  "maximumPoolSize": 5,
+  "poolName": "hello",
+  "allowPoolSuspension": true,
+  "username": "xxx",
+  "password": "yyy"
+}

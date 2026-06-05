@@ -1,0 +1,24 @@
+<nz-page-header nzTitle="调试器" [nzGhost]="false">
+  <nz-breadcrumb [nzAutoGenerate]="true" nz-page-header-breadcrumb></nz-breadcrumb>
+
+  <nz-page-header-content *ngIf="device">
+    <nz-descriptions nzSize="small" [nzColumn]="3">
+      <nz-descriptions-item nzTitle="设备ID" [nzSpan]="1">{{device.did}}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="设备类型" [nzSpan]="1"><a (click)="onClickType(device.summary?.type)" target="_blank">{{device.summary?.type?.name}}</a></nz-descriptions-item>
+      <nz-descriptions-item nzTitle="设备型号" [nzSpan]="1">{{device.summary?.type?.model}}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="设备版本" [nzSpan]="1">{{device.summary?.type?.version}}</nz-descriptions-item>
+      <nz-descriptions-item nzTitle="设备展现风格" [nzSpan]="1"><nz-segmented [nzSize]="'small'" [nzOptions]="deviceDisplayOptions" [(ngModel)]="deviceDisplayStyle"></nz-segmented></nz-descriptions-item>
+      <nz-descriptions-item nzTitle="服务展示风格" [nzSpan]="1" *ngIf="deviceDisplayStyle === 0"><nz-segmented [nzSize]="'small'" [nzOptions]="serviceDisplayOptions" [(ngModel)]="serviceDisplayStyle"></nz-segmented></nz-descriptions-item>
+    </nz-descriptions>
+  </nz-page-header-content>
+</nz-page-header>
+
+<div style="padding: 20px 20px">
+  <div *ngIf="device">
+    <div [ngSwitch]="deviceDisplayStyle">
+      <debugger-slider *ngSwitchCase="0" [device]="controller.device" [style]="serviceDisplayStyle"></debugger-slider>
+      <debugger-waterfall *ngSwitchCase="1" [device]="controller.device" [style]="serviceDisplayStyle"></debugger-waterfall>
+      <debugger-tabs *ngSwitchCase="2" [device]="controller.device" [style]="serviceDisplayStyle"></debugger-tabs>
+    </div>
+  </div>
+</div>

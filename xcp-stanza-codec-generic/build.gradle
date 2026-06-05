@@ -1,0 +1,17 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_7
+    targetCompatibility = JavaVersion.VERSION_1_7
+}
+
+archivesBaseName = 'xcp-stanza-codec-generic'
+
+dependencies {
+    api project(":xiot-spec")
+    api project(":xiot-spec-codec-generic")
+    api project(":xcp-stanza")
+    api "org.json:json:${JsonVersion}"
+    testImplementation "junit:junit:${JunitVersion}"
+}

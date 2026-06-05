@@ -1,0 +1,304 @@
+{
+  "services": {
+    "proxy": {
+      "controller.manipulation": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.controller.manipulation"
+        }
+      },
+      "controller.ownership": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.controller.ownership"
+        }
+      },
+      "controller.application": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.controller.application"
+        }
+      },
+      "controller.rule": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.controller.rule"
+        }
+      },
+      "device.event": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "message.device.event"
+        }
+      },
+      "device.controlpoint": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.device.controlpoint"
+        }
+      },
+      "device.registry": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.device.registry"
+        }
+      },
+      "device.shadow": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.device.shadow"
+        }
+      },
+      "open.product": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.open.product"
+        }
+      },
+      "open.account": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.open.account"
+        }
+      },
+      "open.oauth2": {
+        "type": "eventbus",
+        "eventbus": {
+          "address": "service.open.oauth2"
+        }
+      }
+    },
+    "backend": {
+      "controller.manipulation": {
+        "proxy": {
+          "controller.ownership": null,
+          "controller.rule": null,
+          "device.controlpoint": null
+        }
+      },
+      "controller.ownership": {
+        "database": {
+          "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+          "url": "jdbc:h2:./build/test-ownership",
+          "datasourceName": "ownership",
+          "max_pool_size": 5,
+          "acquire_retry_attempts": 3
+        }
+      },
+      "controller.application": {
+        "database": {
+          "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+          "url": "jdbc:h2:./build/test-application",
+          "datasourceName": "application",
+          "max_pool_size": 5,
+          "acquire_retry_attempts": 3
+        }
+      },
+      "controller.event": {
+        "consumer": {
+          "type": "eventbus",
+          "eventbus": {
+            "address": "message.controller.event"
+          }
+        },
+        "dispatcher": {
+          "application.event": {
+            "type": "eventbus",
+            "eventbus": {
+              "address": "message.application.event"
+            }
+          },
+          "rule.event": {
+            "type": "eventbus",
+            "eventbus": {
+              "address": "message.rule.event"
+            }
+          }
+        },
+        "proxy": {
+          "controller.application": null,
+          "controller.ownership": null
+        }
+      },
+      "controller.ruleengine": {
+        "consumer": {
+          "type": "eventbus",
+          "eventbus": {
+            "address": "message.rule.event"
+          }
+        },
+        "dispatcher": {
+          "controller.event": {
+            "type": "eventbus",
+            "eventbus": {
+              "address": "message.controller.event"
+            }
+          }
+        },
+        "proxy": {
+          "controller.rule": null,
+          "controller.manipulation": null,
+          "device.shadow": null,
+          "device.registry": null,
+          "open.product": null
+        }
+      },
+      "controller.rule": {
+        "database": {
+          "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+          "url": "jdbc:h2:./build/test-rule",
+          "datasourceName": "rule",
+          "max_pool_size": 5,
+          "acquire_retry_attempts": 3
+        }
+      },
+      "device.controlpoint": {
+        "proxy": {
+          "device.shadow": null,
+          "device.registry": null
+        }
+      },
+      "device.accesspoint": {
+        "server": {
+          "ssl": {
+            "host": "xxx",
+            "port": 8088,
+            "timeout": 60
+          },
+          "keypair": {
+            "port": 8089,
+            "timeout": 60,
+            "seed": "DNoF+1aAln/zwDTGX4GRjfGsQd6/C8XC2m5ybjyQQ3E=",
+            "ltsk": "SJzNn9Xhnh8u2cW9hGUWXbDKF206/frAmzwMSDMSpmY=",
+            "ltpk": "/8meBcfecxNl7pMIO0Zxbhx70A4DSGio7C2H7VzZLB8="
+          }
+        },
+        "proxy": {
+          "device.event": null,
+          "open.product": null,
+          "device.registry": null
+        }
+      },
+      "device.event": {
+        "consumer": {
+          "type": "eventbus",
+          "eventbus": {
+            "address": "message.device.event"
+          }
+        },
+        "dispatcher": {
+          "controller.event": {
+            "type": "eventbus",
+            "eventbus": {
+              "address": "message.controller.event"
+            }
+          }
+        },
+        "proxy": {
+          "device.shadow": null
+        }
+      },
+      "device.registry": {
+        "database": {
+          "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+          "url": "jdbc:h2:./build/test-registry",
+          "datasourceName": "registry",
+          "max_pool_size": 5,
+          "acquire_retry_attempts": 3
+        }
+      },
+      "device.shadow": {
+        "database": {
+          "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+          "url": "jdbc:h2:./build/test-shadow;MODE=MySQL",
+          "datasourceName": "shadow",
+          "max_pool_size": 5,
+          "acquire_retry_attempts": 3
+        }
+      },
+      "open.product": {
+        "database": {
+          "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+          "url": "jdbc:h2:./build/test-product;MODE=MySQL",
+          "datasourceName": "product",
+          "max_pool_size": 5,
+          "acquire_retry_attempts": 3
+        }
+      },
+      "open.account": {
+        "database": {
+          "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+          "url": "jdbc:h2:./build/test-account;MODE=MySQL",
+          "datasourceName": "account",
+          "max_pool_size": 5,
+          "acquire_retry_attempts": 3
+        }
+      },
+      "open.oauth2": {
+        "database": {
+          "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+          "url": "jdbc:h2:./build/test-oauth2;MODE=MySQL",
+          "datasourceName": "oauth2",
+          "max_pool_size": 5,
+          "acquire_retry_attempts": 3
+        }
+      }
+    },
+    "web": {
+      "controller.gateway": {
+        "http": {
+          "port": 8080,
+          "proxy": {
+            "controller.application": null
+          }
+        },
+        "backend": {
+          "proxy": {
+            "controller.manipulation": null
+          }
+        }
+      },
+      "open.specification": {
+        "http": {
+          "port": 8081
+        },
+        "backend": {
+          "proxy": {
+            "open.product": null
+          }
+        }
+      },
+      "open.console": {
+        "http": {
+          "port": 8082
+        },
+        "backend": {
+          "database": {
+            "provider_class": "io.vertx.ext.jdbc.spi.impl.HikariCPDataSourceProvider",
+            "url": "jdbc:h2:./build/test/console;MODE=MySQL",
+            "datasourceName": "pool-name",
+            "max_pool_size": 5,
+            "acquire_retry_attempts": 3
+          }
+        }
+      },
+      "open.login": {
+        "http": {
+          "port": 8083
+        },
+        "backend": {
+          "jwt": {
+            "type": "secrets",
+            "secrets": {
+              "key": "this is a test key"
+            }
+          },
+          "proxy" : {
+            "open.account": null,
+            "open.oauth2": null
+          }
+        }
+      }
+    }
+  }
+}

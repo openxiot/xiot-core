@@ -1,0 +1,10 @@
+{
+  "type": "rule-triggered",
+  "payload": {
+    "appId": "xxxx",
+    "ownerId": "xxxx",
+    "userId": "zzz",
+    "ruleId": "xxx",
+    "timestamp": 1640164172915
+  }
+}

@@ -1,0 +1,7 @@
+{
+    "iq": {
+        "type": "query",
+        "method": "urn:xiot:get-config",
+        "id": "5013"
+    }
+}

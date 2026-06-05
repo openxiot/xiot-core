@@ -1,0 +1,7 @@
+{
+    "iq": {
+        "type": "result",
+        "method": "urn:xiot:add-owner",
+        "id": "5013"
+    }
+}

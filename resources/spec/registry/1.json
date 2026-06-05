@@ -1,0 +1,19 @@
+{
+    "did": "xxx",
+    "summary": {
+        "type": "urn:homekit-spec:device:bridge:00000002:yingtuo:hhh:1",
+        "online": false,
+        "parentId": "fff",
+        "cloudId": "xxx",
+        "lastOffline": 1728009538719,
+        "lastOnline": 1728009538719
+    },
+    "accessKey": "xxx",
+    "accessPoint": {
+        "type": "eventbus",
+        "eventbus": {
+            "address": "xxxxx"
+        }
+    },
+    "accessProtocol": "xcp"
+}

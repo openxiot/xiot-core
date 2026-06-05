@@ -1,0 +1,3 @@
+IF (@clock == "* 23 12" && @day == "* * ?") THEN
+    a.1.2 => true;
+ENDIF

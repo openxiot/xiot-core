@@ -1,0 +1,10 @@
+{
+    "type": "space-removed",
+    "payload": {
+        "appId": "xxxx",
+        "ownerId": "xxxx",
+        "userId": "zzz",
+        "spaceId": "xxx",
+        "timestamp": 1640164172915
+    }
+}

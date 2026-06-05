@@ -1,0 +1,11 @@
+<nz-tabset nzSize="small">
+  <nz-tab nzTitle="属性({{service.properties.size}})" *ngIf="service.properties.size > 0">
+    <debugger-properties-controller [did]="did" [service]="service"></debugger-properties-controller>
+  </nz-tab>
+  <nz-tab nzTitle="方法({{service.actions.size}})" *ngIf="service.actions.size > 0">
+    <debugger-actions-controller [did]="did" [service]="service"></debugger-actions-controller>
+  </nz-tab>
+  <nz-tab nzTitle="事件({{service.events.size}})" *ngIf="service.events.size > 0">
+    <debugger-events-controller [did]="did" [service]="service"></debugger-events-controller>
+  </nz-tab>
+</nz-tabset>

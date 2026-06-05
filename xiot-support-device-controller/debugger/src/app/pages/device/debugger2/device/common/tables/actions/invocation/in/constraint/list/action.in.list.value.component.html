@@ -1,0 +1,10 @@
+<nz-select
+  style="width: 100%"
+  nzPlaceHolder="请选择"
+  [(ngModel)]="value"
+  (ngModelChange)="onValueChanged($event)"
+>
+  <div *ngFor="let v of property?.valueList()?.values">
+    <nz-option nzValue="{{ v.value.rawValue() }}" nzLabel="{{ v.value.rawValue() }} {{ v.description.get('zh-CN') }} "></nz-option>
+  </div>
+</nz-select>

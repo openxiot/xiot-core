@@ -1,0 +1,10 @@
+{
+    "iq": {
+        "type": "result",
+        "method": "urn:xiot:get-config",
+        "id": "5013",
+        "content": {
+            "config": "abcdef1234567890"
+        }
+    }
+}

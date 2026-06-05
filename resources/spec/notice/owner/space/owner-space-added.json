@@ -1,0 +1,17 @@
+{
+  "type": "space-added",
+  "payload": {
+    "appId": "xxxx",
+    "ownerId": "xxxx",
+    "userId": "zzz",
+    "space": {
+      "id": "xx",
+      "name": "次卧",
+      "rootId": "aaa",
+      "parentId": "bbb",
+      "index": 0
+
+    },
+    "timestamp": 1640164172915
+  }
+}

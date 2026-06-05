@@ -1,0 +1,39 @@
+<span *ngIf="property?.hasConstraintValue(); else noConstraintValue">
+  <span *ngIf="property?.hasValueList()">
+    <action-out-list-value [property]="property" [value]="values"></action-out-list-value>
+  </span>
+
+  <span *ngIf="property?.hasValueRange()">
+    <span *ngIf="property?.formatNumber(); else hexValueRange">
+      <action-out-range-value [property]="property" [value]="values"></action-out-range-value>
+    </span>
+  </span>
+</span>
+
+<ng-template #noConstraintValue>
+  <span *ngIf="property?.formatBoolean()">
+      <action-out-boolean-value [property]="property" [value]="values"></action-out-boolean-value>
+  </span>
+
+  <span *ngIf="property?.formatNumber()" [ngSwitch]="property?.format">
+    <action-out-int8-value *ngSwitchCase="'int8'" [property]="property" [value]="values"></action-out-int8-value>
+    <action-out-int16-value *ngSwitchCase="'int16'" [property]="property" [value]="values"></action-out-int16-value>
+    <action-out-int32-value *ngSwitchCase="'int32'" [property]="property" [value]="values"></action-out-int32-value>
+    <action-out-uint8-value *ngSwitchCase="'uint8'" [property]="property" [value]="values"></action-out-uint8-value>
+    <action-out-uint16-value *ngSwitchCase="'uint16'" [property]="property" [value]="values"></action-out-uint16-value>
+    <action-out-uint32-value *ngSwitchCase="'uint32'" [property]="property" [value]="values"></action-out-uint32-value>
+    <action-out-float-value *ngSwitchCase="'float'" [property]="property" [value]="values"></action-out-float-value>
+  </span>
+
+  <span *ngIf="property?.formatCombination()">
+    <action-out-combination-value [service]="service" [argument]="argument" [property]="property" [value]="values"></action-out-combination-value>
+  </span>
+
+  <span *ngIf="property?.formatString()">
+    <action-out-string-value [property]="property" [value]="values"></action-out-string-value>
+  </span>
+</ng-template>
+
+<ng-template #hexValueRange>
+  <action-out-string-value [property]="property" [value]="values"></action-out-string-value>
+</ng-template>

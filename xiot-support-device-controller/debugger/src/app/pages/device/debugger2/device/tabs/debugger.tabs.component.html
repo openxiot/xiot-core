@@ -1,0 +1,25 @@
+<div *ngIf="device">
+  <nz-card nzSize="small">
+    <nz-tabset nzSize="small">
+      @for (s of device.getServiceControllers(); track s) {
+        <nz-tab [nzTitle]="title">
+          <div *ngIf="s.properties.size > 0">
+            <debugger-properties-controller [did]="device.did" [service]="s"></debugger-properties-controller>
+          </div>
+
+          <div style="padding-top: 8px" *ngIf="s.actions.size > 0">
+            <debugger-actions-controller [did]="device.did" [service]="s"></debugger-actions-controller>
+          </div>
+
+          <div style="padding-top: 8px" *ngIf="s.events.size > 0">
+            <debugger-events-controller [did]="device.did" [service]="s"></debugger-events-controller>
+          </div>
+        </nz-tab>
+        <ng-template #title>
+          <nz-tag [nzColor]="'blue'">{{ s.iid }}</nz-tag>
+          <span>{{ s.description.get('zh-CN') }}</span>
+        </ng-template>
+      }
+    </nz-tabset>
+  </nz-card>
+</div>

@@ -1,0 +1,66 @@
+package cn.geekcity.xiot.spec.codec.fastjson.notice;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import cn.geekcity.xiot.spec.codec.fastjson.util.FileUtil;
+import cn.geekcity.xiot.spec.notice.device.DeviceNotice;
+import org.junit.Test;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+
+import static org.junit.Assert.fail;
+
+public class DeviceNoticeCodecTest {
+
+    @Test
+    public void test() throws URISyntaxException, IOException {
+        decode("/notice/device");
+    }
+
+    private void decode(String resource) throws URISyntaxException, IOException {
+        System.out.println("folder: " + resource);
+
+        File file = FileUtil.getFile(resource);
+        if (file.isFile()) {
+            throw new IllegalArgumentException("invalid folder: " + resource);
+        }
+
+        File[] list = file.listFiles();
+        if (list != null) {
+            for (File f : list) {
+                decode(f);
+            }
+        }
+    }
+    
+    private void decode(File file) throws IOException {
+        System.out.println("check: " + file.getAbsolutePath());
+
+        if (file.isDirectory()) {
+            return;
+        }
+
+        JSONObject object = JSON.parseObject(new String(Files.readAllBytes(file.toPath())));
+        String type = object.getString("type");
+        JSONObject payload = object.getJSONObject("payload");
+
+        DeviceNoticeCodec codec = new DeviceNoticeCodec();
+        DeviceNotice notice = codec.decode(type, payload);
+        JSONObject newPayload = codec.encode(notice);
+
+        if (! payload.equals(newPayload)) {
+            String s1 = payload.toString();
+            String s2 = newPayload.toString();
+
+            if (! s1.equals(s2)) {
+                System.out.println("    check failed: " + file.getAbsolutePath());
+                System.out.println("    old => " + s1);
+                System.out.println("    new => " + s2);
+                fail();
+            }
+        }
+    }
+}

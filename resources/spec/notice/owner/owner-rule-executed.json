@@ -1,0 +1,40 @@
+{
+  "type": "rule-executed",
+  "payload": {
+    "appId": "xxxx",
+    "ownerId": "xxxx",
+    "userId": "zzz",
+    "ruleId": "xxx",
+    "status": 0,
+    "description": "OK",
+    "operations": [
+      {
+        "operation": "aaa.3.4 => true;",
+        "status": 0
+      },
+      {
+        "operation": "bbb.3.3 => false;",
+        "status": 0
+      },
+      {
+        "operation": "aaa.3.1 => 1;",
+        "status": -1,
+        "description": "xxxxx"
+      },
+      {
+        "operation": "aaa.3.2 => 12;",
+        "status": 1,
+        "description": "xxxxx"
+      },
+      {
+        "operation": "aaa.3.5 => \"white\";",
+        "status": 0
+      },
+      {
+        "operation": "@rule1;",
+        "status": 0
+      }
+    ],
+    "timestamp": 1640164172915
+  }
+}

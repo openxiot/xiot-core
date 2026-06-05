@@ -1,0 +1,21 @@
+{
+    "did": "xxx",
+    "summary": {
+        "type": "urn:homekit-spec:device:other:00000001:applefans:fakebulb:1",
+        "online": false,
+        "cloudId": "xxx",
+        "members": [
+            "abc"
+        ],
+        "lastOffline": 1728009538719,
+        "lastOnline": 1728009538719
+    },
+    "accessKey": "xxx",
+    "accessPoint": {
+        "type": "eventbus",
+        "eventbus": {
+            "address": "xxxxx"
+        }
+    },
+    "accessProtocol": "xcp+ssl"
+}

@@ -1,0 +1,20 @@
+{
+    "appId": "xxxx",
+    "name": "hello",
+    "organization": "test",
+    "authorization": {
+        "type": "eventbus",
+        "eventbus": {
+            "address": "aaa"
+        }
+    },
+    "event": {
+        "type": "eventbus",
+        "eventbus": {
+            "address": "bbb"
+        }
+    },
+    "createBy": "55",
+    "updateAt": 1,
+    "createAt": 2
+}

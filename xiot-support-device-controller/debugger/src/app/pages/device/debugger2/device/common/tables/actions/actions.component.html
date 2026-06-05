@@ -1,0 +1,56 @@
+<div *ngIf="service" style="width: 100%;">
+  <nz-table
+    style="width: 100%"
+    #actionTable
+    *ngIf="service.actions.size > 0"
+    [nzData]="service.getActionControllers()"
+    [nzSize]="'small'"
+    [nzPageSize]="30"
+    [nzHideOnSinglePage]="true"
+    [nzWidthConfig]="['300px', '300px', '250px', '200px']"
+    [nzBordered]="true"
+  >
+    <thead>
+      <tr>
+        <th>
+          <nz-space>
+            <span *nzSpaceItem nz-icon nzType="thunderbolt" nzTheme="outline"></span>
+            <span *nzSpaceItem>方法</span>
+          </nz-space>
+        </th>
+        <th>参数</th>
+        <th>返回值</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+    <ng-template ngFor let-p [ngForOf]="actionTable.data">
+      <tr>
+        <td>
+          <nz-tag [nzColor]="'blue'">{{ p.iid }}</nz-tag>
+          {{ p.description.get('zh-CN') }}
+        </td>
+        <td>
+          <span *ngFor="let arg of p.getArgumentsIn()">
+            <span nz-tooltip nzTooltipTitle="最少{{arg.minRepeat}}个，最多{{arg.maxRepeat}}个">
+              <nz-tag>{{ getProperty(arg.piid)?.description!.get('zh-CN') }}</nz-tag>
+            </span>
+          </span>
+        </td>
+        <td>
+          <span *ngFor="let arg of p.getArgumentsOut()">
+            <span nz-tooltip nzTooltipTitle="最少{{arg.minRepeat}}个，最多{{arg.maxRepeat}}个">
+              <nz-tag>{{ getProperty(arg.piid)?.description!.get('zh-CN') }}</nz-tag>
+            </span>
+          </span>
+        </td>
+        <td>
+          <a (click)="doInvocation(p)">调用方法</a>
+<!--          <button nz-button nzType="dashed" (click)="doInvocation(p)">调用方法</button>-->
+        </td>
+      </tr>
+    </ng-template>
+    </tbody>
+  </nz-table>
+</div>
+

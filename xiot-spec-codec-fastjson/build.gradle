@@ -1,0 +1,15 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'xiot-spec-codec-fastjson'
+
+dependencies {
+    api project(':xiot-spec')
+    api "com.alibaba:fastjson:${FastJsonVersion}"
+    testImplementation "junit:junit:${JunitVersion}"
+}

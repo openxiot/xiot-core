@@ -1,0 +1,9 @@
+apply plugin: 'java'
+apply from: '../deploy.gradle'
+
+sourceCompatibility = 1.7
+archivesBaseName = 'xiot-zcl'
+
+dependencies {
+    testCompile "junit:junit:${JunitVersion}"
+}

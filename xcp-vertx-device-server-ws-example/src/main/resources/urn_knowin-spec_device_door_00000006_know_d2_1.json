@@ -1,0 +1,413 @@
+{
+  "type": "urn:knowin-spec:device:door:00000006:know:d2:1",
+  "description": {
+    "en-US": "Smart Door",
+    "zh-TW": "智能門",
+    "zh-CN": "智能门"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:knowin-spec:service:device-information:00000002:know:d2:1",
+      "description": {
+        "en-US": "Device Information",
+        "zh-TW": "設備信息",
+        "zh-CN": "设备信息"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:knowin-spec:property:manufacturer:00000003:know:d2:1",
+          "description": {
+            "en-US": "Manufacturer",
+            "zh-TW": "製造商",
+            "zh-CN": "制造商"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:knowin-spec:property:model:00000004:know:d2:1",
+          "description": {
+            "en-US": "Model",
+            "zh-TW": "型號",
+            "zh-CN": "型号"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:knowin-spec:property:serial-number:00000005:know:d2:1",
+          "description": {
+            "en-US": "Serial Number",
+            "zh-TW": "序列號",
+            "zh-CN": "序列号"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:knowin-spec:property:firmware-revision:00000006:know:d2:1",
+          "description": {
+            "en-US": "Firmware Revision",
+            "zh-TW": "固件版本",
+            "zh-CN": "固件版本"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:knowin-spec:property:name:00000017:know:d2:1",
+          "description": {
+            "en-US": "name",
+            "zh-TW": "名稱",
+            "zh-CN": "名称"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:knowin-spec:property:identify:0000001a:know:d2:1",
+          "description": {
+            "en-US": "Identify",
+            "zh-TW": "辨認",
+            "zh-CN": "辨认"
+          },
+          "format": "bool",
+          "access": [
+            "write"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 2,
+      "type": "urn:knowin-spec:service:switch:0000000a:know:d2:1",
+      "description": {
+        "en-US": "Switch",
+        "zh-TW": "開關",
+        "zh-CN": "开关"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:knowin-spec:property:on:00000014:know:d2:1",
+          "description": {
+            "en-US": "On",
+            "zh-TW": "開關",
+            "zh-CN": "开关"
+          },
+          "format": "bool",
+          "access": [
+            "write",
+            "notify"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:knowin-spec:service:rtc:0000000b:know:d2:1",
+      "description": {
+        "en-US": "Real Time Communication",
+        "zh-TW": "實時音視頻通信",
+        "zh-CN": "实时音视频通信"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:knowin-spec:property:channel-id:0000001b:know:d2:1",
+          "description": {
+            "en-US": "Channel ID",
+            "zh-TW": "頻道ID",
+            "zh-CN": "频道ID"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:knowin-spec:property:accepted:0000001c:know:d2:1",
+          "description": {
+            "en-US": "Accepted",
+            "zh-TW": "接受",
+            "zh-CN": "接受"
+          },
+          "format": "bool",
+          "access": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:knowin-spec:property:mute:0000001d:know:d2:1",
+          "description": {
+            "en-US": "Mute",
+            "zh-TW": "靜音",
+            "zh-CN": "静音"
+          },
+          "format": "bool",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:knowin-spec:property:controller-id:0000001e:know:d2:1",
+          "description": {
+            "en-US": "Controller ID ",
+            "zh-TW": "控制端ID",
+            "zh-CN": "控制端ID"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 5,
+          "type": "urn:knowin-spec:property:router-mac:00000026:know:d2:1",
+          "description": {
+            "en-US": "Router MAC",
+            "zh-TW": "路由器MAC地址",
+            "zh-CN": "路由器MAC地址"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 6,
+          "type": "urn:knowin-spec:property:ip:00000027:know:d2:1",
+          "description": {
+            "en-US": "IP",
+            "zh-TW": "IP地址",
+            "zh-CN": "IP地址"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 8,
+          "type": "urn:knowin-spec:property:sip-id:00000029:know:d2:1",
+          "description": {
+            "en-US": "SIP ID",
+            "zh-TW": "SIP ID",
+            "zh-CN": "SIP ID"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 9,
+          "type": "urn:knowin-spec:property:sip-server:0000002a:know:d2:1",
+          "description": {
+            "en-US": "SIP Server",
+            "zh-TW": "SIP服務器",
+            "zh-CN": "SIP服务器"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 10,
+          "type": "urn:knowin-spec:property:rtc-type:00000028:know:d2:1",
+          "description": {
+            "en-US": "RTC Type",
+            "zh-TW": "實時通信類型",
+            "zh-CN": "实时通信类型"
+          },
+          "format": "uint8",
+          "access": [],
+          "value-list": [
+            {
+              "value": 0,
+              "description": "sip"
+            },
+            {
+              "value": 1,
+              "description": "agora-rtc"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:knowin-spec:action:call:00000003:know:d2:1",
+          "description": {
+            "en-US": "Call",
+            "zh-TW": "呼叫",
+            "zh-CN": "呼叫"
+          },
+          "in": [
+            {
+              "piid": 5,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 6,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": [
+            {
+              "piid": 1,
+              "repeat": [
+                0,
+                1
+              ]
+            },
+            {
+              "piid": 2,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 8,
+              "repeat": [
+                0,
+                1
+              ]
+            },
+            {
+              "piid": 9,
+              "repeat": [
+                0,
+                1
+              ]
+            },
+            {
+              "piid": 10,
+              "repeat": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:knowin-spec:action:accept:00000004:know:d2:1",
+          "description": {
+            "en-US": "Accept",
+            "zh-TW": "接聽",
+            "zh-CN": "接听"
+          },
+          "in": [
+            {
+              "piid": 4,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:knowin-spec:action:decline:00000005:know:d2:1",
+          "description": {
+            "en-US": "Decline",
+            "zh-TW": "拒絕",
+            "zh-CN": "拒绝"
+          },
+          "in": [
+            {
+              "piid": 4,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:knowin-spec:event:channel-joined:00000002:know:d2:1",
+          "description": {
+            "en-US": "Channel Joined",
+            "zh-TW": "加入頻道",
+            "zh-CN": "加入频道"
+          },
+          "arguments": [
+            {
+              "piid": 1,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:knowin-spec:event:channel-exited:00000003:know:d2:1",
+          "description": {
+            "en-US": "Channel Exited",
+            "zh-TW": "退出頻道",
+            "zh-CN": "退出频道"
+          },
+          "arguments": [
+            {
+              "piid": 1,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:knowin-spec:event:doorbell-pressed:00000004:know:d2:1",
+          "description": {
+            "en-US": "Doorbell Pressed",
+            "zh-TW": "門鈴被按下",
+            "zh-CN": "门铃被按下"
+          }
+        },
+        {
+          "iid": 4,
+          "type": "urn:knowin-spec:event:answered:00000005:know:d2:1",
+          "description": {
+            "en-US": "Answered",
+            "zh-TW": "已接聽",
+            "zh-CN": "已接听"
+          },
+          "arguments": [
+            {
+              "piid": 4,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

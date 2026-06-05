@@ -1,0 +1,15 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_7
+    targetCompatibility = JavaVersion.VERSION_1_7
+}
+
+archivesBaseName = 'xiot-spec'
+
+dependencies {
+    implementation "org.slf4j:slf4j-api:${Slf4jVersion}"
+    testImplementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
+    testImplementation "junit:junit:${JunitVersion}"
+}

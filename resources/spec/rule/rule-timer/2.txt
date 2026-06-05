@@ -1,0 +1,3 @@
+IF (b.2.1 == true) AND (@between == "08:00 - 20:00" && @someday == "holiday") THEN
+    a.1.2 => false;
+ENDIF

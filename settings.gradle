@@ -1,0 +1,55 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'xiot-core'
+
+include 'resty'
+include 'resty-example'
+include 'resty-example-https'
+
+include 'https'
+include 'https-example'
+
+include 'xcp-stanza'
+include 'xcp-stanza-codec-generic'
+include 'xcp-stanza-codec-vertx'
+
+include 'xcp-common-authentication'
+include 'xcp-netty'
+include 'xcp-netty-controller-client-example'
+include 'xcp-netty-device-client-ws-example'
+include 'xcp-vertx'
+include 'xcp-vertx-controller-client-example'
+include 'xcp-vertx-controller-server-example'
+include 'xcp-vertx-device-client-mqtts-example'
+include 'xcp-vertx-device-client-ws-example'
+include 'xcp-vertx-device-client-wss-example'
+include 'xcp-vertx-device-server-ws-example'
+include 'xcp-vertx-device-server-wss-example'
+include 'xcp-vertx-device-server-mqtts-example'
+include 'xcp-vertx-event-client-example'
+include 'xcp-vertx-keypair-generator'
+
+include 'xiot-spec'
+include 'xiot-spec-codec-generic'
+include 'xiot-spec-codec-vertx'
+
+include 'xiot-support-code-generator-common'
+include 'xiot-support-code-generator-java'
+include 'xiot-support-code-generator-python'
+include 'xiot-support-codegen-ts-plugin'
+include 'xiot-support-codegen-vertx'
+include 'xiot-support-codegen-vertx-plugin'
+include 'xiot-support-crypto-jdk7'
+include 'xiot-support-crypto-jdk8'
+include 'xiot-support-device-connection'
+include 'xiot-support-device-controller'
+include 'xiot-support-vertx-database'
+include 'xiot-support-vertx-utils'
+
+include 'http-client-example'
+include 'http-server-example'

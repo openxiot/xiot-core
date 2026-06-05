@@ -1,0 +1,19 @@
+{
+  "type": "rule-changed",
+  "payload": {
+    "appId": "xxxx",
+    "ownerId": "xxxx",
+    "userId": "zzz",
+    "rule": {
+      "id": "xxx",
+      "name": "xxx",
+      "description": "xxx",
+      "format": "rdl",
+      "content": "aaa.3.4 => true;",
+      "actuator": "aaa",
+      "createAt": 12342424,
+      "updateAt": 12345678
+    },
+    "timestamp": 1640164172915
+  }
+}

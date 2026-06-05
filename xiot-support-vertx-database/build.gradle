@@ -1,0 +1,23 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'xiot-support-vertx-database'
+
+dependencies {
+    implementation project(":xiot-spec")
+    implementation project(":xiot-spec-codec-vertx")
+    implementation project(":xiot-support-vertx-utils")
+
+    implementation "io.vertx:vertx-core:${VertxVersion}"
+    implementation "io.vertx:vertx-jdbc-client:${VertxVersion}"
+    implementation "com.h2database:h2:${H2Version}"
+
+    testImplementation "junit:junit:${JunitVersion}"
+    testImplementation "io.vertx:vertx-unit:${VertxVersion}"
+    testImplementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "rule3",
+  "name": "定时",
+  "description": "timer",
+  "format": "json",
+  "content": {
+    "trigger": {
+      "conditions": [
+        {
+          "type": "external",
+          "id": "@clock",
+          "operator": "==",
+          "value": "* 23 12"
+        },
+        {
+          "type": "property-changed",
+          "pid": "aaa.1.2",
+          "operator": "==",
+          "value": 30
+        }
+      ],
+      "operator": "||"
+    },
+    "constraint": {
+      "conditions": [
+        {
+          "type": "external",
+          "id": "@between",
+          "operator": "==",
+          "value": "00:00 - 23:59"
+        },
+        {
+          "type": "external",
+          "id": "@someday",
+          "operator": "==",
+          "value": "holiday"
+        }
+      ],
+      "operator": "&&"
+    },
+    "operations": [
+      {
+        "type": "set-property",
+        "pid": "aaa.3.4",
+        "value": true
+      }
+    ]
+  },
+  "createAt": 12345678,
+  "updateAt": 123456789,
+  "enabled": true,
+  "appId": "xxx",
+  "ownerId": "yyy"
+}

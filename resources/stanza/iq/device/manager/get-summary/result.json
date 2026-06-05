@@ -1,0 +1,18 @@
+{
+    "iq": {
+        "type": "result",
+        "method": "urn:xiot:get-summary",
+        "id": "5013",
+        "content": {
+            "summary": {
+                "type": "urn:k-spec:device:light:00001111:a:b:1",
+                "online": true,
+                "parentId": "ccc",
+                "members": ["aaa"],
+                "protocol": "zigbee",
+                "lastOnline": 1728008841961,
+                "lastOffline": 1728008841961
+            }
+        }
+    }
+}

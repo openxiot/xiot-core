@@ -1,0 +1,63 @@
+<div *ngIf="service" style="width: 100%">
+  <nz-table
+    style="width: 100%"
+    #propertyTable
+    *ngIf="service.properties.size > 0"
+    [nzData]="service.getPropertyControllers()"
+    [nzSize]="'small'"
+    [nzPageSize]="30"
+    [nzHideOnSinglePage]="true"
+    [nzWidthConfig]="['300px', '300px', '100px', '150px', '200px']"
+    [nzBordered]="true"
+  >
+    <thead>
+      <tr>
+        <th>
+          <nz-space>
+            <span *nzSpaceItem nz-icon nzType="setting" nzTheme="outline"></span>
+            <span *nzSpaceItem>属性</span>
+          </nz-space>
+        </th>
+        <th>值</th>
+        <th>格式</th>
+        <th>访问方式</th>
+        <th>操作</th>
+<!--        <th>操作结果</th>-->
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of propertyTable.data; track p) {
+        <tr>
+          <td>
+            <nz-tag [nzColor]="'blue'">{{ p.iid }}</nz-tag>
+            {{ p.description.get('zh-CN') }}
+          </td>
+          <td>
+            <debugger-property-value [service]="service" [property]="p"></debugger-property-value>
+          </td>
+          <td>
+            {{ p.format.toString() }}
+          </td>
+          <td>
+            <nz-tag [nzColor]="'red'" *ngIf="p.access.isWritable">可写</nz-tag>
+            <nz-tag [nzColor]="'blue'" *ngIf="p.access.isReadable">可读</nz-tag>
+            <nz-tag [nzColor]="'green'" *ngIf="p.access.isNotifiable">可通知</nz-tag>
+          </td>
+          <td>
+            <a (click)="setProperty(p)" *ngIf="p.access.isWritable">写入</a>
+            <nz-divider nzType="vertical" *ngIf="p.access.isWritable && p.access.isReadable"></nz-divider>
+            <a (click)="getProperty(p)" *ngIf="p.access.isReadable">读取</a>
+          </td>
+          <!--        <td>-->
+          <!--          <span *ngIf="p._result.available" [ngSwitch]="p._result.status">-->
+          <!--            <span *ngSwitchCase='0' style="color: blue">成功</span>-->
+          <!--            <span *ngSwitchDefault style="color: red" nz-popover nzPopoverTitle="描述" nzPopoverContent="{{ p._result.description }}">-->
+          <!--              错误：{{ p._result.status }}-->
+          <!--            </span>-->
+          <!--          </span>-->
+          <!--        </td>-->
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</div>

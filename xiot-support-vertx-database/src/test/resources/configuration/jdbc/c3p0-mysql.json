@@ -1,0 +1,8 @@
+{
+  "url" : "jdbc:mysql://localhost:3306/zzz",
+  "datasourceName" : "pool-name",
+  "username": "xxx",
+  "password": "yyy",
+  "max_pool_size" : 5,
+  "acquire_retry_attempts" : 3
+}

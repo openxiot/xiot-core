@@ -1,0 +1,10 @@
+{
+    "type": "ownership-disclaimed",
+    "payload": {
+        "appId": "xxxx",
+        "ownerId": "xxxx",
+        "userId": "zzz",
+        "did": "xxx",
+        "timestamp": 1640164172915
+    }
+}

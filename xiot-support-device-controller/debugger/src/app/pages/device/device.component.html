@@ -1,0 +1,23 @@
+<nz-spin [nzSpinning]="loading">
+  <div nz-row [nzGutter]="8">
+    <div nz-col [nzSpan]="6" *ngFor="let device of devices">
+      <nz-card
+        nzTitle="{{ device.did }}"
+        [nzBordered]="true"
+        [nzHoverable]="true"
+        [nzExtra]="deviceOnline"
+      >
+          <a routerLink="/device/debugger2/{{ device.did }}">
+              <span nz-icon nzType="bulb" nzTheme="outline" style="font-size: 64px;" class="center-horizontal"></span>
+          </a>
+      </nz-card>
+
+      <ng-template #deviceOnline>
+        <div [ngSwitch]="device.summary?.online">
+          <nz-tag [nzColor]="'blue'" *ngSwitchCase="true">在线</nz-tag>
+          <nz-tag [nzColor]="'red'" *ngSwitchCase="false">离线</nz-tag>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</nz-spin>

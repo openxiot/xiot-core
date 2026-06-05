@@ -1,0 +1,7 @@
+{
+    "iq": {
+        "type": "result",
+        "method": "urn:xiot:set-user-event-filter",
+        "id": "5013"
+    }
+}

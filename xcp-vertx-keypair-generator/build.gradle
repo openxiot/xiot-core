@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'application'
+    id "com.github.johnrengelman.shadow" version "7.1.2"
+    id 'org.graalvm.buildtools.native' version '0.9.19'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    implementation project(":xiot-support-crypto-jdk7")
+}
+
+application {
+    mainClass = 'cn.geekcity.xiot.xcp.crypto.examples.XcpKeyPairGenerator'
+}
+
+shadowJar {
+    archiveClassifier = 'fat'
+    manifest {
+        attributes 'Main-Class': 'cn.geekcity.xiot.xcp.crypto.examples.XcpKeyPairGenerator'
+    }
+}
+
+graalvmNative {
+    binaries.all {
+        resources.autodetect()
+    }
+    toolchainDetection = false
+
+    binaries {
+        main {
+            javaLauncher = javaToolchains.launcherFor {
+                languageVersion = JavaLanguageVersion.of(8)
+                vendor = JvmVendorSpec.matching("GraalVM Community")
+            }
+        }
+    }
+}

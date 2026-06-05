@@ -1,0 +1,16 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_7
+    targetCompatibility = JavaVersion.VERSION_1_7
+}
+
+archivesBaseName = 'xiot-support-crypto-jdk8'
+
+dependencies {
+    api "org.bouncycastle:bcprov-jdk18on:${BcprovJdk18onVersion}"
+    api "net.vrallev.ecc:ecc-25519-java:${Ecc25519javaVersion}"
+    testImplementation "io.vertx:vertx-core:${VertxVersion}"
+    testImplementation "junit:junit:${JunitVersion}"
+}

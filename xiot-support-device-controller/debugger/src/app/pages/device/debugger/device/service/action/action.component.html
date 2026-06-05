@@ -1,0 +1,17 @@
+<div nz-row [nzGutter]="16">
+  <div nz-col [nzSpan]="12" *ngIf="action.in.size > 0">
+    <nz-card nzTitle="参数">
+      <div *ngFor="let argument of action.getArgumentsIn()">
+        <debugger-argument-controller style="width: 100%" [service]="service" [argument]="argument" [init]="false"></debugger-argument-controller>
+      </div>
+    </nz-card>
+  </div>
+
+  <div nz-col [nzSpan]="12" *ngIf="action.out.size > 0">
+    <nz-card nzTitle="结果">
+      <div *ngFor="let argument of action.getArgumentsOut()">
+        <debugger-argument-controller style="width: 100%" [service]="service" [argument]="argument" [init]="true"></debugger-argument-controller>
+      </div>
+    </nz-card>
+  </div>
+</div>

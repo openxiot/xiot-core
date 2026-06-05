@@ -1,0 +1,109 @@
+<div *ngIf="data.action.in.size > 0">
+<!--  <nz-descriptions nzBordered [nzSize]="'small'" nzLayout="horizontal" [nzColumn]="1" class="fixed-label">-->
+<!--    <nz-descriptions-item *ngFor="let arg of data.action.getArgumentsIn()" [nzTitle]="getArgumentName(arg)">-->
+<!--      <nz-row [nzGutter]="[8, 8]">-->
+<!--        @for (value of argValues.get(arg.piid); track value) {-->
+<!--          <nz-col nzSpan="22">-->
+<!--            <action-in-value [service]="data.service" [argument]="arg" (valueChange)="onValueChanged(arg, value, $event)"></action-in-value>-->
+<!--          </nz-col>-->
+
+<!--          <nz-col nzSpan="1" *ngIf="value.removable">-->
+<!--            <button nz-button nzType="primary" nzDanger nzShape="circle" (click)="removeValue(arg.piid, value)">-->
+<!--              <span nz-icon nzType="delete" nzTheme="outline"></span>-->
+<!--            </button>-->
+<!--          </nz-col>-->
+<!--        }-->
+<!--        <nz-col nzSpan="22" *ngIf="argValues.get(arg.piid)!.length < arg.maxRepeat">-->
+<!--          <button nz-button nzType="dashed" style="width: 100%" (click)="addValue(arg)">-->
+<!--            <span nz-icon nzType="plus" nzTheme="outline"></span>-->
+<!--          </button>-->
+<!--        </nz-col>-->
+<!--      </nz-row>-->
+<!--    </nz-descriptions-item>-->
+<!--  </nz-descriptions>-->
+
+  <nz-table
+    #inTable
+    nzBordered
+    [nzShowPagination]="'false'"
+    [nzSize]="'small'"
+    [nzData]="data.action.getArgumentsIn()"
+    [nzWidthConfig]="['100px', '400px']"
+  >
+    <tbody>
+      @for (arg of inTable.data; track arg) {
+        <tr>
+          <td>{{ getArgumentName(arg) }}</td>
+          <td>
+            <nz-row [nzGutter]="[8, 8]">
+              @for (value of argValues.get(arg.piid); track value) {
+                <nz-col nzSpan="22">
+                  <action-in-value [service]="data.service" [argument]="arg" (valueChange)="onValueChanged(arg, value, $event)"></action-in-value>
+                </nz-col>
+
+                <nz-col nzSpan="1" *ngIf="value.removable">
+                  <button nz-button nzType="primary" nzDanger nzShape="circle" (click)="removeValue(arg.piid, value)">
+                    <span nz-icon nzType="delete" nzTheme="outline"></span>
+                  </button>
+                </nz-col>
+              }
+              <nz-col nzSpan="22" *ngIf="argValues.get(arg.piid)!.length < arg.maxRepeat">
+                <button nz-button nzType="dashed" style="width: 100%" (click)="addValue(arg)">
+                  <span nz-icon nzType="plus" nzTheme="outline"></span>
+                </button>
+              </nz-col>
+            </nz-row>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</div>
+
+<div class="results" *ngIf="operation">
+  <div [ngSwitch]="operation.status">
+    <div *ngSwitchCase="0">
+      <div *ngIf="operation.out.size == 0">
+        <nz-result nzStatus="success" nzTitle="方法调用成功！"></nz-result>
+      </div>
+      <div *ngIf="operation.out.size > 0">
+<!--        <nz-descriptions nzBordered nzTitle="方法调用成功" [nzSize]="'small'" nzLayout="horizontal" [nzColumn]="1">-->
+<!--          <nz-descriptions-item *ngFor="let arg of data.action.getArgumentsOut()" [nzTitle]="getArgumentName(arg)">-->
+<!--            <action-out-value [service]="data.service" [argument]="arg" [values]="getArgumentsOutValue(arg)"></action-out-value>-->
+<!--          </nz-descriptions-item>-->
+<!--        </nz-descriptions>-->
+
+        <nz-table
+          #outTable
+          nzBordered
+          [nzTitle]="'方法调用成功！'"
+          [nzShowPagination]="'false'"
+          [nzSize]="'small'"
+          [nzData]="data.action.getArgumentsOut()"
+          [nzWidthConfig]="['100px', '400px']"
+        >
+          <tbody>
+            @for (arg of outTable.data; track arg) {
+              <tr>
+                <td>{{ getArgumentName(arg) }}</td>
+                <td>
+                  <nz-row [nzGutter]="[8, 8]">
+                    @for (value of argValues.get(arg.piid); track value) {
+                      <action-out-value [service]="data.service" [argument]="arg"></action-out-value>
+                    }
+                  </nz-row>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+    <div *ngSwitchDefault>
+      <nz-descriptions nzBordered nzTitle="方法调用失败" [nzSize]="'small'" nzLayout="horizontal" [nzColumn]="1">
+        <nz-descriptions-item nzTitle="状态码">{{operation.status}}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="描述">{{operation.description}}</nz-descriptions-item>
+      </nz-descriptions>
+    </div>
+  </div>
+</div>

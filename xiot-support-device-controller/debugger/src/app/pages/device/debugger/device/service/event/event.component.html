@@ -1,0 +1,9 @@
+<div nz-row [nzGutter]="16">
+  <div nz-col [nzSpan]="12" *ngIf="event.arguments.size > 0">
+    <nz-card nzTitle="参数">
+      <div *ngFor="let argument of event.getArguments()">
+        <debugger-argument-controller style="width: 100%" [service]="service" [argument]="argument" [init]="true"></debugger-argument-controller>
+      </div>
+    </nz-card>
+  </div>
+</div>

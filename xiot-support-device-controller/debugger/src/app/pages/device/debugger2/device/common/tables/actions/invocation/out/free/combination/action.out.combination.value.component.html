@@ -1,0 +1,5 @@
+<nz-descriptions nzBordered [nzSize]="'small'" nzLayout="horizontal" [nzColumn]="1" *ngIf="property">
+  <nz-descriptions-item *ngFor="let iid of property.members" [nzTitle]="getMemberName(iid)">
+    <action-out-value [service]="service" [argument]="getMemberArgument(iid)" [values]="getMemberValue(iid)"></action-out-value>
+  </nz-descriptions-item>
+</nz-descriptions>

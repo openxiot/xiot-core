@@ -1,0 +1,6 @@
+{
+  "url" : "jdbc:h2:./build/test/product;MODE=MySQL",
+  "datasourceName" : "pool-name",
+  "max_pool_size" : 5,
+  "acquire_retry_attempts" : 3
+}

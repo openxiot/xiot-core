@@ -1,0 +1,203 @@
+{
+  "type": "urn:knowin-spec:device:gateway:00000001:know:insight:1",
+  "description": {
+    "en-US": "Insight",
+    "zh-TW": "如影中控屏",
+    "zh-CN": "如影中控屏"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:knowin-spec:service:device-information:00000002:know:insight:1",
+      "description": {
+        "en-US": "Device Information",
+        "zh-TW": "設備信息",
+        "zh-CN": "设备信息"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:knowin-spec:property:firmware-revision:00000006:know:insight:1",
+          "description": {
+            "en-US": "Firmware Revision",
+            "zh-TW": "固件版本",
+            "zh-CN": "固件版本"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:knowin-spec:property:manufacturer:00000003:know:insight:1",
+          "description": {
+            "en-US": "Manufacturer",
+            "zh-TW": "製造商",
+            "zh-CN": "制造商"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:knowin-spec:property:model:00000004:know:insight:1",
+          "description": {
+            "en-US": "Model",
+            "zh-TW": "型號",
+            "zh-CN": "型号"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:knowin-spec:property:serial-number:00000005:know:insight:1",
+          "description": {
+            "en-US": "Serial Number",
+            "zh-TW": "序列號",
+            "zh-CN": "序列号"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:knowin-spec:property:software-revision:0000001f:know:insight:1",
+          "description": {
+            "en-US": "Software revision",
+            "zh-TW": "軟件版本",
+            "zh-CN": "软件版本"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 2,
+      "type": "urn:knowin-spec:service:media-player:00000005:know:insight:1",
+      "description": {
+        "en-US": "Media Player",
+        "zh-TW": "媒體播放器",
+        "zh-CN": "媒体播放器"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:knowin-spec:property:duration:0000000b:know:insight:1",
+          "description": {
+            "en-US": "Duration",
+            "zh-TW": "長度",
+            "zh-CN": "长度"
+          },
+          "format": "uint32",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "value-range": [
+            0,
+            36000,
+            1
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:knowin-spec:property:position:0000000a:know:insight:1",
+          "description": {
+            "en-US": "Position",
+            "zh-TW": "位置",
+            "zh-CN": "位置"
+          },
+          "format": "uint32",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "percentage"
+        },
+        {
+          "iid": 3,
+          "type": "urn:knowin-spec:property:state:0000000d:know:insight:1",
+          "description": {
+            "en-US": "State",
+            "zh-TW": "狀態",
+            "zh-CN": "状态"
+          },
+          "format": "uint8",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "value-list": [
+            {
+              "value": 0,
+              "description": "停止"
+            },
+            {
+              "value": 1,
+              "description": "播放"
+            },
+            {
+              "value": 2,
+              "description": "暂停"
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:knowin-spec:property:uri:0000000c:know:insight:1",
+          "description": {
+            "en-US": "URI",
+            "zh-TW": "統一資源定位符",
+            "zh-CN": "统一资源定位符"
+          },
+          "format": "string",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:knowin-spec:property:volume:00000009:know:insight:1",
+          "description": {
+            "en-US": "Volume",
+            "zh-TW": "音量",
+            "zh-CN": "音量"
+          },
+          "format": "uint8",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ],
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "percentage"
+        }
+      ]
+    }
+  ]
+}

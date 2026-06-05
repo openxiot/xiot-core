@@ -1,0 +1,16 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'https'
+
+dependencies {
+    api "io.vertx:vertx-core:${VertxVersion}"
+    api "io.vertx:vertx-web:${VertxVersion}"
+    api project(":xiot-spec")
+    testImplementation "junit:junit:${JunitVersion}"
+}

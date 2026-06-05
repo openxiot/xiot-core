@@ -1,0 +1,10 @@
+{
+    "iq": {
+        "type": "query",
+        "method": "urn:xiot:set-user-event-filter",
+        "id": "5013",
+        "content": {
+            "spaceId": "aaa"
+        }
+    }
+}

@@ -1,0 +1,64 @@
+{
+  "server" : {
+    "seed" : "DNoF+1aAln/zwDTGX4GRjfGsQd6/C8XC2m5ybjyQQ3E=",
+    "privateKey" : "SJzNn9Xhnh8u2cW9hGUWXbDKF206/frAmzwMSDMSpmY=",
+    "publicKey" : "/8meBcfecxNl7pMIO0Zxbhx70A4DSGio7C2H7VzZLB8="
+  },
+  "devices" : [ {
+    "deviceId" : "34c82ba3-b97d-4724-b68d-fa28fa5d9aa6",
+    "seed" : "wEHofsjlWUt70t46ftx0d+c+gGTtB/0ZZ7GPaF9LTmE=",
+    "privateKey" : "oPlAvGzva3UNaMCavzH2M1UvAo2fZEE/h853wLE6WVs=",
+    "publicKey" : "yqJdTB1spY8WH0CCCYMdazc7WB3dUTgUqp8Q7k+QIes="
+  }, {
+    "deviceId" : "98880664-bf2a-4dd9-a123-45cabfb1024b",
+    "seed" : "gXAJeIGMmO8ovff11wCZQj8MG+bmc/Qcm/6nak/o0Zw=",
+    "privateKey" : "uE4P25uWoPSgybZsgHNawvu/rdIXHT58U/O+J9tL6FI=",
+    "publicKey" : "deAjodec9A3+oe6ipnc8XtXILfwYCn21fIzs6Moa+CY="
+  }, {
+    "deviceId" : "92d63b24-1a76-47a5-b329-3646b56b724b",
+    "seed" : "/6D6mLmVvZQSJjv+56FiJ8G2eWzubnQtMxWKePF58fQ=",
+    "privateKey" : "yOSjrmGAHGeH4qnl7cVHdUxpxz9i+1kjcnURfg9upG8=",
+    "publicKey" : "yUIby1WxMtQXusKgAIx563lbkJERGfk0Eiiyxbgj4xU="
+  }, {
+    "deviceId" : "3aec28c8-0d5d-4ca3-854e-d637f3ca8811",
+    "seed" : "jIczasHHfaA2k//2M33G2x5YxoCEnFn9YNENcRPur5c=",
+    "privateKey" : "8HaUoKCvoS3gHEJ7zxW1265VX5xMWuSzxl7yTyGeMlg=",
+    "publicKey" : "5F5+T2M9nMGoyFmH0zBeMRDA/Mx3qPmpLP7Y8tHZ8/I="
+  }, {
+    "deviceId" : "ee6fb59f-0aeb-48ce-8b1b-d764192db065",
+    "seed" : "+dFDNz801N/4mYli8Qrk87biiGHUbH/MiEEqUJLV5ks=",
+    "privateKey" : "6HIlB25qPS33NpPoXuxqzBsrh4p73ZFxswaXkbi9AmM=",
+    "publicKey" : "qXCHgIXGtOocvHfUkDPvruMs3Oyyb6k3Nw7vpPFyNBo="
+  }, {
+    "deviceId" : "13302033-3e06-47ad-b7a2-12be5ae640ed",
+    "seed" : "BUSaaSqOmd+Tuap6Dff9cAIzRmzW+45oO/e18g0rnA4=",
+    "privateKey" : "yMPKVHhA//h7zRoowWRs7ryNQ03FMn0Gd+NNkyTExlE=",
+    "publicKey" : "0J+YHSCgzA0F4sHTqdFZbpdQ+v/FtppuvAOOLtJZ+vQ="
+  }],
+  "types": [
+    {
+      "product-id" : 1,
+      "product-version": 1,
+      "type" : "urn:homekit-spec:device:switch:00000008:know:ld01:1",
+      "seed" : "cGzXmrAWxSFSPpVX8QuC3Rh4xWgkjTNIu3lw/ccTKH8=",
+      "privateKey" : "UOoU0Cos1ZF6//9HkyNoPBVQBX1Go+tE5VVGFSQwJGo=",
+      "publicKey" : "b+Q52llE9dJQU3R5/IpKp6xzHLxLrqWuLPCpfRjXXsc="
+    },
+    {
+      "product-id" : 184,
+      "product-version": 1,
+      "type" : "urn:ke-spec:device:gateway:00000001:ke:homepad:1",
+      "seed" : "cGzXmrAWxSFSPpVX8QuC3Rh4xWgkjTNIu3lw/ccTKH8=",
+      "privateKey" : "UOoU0Cos1ZF6//9HkyNoPBVQBX1Go+tE5VVGFSQwJGo=",
+      "publicKey" : "b+Q52llE9dJQU3R5/IpKp6xzHLxLrqWuLPCpfRjXXsc="
+    },
+    {
+    "product-id" : 421,
+    "product-version": 1,
+    "type" : "urn:knowin-spec:device:door:00000006:know:d2:1",
+    "seed" : "MC42NDI4Nzc3OTMwMDQ3MzQ0",
+    "privateKey" : "+KUtvsk06jz61sSUA+VV7pZ0O+HufzbUx8UvSkjrHnU=",
+    "publicKey" : "3kYqZzaqZi2sqt4S6vU8IP7zQc4tVBqTSd/TpoZPYRw="
+    }
+  ]
+}

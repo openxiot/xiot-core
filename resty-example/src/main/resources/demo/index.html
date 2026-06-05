@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>这是一个SSE-DEMO网页</title>
+    <base href="/demo/">
+  </head>
+  <body>
+    <div id="event-container"></div>
+    <script text="text/javascript">
+      function handleSSE(event) {
+        const eventContainer = document.getElementById('event-container');
+        eventContainer.innerText += event.data;
+      }
+
+      const eventSource = new EventSource('/console/event');
+      eventSource.onmessage = handleSSE;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "spaceId": "c",
+  "depth": 3,
+  "tree": [
+    {
+      "id": "a",
+      "name": "融泽嘉园",
+      "index": 1,
+      "rootId": "a"
+    },
+    {
+      "id": "b",
+      "name": "主卧",
+      "index": 1,
+      "rootId": "a",
+      "parentId": "a"
+    },
+    {
+      "id": "c",
+      "name": "次卧",
+      "index": 1,
+      "rootId": "a",
+      "parentId": "b"
+    },
+    {
+      "id": "d",
+      "name": "书房",
+      "index": 1,
+      "rootId": "a",
+      "parentId": "c"
+    }
+  ]
+}

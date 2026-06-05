@@ -1,0 +1,34 @@
+apply plugin: 'maven-publish'
+
+def isReleaseBuild() {
+    return version.endsWith("SNAPSHOT") == false
+}
+
+def getRepository() {
+    if (isReleaseBuild()) {
+        return rootProject.buildscript.repositories.findByName('mvn')
+    } else {
+        return rootProject.buildscript.repositories.findByName('mvn')
+    }
+}
+
+publishing {
+    publications {
+        publishProject(MavenPublication){
+            from components.java
+//            artifact javadocJar
+            artifact sourcesJar
+        }
+    }
+
+    repositories {
+        maven {
+            def repo = getRepository()
+            url repo.url
+            credentials {
+                username repo.credentials.username
+                password repo.credentials.password
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+<div *ngIf="property.hasConstraintValue(); else noConstraintValue">
+  <div *ngIf="property.hasValueList()">
+    {{property.value.value().rawValue()}}
+  </div>
+
+  <div *ngIf="property.hasValueRange()">
+    {{property.value.value().rawValue()}}
+  </div>
+</div>
+
+<ng-template #noConstraintValue>
+  <div *ngIf="property.formatBoolean()">
+    {{property.value.value().rawValue()}}
+  </div>
+
+  <div *ngIf="property.formatNumber()">
+    {{property.value.value().rawValue()}}
+  </div>
+
+  <div *ngIf="property.formatString()">
+    {{property.value.value().rawValue()}}
+  </div>
+
+  <div *ngIf="property.formatCombination()">
+    <span *ngFor="let memberId of property.members">
+      <nz-tag>{{ getProperty(memberId)?.description!.get('zh-CN') }}</nz-tag>
+    </span>
+  </div>
+</ng-template>

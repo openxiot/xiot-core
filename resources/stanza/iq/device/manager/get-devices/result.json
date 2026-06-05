@@ -1,0 +1,35 @@
+{
+    "iq": {
+        "type": "result",
+        "method": "urn:xiot:get-devices",
+        "id": "5013",
+        "content": {
+            "devices": [
+                {
+                    "did": "aaa",
+                    "summary": {
+                        "type": "urn:k-spec:device:light:00001111:a:b:1",
+                        "online": true,
+                        "parentId": "ccc",
+                        "members": ["aaa"],
+                        "protocol": "zigbee",
+                        "lastOnline": 1728008841961,
+                        "lastOffline": 1728008841961
+                    }
+                },
+                {
+                    "did": "bbb",
+                    "summary": {
+                        "type": "urn:k-spec:device:light:00001111:a:b:1",
+                        "online": true,
+                        "parentId": "ccc",
+                        "members": ["aaa"],
+                        "protocol": "virtual",
+                        "lastOnline": 1728008841961,
+                        "lastOffline": 1728008841961
+                    }
+                }
+            ]
+        }
+    }
+}

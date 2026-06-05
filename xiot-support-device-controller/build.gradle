@@ -1,0 +1,16 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'xiot-support-device-controller'
+
+dependencies {
+    implementation project(":xiot-spec")
+    implementation project(":xiot-spec-codec-vertx")
+    implementation project(":xiot-support-codegen-vertx")
+    implementation project(":xcp-vertx")
+}

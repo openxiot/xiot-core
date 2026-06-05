@@ -1,0 +1,18 @@
+{
+  "spaceId": "c",
+  "tree": [
+    {
+      "id": "a",
+      "name": "融泽嘉园",
+      "index": 1,
+      "rootId": "a"
+    },
+    {
+      "id": "c",
+      "name": "次卧",
+      "index": 2,
+      "rootId": "a",
+      "parentId": "a"
+    }
+  ]
+}

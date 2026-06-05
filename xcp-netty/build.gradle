@@ -1,0 +1,19 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_7
+    targetCompatibility = JavaVersion.VERSION_1_7
+}
+
+archivesBaseName = 'xcp-netty'
+
+dependencies {
+    api project(":xcp-common-authentication")
+    api project(":xcp-stanza-codec-generic")
+    api project(":xiot-support-crypto-jdk7")
+    api "io.netty:netty-all:${NettyVersion}"
+    api "org.slf4j:slf4j-api:${Slf4jVersion}"
+    testImplementation "junit:junit:${JunitVersion}"
+    testImplementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
+}

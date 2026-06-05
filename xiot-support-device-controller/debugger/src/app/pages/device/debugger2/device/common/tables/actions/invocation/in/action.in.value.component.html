@@ -1,0 +1,39 @@
+<span *ngIf="property?.hasConstraintValue(); else noConstraintValue">
+  <span *ngIf="property?.hasValueList()">
+    <action-in-list-value [property]="property" (valueChange)="onValueChange($event)"></action-in-list-value>
+  </span>
+
+  <span *ngIf="property?.hasValueRange()">
+    <span *ngIf="property?.formatNumber(); else hexValueRange">
+      <action-in-range-value [property]="property" (valueChange)="onValueChange($event)"></action-in-range-value>
+    </span>
+  </span>
+</span>
+
+<ng-template #noConstraintValue>
+  <span *ngIf="property?.formatBoolean()">
+      <action-in-boolean-value [property]="property" (valueChange)="onValueChange($event)"></action-in-boolean-value>
+  </span>
+
+  <span *ngIf="property?.formatNumber()" [ngSwitch]="property?.format">
+    <action-in-int8-value *ngSwitchCase="'int8'" [property]="property" (valueChange)="onValueChange($event)"></action-in-int8-value>
+    <action-in-int16-value *ngSwitchCase="'int16'" [property]="property" (valueChange)="onValueChange($event)"></action-in-int16-value>
+    <action-in-int32-value *ngSwitchCase="'int32'" [property]="property" (valueChange)="onValueChange($event)"></action-in-int32-value>
+    <action-in-uint8-value *ngSwitchCase="'uint8'" [property]="property" (valueChange)="onValueChange($event)"></action-in-uint8-value>
+    <action-in-uint16-value *ngSwitchCase="'uint16'" [property]="property" (valueChange)="onValueChange($event)"></action-in-uint16-value>
+    <action-in-uint32-value *ngSwitchCase="'uint32'" [property]="property" (valueChange)="onValueChange($event)"></action-in-uint32-value>
+    <action-in-float-value *ngSwitchCase="'float'" [property]="property" (valueChange)="onValueChange($event)"></action-in-float-value>
+  </span>
+
+  <span *ngIf="property?.formatCombination()">
+    <action-in-combination-value [service]="service" [argument]="argument" [property]="property" (valueChange)="onValueChange($event)"></action-in-combination-value>
+  </span>
+
+  <span *ngIf="property?.formatString()">
+    <action-in-string-value [property]="property" (valueChange)="onValueChange($event)"></action-in-string-value>
+  </span>
+</ng-template>
+
+<ng-template #hexValueRange>
+  <action-in-string-value [property]="property" (valueChange)="onValueChange($event)"></action-in-string-value>
+</ng-template>

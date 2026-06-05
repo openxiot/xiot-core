@@ -1,0 +1,29 @@
+<nz-layout class="app-layout">
+  <nz-header>
+      <div style="float: left; color: white">
+          <span>设备调试器</span>
+      </div>
+      <ul nz-menu nzTheme="dark" nzMode="horizontal" style="float: right">
+          <li nz-menu-item nzMatchRouter><a [routerLink]="['/device']">设备</a></li>
+      </ul>
+  </nz-header>
+
+  <nz-content>
+    <div class="page-header">
+      <span>
+        <nz-breadcrumb [nzAutoGenerate]="true" style="font-size: 12px"></nz-breadcrumb>
+      </span>
+    </div>
+
+    <div class="inner-content">
+      <router-outlet></router-outlet>
+    </div>
+  </nz-content>
+
+  <nz-footer>
+      Copyright
+      <span nz-icon nzType="copyright" nzTheme="outline"></span>
+      2024
+      ({{ version }})
+  </nz-footer>
+</nz-layout>

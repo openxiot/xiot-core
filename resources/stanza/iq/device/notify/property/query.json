@@ -1,0 +1,23 @@
+{
+    "iq": {
+        "type": "query",
+        "method": "urn:xiot:properties-changed",
+        "id": "1",
+        "content": {
+            "properties": [
+                {
+                    "pid": "1.2.3",
+                    "value": 37
+                },
+                {
+                    "pid": "1.2.4",
+                    "value": 3600
+                },
+                {
+                    "pid": "1.2.5",
+                    "value": 10.7
+                }
+            ]
+        }
+    }
+}

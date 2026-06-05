@@ -1,0 +1,15 @@
+{
+  "consumer": {
+    "type": "eventbus",
+    "eventbus": {
+      "address": "message.tiger.event"
+    }
+  },
+  "server": {
+    "ssl": {
+      "host": "localhost",
+      "port": 9090,
+      "timeout": 60
+    }
+  }
+}

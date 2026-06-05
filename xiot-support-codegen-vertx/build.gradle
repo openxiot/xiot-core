@@ -1,0 +1,17 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'xiot-support-codegen-vertx'
+
+dependencies {
+    api project(":xiot-spec")
+    api project(":xiot-spec-codec-vertx")
+    api project(":xiot-support-vertx-utils")
+    api "io.vertx:vertx-core:${VertxVersion}"
+    testImplementation "junit:junit:${JunitVersion}"
+}

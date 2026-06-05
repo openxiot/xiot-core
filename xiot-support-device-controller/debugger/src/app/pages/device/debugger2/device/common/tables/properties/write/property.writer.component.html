@@ -1,0 +1,134 @@
+<div *ngIf="data.property.hasConstraintValue(); else noConstraintValue">
+  <div *ngIf="data.property.hasValueList()">
+    <nz-select
+      style="width: 100%"
+      [(ngModel)]="data.property.value._stringValue"
+      nzPlaceHolder="请选择"
+      (ngModelChange)="updateStringValue($event)"
+    >
+      <div *ngFor="let v of data.property.valueList()?.values">
+        <nz-option nzValue="{{ v.value.rawValue() }}" nzLabel="{{ v.value.rawValue() }} {{ v.description }} "></nz-option>
+      </div>
+    </nz-select>
+  </div>
+  <div *ngIf="data.property.hasValueRange()">
+    <nz-row *ngIf="data.property.formatNumber(); else hexValueRange">
+      <nz-col nzSpan="12">
+        <nz-slider
+          [nzMin]="data.property.valueRange()!.minValue!.rawValue()"
+          [nzMax]="data.property.valueRange()!.maxValue!.rawValue()"
+          [nzStep]="data.property.valueRange()!.stepValue!.rawValue()"
+          [(ngModel)]="data.property.value._numberValue"
+          (ngModelChange)="updateValue($event)"
+        >
+        </nz-slider>
+      </nz-col>
+      <nz-col nzSpan="4">
+        <nz-input-number
+          [nzMin]="data.property.valueRange()!.minValue!.rawValue()"
+          [nzMax]="data.property.valueRange()!.maxValue!.rawValue()"
+          [nzStep]="data.property.valueRange()!.stepValue!.rawValue()"
+          [ngStyle]="{ marginLeft: '16px' }"
+          [(ngModel)]="data.property.value._numberValue"
+          (ngModelChange)="updateValue($event)"
+        >
+        </nz-input-number>
+      </nz-col>
+    </nz-row>
+  </div>
+</div>
+
+<ng-template #noConstraintValue>
+  <div *ngIf="data.property.formatBoolean()">
+    <nz-switch [(ngModel)]="data.property.value._booleanValue" (ngModelChange)="updateValue($event)"></nz-switch>
+  </div>
+
+  <div *ngIf="data.property.formatNumber()" [ngSwitch]="data.property.format">
+    <nz-input-number
+      *ngSwitchCase="'uint8'"
+      [nzMin]="0"
+      [nzMax]="255"
+      [nzStep]="1"
+      [(ngModel)]="data.property.value._numberValue"
+      (ngModelChange)="updateValue($event)"
+    ></nz-input-number>
+
+    <nz-input-number
+      *ngSwitchCase="'uint16'"
+      [nzMin]="0"
+      [nzMax]="65535"
+      [nzStep]="1"
+      [(ngModel)]="data.property.value._numberValue"
+      (ngModelChange)="updateValue($event)"
+    ></nz-input-number>
+
+    <nz-input-number
+      *ngSwitchCase="'uint32'"
+      [nzMin]="0"
+      [nzMax]="4294967295"
+      [nzStep]="1"
+      [(ngModel)]="data.property.value._numberValue"
+      (ngModelChange)="updateValue($event)"
+    ></nz-input-number>
+
+    <nz-input-number
+      *ngSwitchCase="'int8'"
+      [nzMin]="-127"
+      [nzMax]="127"
+      [nzStep]="1"
+      [(ngModel)]="data.property.value._numberValue"
+      (ngModelChange)="updateValue($event)"
+    ></nz-input-number>
+
+    <nz-input-number
+      *ngSwitchCase="'int16'"
+      [nzMin]="-32767"
+      [nzMax]="32767"
+      [nzStep]="1"
+      [(ngModel)]="data.property.value._numberValue"
+      (ngModelChange)="updateValue($event)"
+    ></nz-input-number>
+
+    <nz-input-number
+      *ngSwitchCase="'int32'"
+      [nzMin]="-2147483647"
+      [nzMax]="2147483647"
+      [nzStep]="1"
+      [(ngModel)]="data.property.value._numberValue"
+      (ngModelChange)="updateValue($event)"
+    ></nz-input-number>
+
+    <nz-input-number *ngSwitchCase="'int64'" [(ngModel)]="data.property.value._numberValue" (ngModelChange)="updateValue($event)"></nz-input-number>
+    <nz-input-number *ngSwitchCase="'float'" [(ngModel)]="data.property.value._numberValue" (ngModelChange)="updateValue($event)"></nz-input-number>
+  </div>
+
+  <div *ngIf="data.property.formatString()">
+    <input nz-input [(ngModel)]="data.property.value._stringValue" (ngModelChange)="updateValue($event)" />
+  </div>
+
+  <div *ngIf="data.property.formatCombination()">
+    <span *ngFor="let memberId of data.property.members">
+      <nz-tag>{{ getProperty(memberId)?.description!.get('zh-CN') }}</nz-tag>
+    </span>
+  </div>
+</ng-template>
+
+<ng-template #hexValueRange>
+  <input nz-input [(ngModel)]="data.property.value._stringValue" (ngModelChange)="updateValue($event)" />
+</ng-template>
+
+<div *ngIf="operation">
+  <div class="results">
+    <div [ngSwitch]="operation.status">
+      <div *ngSwitchCase="0">
+        <nz-result nzStatus="success" nzTitle="写属性成功！"></nz-result>
+      </div>
+      <div *ngSwitchDefault>
+        <nz-descriptions nzBordered nzTitle="写属失败" [nzSize]="'small'" nzLayout="horizontal" [nzColumn]="1">
+          <nz-descriptions-item nzTitle="状态码">{{operation.status}}</nz-descriptions-item>
+          <nz-descriptions-item nzTitle="描述">{{operation.description}}</nz-descriptions-item>
+        </nz-descriptions>
+      </div>
+    </div>
+  </div>
+</div>

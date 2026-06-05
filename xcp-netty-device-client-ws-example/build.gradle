@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'application'
+    id "com.github.johnrengelman.shadow" version "7.1.2"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_7
+    targetCompatibility = JavaVersion.VERSION_1_7
+}
+
+mainClassName = "com.geekcity.xiot.xcp.netty.ws.example.Client"
+
+dependencies {
+    implementation project(":xcp-netty")
+    implementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': mainClassName
+    }
+}
+
+shadowJar {
+    archiveClassifier = 'fat'
+    manifest {
+        attributes 'Main-Class': mainClassName
+    }
+}

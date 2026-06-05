@@ -1,0 +1,40 @@
+<nz-card [nzTitle]="serviceTitle" style="width: 100%">
+  <ng-template #serviceTitle>
+    <nz-tag [nzColor]="'blue'">{{ service.iid }}</nz-tag>
+    {{ service.description.get('zh-CN') }}
+  </ng-template>
+
+  <debugger-properties-controller [service]="service"></debugger-properties-controller>
+
+  <br *ngIf="service.properties.size > 0 && service.actions.size > 0" />
+
+  <nz-card nzTitle="方法" *ngIf="service.actions.size > 0">
+    <div *ngFor="let action of service.getActionControllers()">
+      <nz-card [nzTitle]="actionTitle">
+        <ng-template #actionTitle>
+          <span>
+            <nz-tag [nzColor]="'blue'">{{ action.iid }}</nz-tag>
+            {{ action.description.get('zh-CN') }}
+          </span>
+        </ng-template>
+        <debugger-action-controller [service]="service" [action]="action"></debugger-action-controller>
+      </nz-card>
+    </div>
+  </nz-card>
+
+  <br *ngIf="service.properties.size > 0 && service.actions.size > 0 && service.events.size > 0" />
+
+  <nz-card nzTitle="事件" *ngIf="service.events.size > 0">
+    <div *ngFor="let event of service.getEventControllers()">
+      <nz-card [nzTitle]="eventTitle">
+        <ng-template #eventTitle>
+          <span>
+            <nz-tag [nzColor]="'blue'">{{ event.iid }}</nz-tag>
+            {{ event.description.get('zh-CN') }}
+          </span>
+        </ng-template>
+        <debugger-event-controller [service]="service" [event]="event"></debugger-event-controller>
+      </nz-card>
+    </div>
+  </nz-card>
+</nz-card>

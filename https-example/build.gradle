@@ -1,0 +1,26 @@
+plugins {
+    id 'java'
+    id 'io.vertx.vertx-plugin' version '1.3.0'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    implementation project(":https")
+    implementation "io.vertx:vertx-core:${VertxVersion}"
+
+    // log4j implementation: slf4j-simple or logback
+    implementation "org.slf4j:slf4j-simple:${Log4jSampleVersion}"
+//    implementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
+
+    testImplementation "junit:junit:${JunitVersion}"
+    testImplementation "io.vertx:vertx-unit:${VertxVersion}"
+}
+
+vertx {
+    mainVerticle = "cn.geekcity.xiot.https.example.Application"
+    vertxVersion = "${VertxVersion}"
+}

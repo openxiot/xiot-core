@@ -1,0 +1,7 @@
+{
+  "iq": {
+    "type": "result",
+    "method": "urn:xiot:event-occurred",
+    "id": "1"
+  }
+}

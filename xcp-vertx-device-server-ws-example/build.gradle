@@ -1,0 +1,26 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'io.vertx.vertx-plugin' version '1.3.0'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    implementation project(":xcp-vertx")
+    implementation project(":xiot-support-crypto-jdk7")
+    implementation "io.vertx:vertx-core:${VertxVersion}"
+    implementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
+}
+
+application {
+    mainClass = 'io.vertx.core.Launcher'
+}
+
+vertx {
+    mainVerticle = 'cn.geekcity.xiot.xcp.vertx.impl.device.server.ws.example.Server'
+    vertxVersion = "${VertxVersion}"
+}

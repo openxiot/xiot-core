@@ -1,0 +1,24 @@
+{
+    "did": "xxx",
+    "summary": {
+        "type": "urn:homekit-spec:device:other:00000001:yingtuo:fakebulb:1",
+        "online": false,
+        "parentId": "CC:22:3D:E3:CE:01@25",
+        "cloudId": "xxx",
+        "members": [
+            "aaa",
+            "bbb"
+        ],
+        "lastOffline": 1728009538719,
+        "lastOnline": 1728009538719
+    },
+    "accessKey": "xxx",
+    "accessPoint": {
+        "type": "http",
+        "http": {
+            "host": "xxxxx",
+            "port": 1117
+        }
+    },
+    "accessProtocol": "xcp+ssl"
+}

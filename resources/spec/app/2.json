@@ -1,0 +1,21 @@
+{
+    "appId": "xxxx",
+    "name": "hello",
+    "organization": "test",
+    "authorization": {
+        "type": "http",
+        "http": {
+            "url": "http://account.geekcity.cn/verify"
+        }
+    },
+    "event": {
+        "type": "kafka",
+        "kafka": {
+            "topic": "xxxxx",
+            "bootstrapServers": "xxxx.xxxx.xxxx"
+        }
+    },
+    "createBy": "55",
+    "updateAt": 1,
+    "createAt": 2
+}

@@ -1,0 +1,32 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'resty'
+
+dependencies {
+    api project(":xiot-spec")
+    api project(":xiot-spec-codec-vertx")
+    api project(":xiot-support-vertx-database")
+    api project(":xiot-support-vertx-utils")
+
+    api "io.vertx:vertx-core:${VertxVersion}"
+    api "io.vertx:vertx-codegen:${VertxVersion}"
+    api "io.vertx:vertx-service-proxy:${VertxVersion}"
+    api "io.vertx:vertx-web:${VertxVersion}"
+    api "io.vertx:vertx-web-client:${VertxVersion}"
+    api "io.vertx:vertx-web-openapi-router:${VertxVersion}"
+
+    api "io.swagger.core.v3:swagger-jaxrs2:${SwaggerCoreVersion}"
+    api "org.jboss.resteasy:resteasy-vertx:${ResteasyVersion}"
+    api "org.jboss.resteasy:resteasy-jackson2-provider:${ResteasyVersion}"
+    api "javax.servlet:javax.servlet-api:${JavaxServletApiVersion}"
+
+    implementation 'org.jboss.resteasy:resteasy-tracing-api:2.0.1.Final'
+
+    testImplementation "junit:junit:${JunitVersion}"
+}

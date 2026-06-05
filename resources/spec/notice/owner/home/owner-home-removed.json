@@ -1,0 +1,10 @@
+{
+    "type": "home-removed",
+    "payload": {
+        "appId": "xxxx",
+        "ownerId": "xxxx",
+        "userId": "zzz",
+        "homeId": "xxx",
+        "timestamp": 1640164172915
+    }
+}

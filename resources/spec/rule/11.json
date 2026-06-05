@@ -1,0 +1,20 @@
+{
+  "id": "rule1",
+  "name": "手动场景",
+  "description": "",
+  "format": "json",
+  "content": {
+    "operations": [
+      {
+        "type": "set-property",
+        "pid": "aaa.3.4",
+        "value": true
+      }
+    ]
+  },
+  "actuator": "aaa",
+  "createAt": 12345678,
+  "updateAt": 123456789,
+  "appId": "xxx",
+  "ownerId": "yyy"
+}

@@ -1,0 +1,95 @@
+{
+  "roles": [
+    {
+      "id": 1,
+      "parent_id": 0,
+      "text": "管理",
+      "code": "a",
+      "permission": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "parent_id": 0,
+      "text": "仓储",
+      "code": "b",
+      "permission": []
+    },
+    {
+      "id": 3,
+      "parent_id": 0,
+      "text": "营销",
+      "code": "c",
+      "permission": []
+    },
+    {
+      "id": 4,
+      "parent_id": 0,
+      "text": "第三方",
+      "code": "d",
+      "permission": [
+        7
+      ]
+    },
+    {
+      "id": 5,
+      "parent_id": 2,
+      "text": "仓储经理",
+      "code": "d",
+      "permission": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": 6,
+      "parent_id": 2,
+      "text": "出库员",
+      "code": "e",
+      "permission": [
+        6,
+        7,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": 7,
+      "parent_id": 2,
+      "text": "入库员",
+      "code": "f",
+      "permission": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": 8,
+      "parent_id": 3,
+      "text": "市场经理",
+      "code": "g",
+      "permission": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": 9,
+      "parent_id": 3,
+      "text": "销售人员",
+      "code": "h",
+      "permission": [
+        6,
+        7
+      ]
+    }
+  ]
+}

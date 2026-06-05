@@ -1,0 +1,39 @@
+<span *ngIf="property?.hasConstraintValue(); else noConstraintValue">
+  <span *ngIf="property?.hasValueList()">
+    <property-read-list-value [property]="property" [value]="value"></property-read-list-value>
+  </span>
+
+  <span *ngIf="property?.hasValueRange()">
+    <span *ngIf="property?.formatNumber(); else hexValueRange">
+      <property-read-range-value [property]="property" [value]="value"></property-read-range-value>
+    </span>
+  </span>
+</span>
+
+<ng-template #noConstraintValue>
+  <span *ngIf="property?.formatBoolean()">
+      <property-read-boolean-value [property]="property" [value]="value"></property-read-boolean-value>
+  </span>
+
+  <span *ngIf="property?.formatNumber()" [ngSwitch]="property?.format">
+    <property-read-int8-value *ngSwitchCase="'int8'" [property]="property" [value]="value"></property-read-int8-value>
+    <property-read-int16-value *ngSwitchCase="'int16'" [property]="property" [value]="value"></property-read-int16-value>
+    <property-read-int32-value *ngSwitchCase="'int32'" [property]="property" [value]="value"></property-read-int32-value>
+    <property-read-uint8-value *ngSwitchCase="'uint8'" [property]="property" [value]="value"></property-read-uint8-value>
+    <property-read-uint16-value *ngSwitchCase="'uint16'" [property]="property" [value]="value"></property-read-uint16-value>
+    <property-read-uint32-value *ngSwitchCase="'uint32'" [property]="property" [value]="value"></property-read-uint32-value>
+    <property-read-float-value *ngSwitchCase="'float'" [property]="property" [value]="value"></property-read-float-value>
+  </span>
+
+  <span *ngIf="property?.formatCombination()">
+    <property-read-combination-value [service]="service" [property]="property" [value]="value"></property-read-combination-value>
+  </span>
+
+  <span *ngIf="property?.formatString()">
+    <property-read-string-value [property]="property" [value]="value"></property-read-string-value>
+  </span>
+</ng-template>
+
+<ng-template #hexValueRange>
+  <property-read-string-value [property]="property" [value]="value"></property-read-string-value>
+</ng-template>

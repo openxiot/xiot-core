@@ -1,0 +1,34 @@
+<nz-card [nzTitle]="title" [nzExtra]="add">
+  <ng-template #title>
+    <span>
+      <nz-tag [nzColor]="'blue'">{{ argument.piid }}</nz-tag>
+      {{ service.properties.get(argument.piid)!.description.get('zh-CN') }}
+      ({{ argument.minRepeat }}, {{ argument.maxRepeat }})
+    </span>
+  </ng-template>
+
+  <ng-template #add>
+    <!--    <a (click)="refresh()" >刷新</a>-->
+    <!--    <span *ngIf="init && argument.properties.length < argument.maxRepeat">-->
+    <!--      <nz-divider nzType="vertical"></nz-divider>-->
+    <!--      <a (click)="addValue()" >添加</a>-->
+    <!--    </span>-->
+
+    <span *ngIf="init && argument.values.length < argument.maxRepeat">
+      <a (click)="addValue()">添加</a>
+    </span>
+  </ng-template>
+
+  <nz-list nzSize="small" nzSplit="false" [nzDataSource]="values" [nzRenderItem]="item">
+    <ng-template #item let-value>
+      <nz-list-item [nzContent]="showValue" [nzActions]="[remove]">
+        <ng-template #showValue>
+          <debugger-property-controller-value style="width: 100%" [property]="value" [showTitle]="false"></debugger-property-controller-value>
+        </ng-template>
+        <ng-template #remove>
+          <a (click)="removeValue(value)" *ngIf="init && value.type._optional">删除</a>
+        </ng-template>
+      </nz-list-item>
+    </ng-template>
+  </nz-list>
+</nz-card>

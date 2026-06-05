@@ -1,0 +1,23 @@
+<div *ngIf="device">
+  <nz-layout class="inner-layout">
+    <nz-sider nzWidth="300px" nzTheme="light">
+      <ul nz-menu nzMode="inline" class="sider-menu">
+        @for (s of device.getServiceControllers(); track s) {
+          <li nz-menu-item (click)="onClickService(s)">
+            <nz-tag [nzColor]="'blue'">{{ s.iid }}</nz-tag>
+            <span>{{ s.description.get('zh-CN') }}</span>
+            <span style="float: right"><nz-tag nzColor="blue">版本 {{ s.type.version }}</nz-tag></span>
+          </li>
+        }
+      </ul>
+    </nz-sider>
+    <nz-content class="inner-content">
+      <div *ngIf="service">
+        <div [ngSwitch]="style">
+          <debugger-tabs-service *ngSwitchCase="0" [did]="device.did" [service]="service"></debugger-tabs-service>
+          <debugger-waterfall-service *ngSwitchCase="1" [did]="device.did" [service]="service"></debugger-waterfall-service>
+        </div>
+      </div>
+    </nz-content>
+  </nz-layout>
+</div>

@@ -1,0 +1,53 @@
+<div *ngIf="service" style="width: 100%">
+  <nz-table
+    style="width: 100%"
+    #propertyTable
+    *ngIf="service.properties.size > 0"
+    [nzData]="service.getPropertyControllers()"
+    [nzSize]="'middle'"
+    [nzPageSize]="30"
+    [nzHideOnSinglePage]="true"
+    [nzWidthConfig]="['500px', '300px', '50px', '100px', '100px']"
+    nzBordered
+  >
+    <thead>
+      <tr>
+        <th>属性</th>
+        <th>值</th>
+        <th>格式</th>
+        <th>操作</th>
+        <th>操作结果</th>
+      </tr>
+    </thead>
+    <tbody>
+    <ng-template ngFor let-p [ngForOf]="propertyTable.data">
+      <tr>
+        <td>
+          <nz-tag [nzColor]="'blue'">{{ p.iid }}</nz-tag>
+          {{ p.description.get('zh-CN') }}</td
+        >
+        <td>
+          <debugger-property-controller-value [property]="p" [showTitle]="false"></debugger-property-controller-value>
+        </td>
+        <td>
+          {{ p.format.toString() }}
+        </td>
+        <td>
+          <span *ngIf="p.access.isWritable">
+            <button nz-button nzType="dashed" (click)="setProperty(p)">写入</button>
+          </span>
+        </td>
+        <td>
+          <span *ngIf="p._result.available" [ngSwitch]="p._result.status">
+            <span *ngSwitchCase='0' style="color: blue">成功</span>
+            <span *ngSwitchDefault style="color: red" nz-popover nzPopoverTitle="描述" nzPopoverContent="{{ p._result.description }}">
+              错误：{{ p._result.status }}
+            </span>
+          </span>
+        </td>
+      </tr>
+    </ng-template>
+    </tbody>
+  </nz-table>
+</div>
+

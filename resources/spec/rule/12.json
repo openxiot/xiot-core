@@ -1,0 +1,29 @@
+{
+  "id": "rule2",
+  "name": "自动化",
+  "description": "automation",
+  "format": "json",
+  "content": {
+    "trigger": {
+      "condition": {
+        "type": "property-changed",
+        "pid": "aaa.1.1",
+        "operator": "==",
+        "value": true
+      }
+    },
+    "operations": [
+      {
+        "type": "set-property",
+        "pid": "aaa.3.4",
+        "value": true
+      }
+    ]
+  },
+  "actuator": "aaa",
+  "createAt": 12345678,
+  "updateAt": 123456789,
+  "enabled": true,
+  "appId": "xxx",
+  "ownerId": "yyy"
+}

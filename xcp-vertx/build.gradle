@@ -1,0 +1,24 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'xcp-vertx'
+
+dependencies {
+    implementation project(":xiot-support-crypto-jdk7")
+    api project(":xcp-common-authentication")
+    api project(":xcp-stanza-codec-vertx")
+    api project(":xiot-support-vertx-utils")
+    api "io.vertx:vertx-core:${VertxVersion}"
+    api "io.vertx:vertx-codegen:${VertxVersion}"
+    api "io.vertx:vertx-web:${VertxVersion}"
+    api "io.vertx:vertx-web-client:${VertxVersion}"
+    api "io.vertx:vertx-mqtt:${VertxVersion}"
+    implementation "org.eclipse.paho:org.eclipse.paho.client.mqttv3:${PahoMqttv3Version}"
+    testImplementation "junit:junit:${JunitVersion}"
+    testImplementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
+}

@@ -1,0 +1,19 @@
+{
+    "message": {
+        "id": "1",
+        "topic": "urn:xiot:device",
+        "type": "summary-changed",
+        "payload": {
+            "did": "xxx",
+            "summary": {
+                "type": "urn:homekit-spec:group:lightbulb:00000005:yingtuo:zzz:1",
+                "online": true,
+                "protocol": "virtual",
+                "parentId": "aaa",
+                "lastOnline": 1728008841961,
+                "lastOffline": 1728008841961
+            },
+            "timestamp": 1640164172915
+        }
+    }
+}

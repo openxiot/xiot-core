@@ -1,0 +1,3 @@
+IF (@day == "* * ?" && @clock == "* 47 15") THEN
+    847127FFFEDCBBE8.5.1 => true;
+ENDIF

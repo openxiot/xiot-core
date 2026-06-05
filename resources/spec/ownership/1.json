@@ -1,0 +1,30 @@
+{
+    "ownerships": [
+        {
+            "appId": "xxx",
+            "ownerId": "xx",
+            "did": "abc",
+            "token": "xxxxxxxxxxxxx",
+            "cloudId": "x",
+            "createAt": 1728008841961,
+            "updateAt": 1728008841961
+        },
+        {
+            "appId": "xxx",
+            "ownerId": "xx",
+            "did": "abc",
+            "token": "xxxxxxxxxxxxx",
+            "rootId": "x",
+            "createAt": 1728008841961,
+            "updateAt": 1728008841961
+        },
+        {
+            "appId": "xxx",
+            "ownerId": "xx",
+            "did": "abc",
+            "token": "xxxxxxxxxxxxx",
+            "createAt": 1728008841961,
+            "updateAt": 1728008841961
+        }
+    ]
+}

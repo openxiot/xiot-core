@@ -1,0 +1,7 @@
+<nz-list [nzDataSource]="controller.device.getServiceControllers()" [nzRenderItem]="s" nzSplit="false" *ngIf="controller.device">
+  <ng-template #s let-service>
+    <nz-list-item>
+      <debugger-service-controller [service]="service" style="width: 100%"></debugger-service-controller>
+    </nz-list-item>
+  </ng-template>
+</nz-list>
