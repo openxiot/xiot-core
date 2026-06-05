@@ -13,9 +13,8 @@ java {
 archivesBaseName = 'xiot-support-codegen-ts-plugin'
 
 dependencies {
-    api project(":xiot-spec")
-    api project(":xiot-spec-codec-vertx")
-    api "io.vertx:vertx-core:${VertxVersion}"
+    implementation project(":xiot-spec")
+    implementation project(":xiot-spec-codec-vertx")
     implementation "org.freemarker:freemarker:2.3.30"
 
     // Use JUnit Jupiter for testing.
