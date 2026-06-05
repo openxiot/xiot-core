@@ -59,6 +59,8 @@ public class PropertyControlled<T> extends Property<T> {
 
     /**
      * 设备抽象类使用的通用读写操作，用来做透传，主要是网关使用。
+     * @param _getter property getter
+     * @param _setter property setter
      */
     public void setOperator(
             Function<PropertyOperation, Future<PropertyOperation>> _getter,
@@ -176,9 +178,6 @@ public class PropertyControlled<T> extends Property<T> {
         }
     }
 
-    /**
-     * for XcpComponent
-     */
     public void doChangeValue(Object value) {
         super.setValue(value);
         PropertyID pid = pid();

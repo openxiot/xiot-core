@@ -53,6 +53,7 @@ public interface XcpControllerServer {
      * @param vertx a vertx instance
      * @param webui WebUI资源路径，默认为null
      * @param codec a stanzaCodec instance
+     * @param handler xcp controller handler
      * @return xcp controller server over websocket
      */
     static XcpControllerServer createWs(Vertx vertx, String webui, StanzaCodec codec, XcpControllerHandler handler) {
@@ -65,6 +66,7 @@ public interface XcpControllerServer {
      * @param vertx a vertx instance
      * @param webui WebUI资源路径，默认为null
      * @param codec a stanzaCodec instance
+     * @param handler xcp controller handler
      * @param authorize 授权认证接口，通过token来验证用户身份，用于APP的事件通知。
      * @return xcp controller server over websocket
      */
@@ -85,6 +87,7 @@ public interface XcpControllerServer {
      * @param webui WebUI资源路径，默认为null
      * @param options server options
      * @param codec a stanzaCodec instance
+     * @param handler xcp controller handler
      * @return xcp controller server over websocket
      */
     static XcpControllerServer createWs(
@@ -104,6 +107,7 @@ public interface XcpControllerServer {
      * @param webui WebUI资源路径，默认为null
      * @param options server options
      * @param codec a stanzaCodec instance
+     * @param handler xcp controller handler
      * @param authorize 授权认证接口，通过token来验证用户身份，用于APP的事件通知。
      * @return xcp controller server over websocket
      */
@@ -133,7 +137,7 @@ public interface XcpControllerServer {
      * 该方法用于异步启动一个XcpControllerServer服务，并返回一个代表该服务的Future对象。
      * 通过这个Future对象，可以在服务启动完成时获取到XcpControllerServer的实例。
      *
-     * @return Future<XcpControllerServer> 代表XcpControllerServer服务的Future对象。
+     * @return xcp controller server
      */
     Future<XcpControllerServer> listen();
 

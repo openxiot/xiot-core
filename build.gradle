@@ -1,33 +1,27 @@
-allprojects  {
-    apply plugin:'java'
-    group = 'cc.openxiot'
-    version = '0.0.1-SNAPSHOT'
+plugins {
+    id 'io.github.gradle-nexus.publish-plugin' version '1.3.0'
 }
 
-subprojects {
-    apply plugin: 'java'
-    apply plugin: 'idea'
-
-    [compileJava,compileTestJava,javadoc]*.options*.encoding = 'UTF-8'
+allprojects {
+    group = 'cc.openxiot'
+    version = '0.0.1'
 
     repositories {
         mavenLocal()
         mavenCentral()
     }
+}
 
-//    task javadocJar(type: Jar, dependsOn: javadoc) {
-//        archiveClassifier = 'javadoc'
-//        from 'build/docs/javadoc'
-//    }
+subprojects {
+    apply plugin: 'java-library'
+    [compileJava, compileTestJava, javadoc]*.options*.encoding = 'UTF-8'
+}
 
-    task sourcesJar(type: Jar) {
-        archiveClassifier = 'sources'
-        from sourceSets.main.allSource
-    }
-
-    artifacts {
-        archives jar
-//        archives javadocJar
-        archives sourcesJar
+nexusPublishing {
+    repositories {
+        sonatype {
+            username = project.sonatypeUsername
+            password = project.sonatypePassword
+        }
     }
 }

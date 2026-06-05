@@ -1,34 +1,44 @@
 apply plugin: 'maven-publish'
+apply plugin: 'signing'
 
-def isReleaseBuild() {
-    return version.endsWith("SNAPSHOT") == false
-}
-
-def getRepository() {
-    if (isReleaseBuild()) {
-        return rootProject.buildscript.repositories.findByName('mvn')
-    } else {
-        return rootProject.buildscript.repositories.findByName('mvn')
-    }
+java {
+    withSourcesJar()
+    withJavadocJar()
 }
 
 publishing {
     publications {
-        publishProject(MavenPublication){
+        mavenJava(MavenPublication) {
             from components.java
-//            artifact javadocJar
-            artifact sourcesJar
-        }
-    }
 
-    repositories {
-        maven {
-            def repo = getRepository()
-            url repo.url
-            credentials {
-                username repo.credentials.username
-                password repo.credentials.password
+            pom {
+                name = project.name
+                description = "openxiot module ${project.name}"
+                url = "https://github.com/openxiot/xiot-core"
+
+                licenses {
+                    license {
+                        name = 'Apache License, Version 2.0'
+                        url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                    }
+                }
+
+                developers {
+                    developer {
+                        name = "gkcity"
+                        email = "178915185@qq.com"
+                    }
+                }
+
+                scm {
+                    url = "https://github.com/openxiot/xiot-core"
+                    connection = "scm:git:https://github.com/openxiot/xiot-core.git"
+                }
             }
         }
     }
+}
+
+signing {
+    sign publishing.publications.mavenJava
 }

@@ -46,6 +46,9 @@ public class ServiceControlled extends Service {
 
     /**
      * 设备抽象类使用的通用操作，用来做透传，主要是网关使用。
+     * @param _getter property getter
+     * @param _setter property setter
+     * @param _invoker action invoker
      */
     public void setOperator(
             Function<PropertyOperation, Future<PropertyOperation>> _getter,

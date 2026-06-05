@@ -634,9 +634,6 @@ public class MyMqttClientImpl implements MqttClient {
         return this;
     }
 
-    /**
-     * See {@link MqttClient#unsubscribe(List<String>)} )} for more details
-     */
     @Override
     public Future<Integer> unsubscribe(List<String> topics) {
 

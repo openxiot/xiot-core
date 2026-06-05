@@ -47,12 +47,14 @@ public interface XcpControllerHandler {
 
     /**
      * 读取设备影子
+     * @param did 设备ID
      * @return 设备影子
      */
     Future<DeviceShadow> getShadow(String did);
 
     /**
      * 读取多个设备影子
+     * @param deviceIds 设备ID列表
      * @return 设备影子
      */
     Future<List<DeviceShadow>> getShadows(List<String> deviceIds);

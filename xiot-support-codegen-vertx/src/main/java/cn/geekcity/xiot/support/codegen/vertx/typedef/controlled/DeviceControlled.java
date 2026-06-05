@@ -75,6 +75,9 @@ public class DeviceControlled extends DeviceInstance {
 
     /**
      * 设备抽象类使用的通用操作，用来做透传，主要是网关使用。
+     * @param _getter property getter
+     * @param _setter property setter
+     * @param _invoker action invoker
      */
     public void setOperator(
             Function<PropertyOperation, Future<PropertyOperation>> _getter,
@@ -102,6 +105,7 @@ public class DeviceControlled extends DeviceInstance {
 
     /**
      * 从DeviceControlled缓存数据中读取可读属性（设备影子），需要注意：DeviceControlled需要hold住属性值。
+     * @return shadows
      */
     public List<Shadow> getShadow() {
         List<Shadow> list = new ArrayList<>();
@@ -291,9 +295,6 @@ public class DeviceControlled extends DeviceInstance {
         }
     }
 
-    /**
-     * for XcpComponent
-     */
     public void onPropertyChanged(PropertyOperation property) {
         Service s = services().get(property.siid());
         if (s != null) {
@@ -307,9 +308,6 @@ public class DeviceControlled extends DeviceInstance {
         }
     }
 
-    /**
-     * for XcpComponent
-     */
     public void onEventOccurred(EventOperation event) {
         Service s = services().get(event.siid());
         if (s != null) {

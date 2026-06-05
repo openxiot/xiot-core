@@ -29,6 +29,9 @@ public interface XcpEventClient {
     /**
      * 建立与XcpEvent的客户端连接。
      *
+     * @param host XCP Event Server host
+     * @param port XCP Event Server port
+     * @param path XCP Event Server path
      * @param handler 当连接成功或失败时，此处理器将被调用。
      * @return 返回一个XcpEventClient实例，用于后续的通信操作。
      */

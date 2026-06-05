@@ -63,6 +63,7 @@ public interface XcpsDeviceClient {
      *
      * @param host  hostname/ip address of the XCP server
      * @param port  port of the XCP server
+     * @param connectHandler connection handler
      * @return  current XCP client instance
      */
     @Fluent

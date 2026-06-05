@@ -39,6 +39,7 @@ public class ActionControlled extends Action {
 
     /**
      * 设备抽象类使用的通用读写操作，用来做透传，主要是网关使用。
+     * @param _invoker invoker
      */
     public void setOperator(
             Function<ActionOperation, Future<ActionOperation>> _invoker

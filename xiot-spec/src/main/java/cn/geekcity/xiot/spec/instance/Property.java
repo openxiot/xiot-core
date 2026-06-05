@@ -282,6 +282,7 @@ public class Property<T> implements Comparable<Property<T>> {
     /**
      * 忽略属性是否可写，给属性的成员赋值时，使用此接口给属性赋值。
      * @param value 属性值
+     * @throws IotError error
      */
     public void put(T value) throws IotError {
         if (format() == DataFormat.COMBINATION) {
@@ -298,6 +299,7 @@ public class Property<T> implements Comparable<Property<T>> {
     /**
      * 忽略属性是否可写，给属性的成员赋值时，使用此接口给属性赋值。
      * @param value 属性值
+     * @throws IotError error
      */
     public void putValue(Object value) throws IotError {
         if (! setValue(value)) {
@@ -307,6 +309,8 @@ public class Property<T> implements Comparable<Property<T>> {
 
     /**
      * 构造组合属性值，由具体的组合属性实现，普通属性不需要实现。
+     * @param value 组合属性值
+     * @return 组合属性值
      */
     protected T valueOf(Map<Integer, Object> value) {
         return null;
