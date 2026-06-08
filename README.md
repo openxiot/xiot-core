@@ -1,3 +1,7 @@
-# XIOT核心库-Java版
+# xiot-core for java
 
-## 说明
+## how to publish
+
+```shell
+./gradlew publishAllPublicationsToSonatypeRepository closeAndReleaseSonatypeStagingRepository
+```
