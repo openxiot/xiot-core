@@ -40,5 +40,13 @@ publishing {
 }
 
 signing {
+    if (project.hasProperty('signingInMemoryKey')) {
+        useInMemoryPgpKeys(
+                project.findProperty('signingKeyId'),
+                project.findProperty('signingInMemoryKey'),
+                project.findProperty('signingPassword')
+        )
+    }
+
     sign publishing.publications.mavenJava
 }
