@@ -1,7 +1,7 @@
 package cn.geekcity.xiot.spec.codec.generic.product;
 
 import cn.geekcity.xiot.spec.codec.generic.TestBase;
-import cn.geekcity.xiot.spec.product.Product;
+import cn.geekcity.xiot.spec.product.ProductBasic;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
@@ -14,11 +14,11 @@ import java.nio.file.Files;
 import java.util.Collection;
 
 @RunWith(Parameterized.class)
-public class ProductCodecTest extends TestBase {
+public class ProductBasicCodecTest extends TestBase {
 
     @Parameterized.Parameters(name = "{0}")
     public static Collection<File> data() throws IOException {
-        String dir = "/product";
+        String dir = "/product/basic";
         return getFiles(dir);
     }
 
@@ -34,8 +34,8 @@ public class ProductCodecTest extends TestBase {
     }
 
     private void decode(JSONObject object) {
-        Product p = ProductCodec.decode(object);
-        JSONObject newObject = ProductCodec.encode(p);
+        ProductBasic p = ProductBasicCodec.decode(object);
+        JSONObject newObject = ProductBasicCodec.encode(p);
         assertEquals(object, newObject);
     }
 }

@@ -3,16 +3,16 @@ package cn.geekcity.xiot.spec.codec.generic.product;
 import cn.geekcity.xiot.spec.codec.generic.by.CreatorCodec;
 import cn.geekcity.xiot.spec.codec.generic.by.UpdaterCodec;
 import cn.geekcity.xiot.spec.definition.urn.DeviceType;
-import cn.geekcity.xiot.spec.product.Product;
+import cn.geekcity.xiot.spec.product.ProductBasic;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductCodec {
+public class ProductBasicCodec {
 
-    private ProductCodec() {
+    private ProductBasicCodec() {
     }
 
     private static List<String> decodeList(JSONArray values) {
@@ -29,8 +29,8 @@ public class ProductCodec {
         return list;
     }
 
-    public static Product decode(JSONObject o) {
-        Product product = new Product()
+    public static ProductBasic decode(JSONObject o) {
+        ProductBasic product = new ProductBasic()
                 .id(o.getString("id"))
                 .organization(o.getString("organization"))
                 .model(o.getString("model"))
@@ -54,7 +54,7 @@ public class ProductCodec {
         return product;
     }
 
-    public static JSONObject encode(Product x) {
+    public static JSONObject encode(ProductBasic x) {
         if (x.template() == null) {
             System.out.println("===> template is null !!!!");
         }
@@ -82,8 +82,8 @@ public class ProductCodec {
         return o;
     }
 
-    public static List<Product> decode(JSONArray array) {
-        List<Product> list = new ArrayList<>();
+    public static List<ProductBasic> decode(JSONArray array) {
+        List<ProductBasic> list = new ArrayList<>();
 
         if (array != null) {
             for (Object o : array) {
@@ -96,11 +96,11 @@ public class ProductCodec {
         return list;
     }
 
-    public static JSONArray encode(List<Product> array) {
+    public static JSONArray encode(List<ProductBasic> array) {
         List<JSONObject> list = new ArrayList<>();
 
         if (array != null) {
-            for (Product o : array) {
+            for (ProductBasic o : array) {
                 list.add(encode(o));
             }
         }

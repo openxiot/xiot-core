@@ -7,7 +7,7 @@ import cn.geekcity.xiot.spec.by.Updater;
 
 import java.util.List;
 
-public class Product {
+public class ProductBasic {
 
     private String id;
     private String organization;
@@ -26,7 +26,7 @@ public class Product {
         return id;
     }
 
-    public Product id(String id) {
+    public ProductBasic id(String id) {
         this.id = id;
         return this;
     }
@@ -35,7 +35,7 @@ public class Product {
         return organization;
     }
 
-    public Product organization(String group) {
+    public ProductBasic organization(String group) {
         this.organization = group;
         return this;
     }
@@ -45,7 +45,7 @@ public class Product {
         return model;
     }
 
-    public Product model(String model) {
+    public ProductBasic model(String model) {
         this.model = model;
         return this;
     }
@@ -54,7 +54,7 @@ public class Product {
         return template;
     }
 
-    public Product template(Urn template) {
+    public ProductBasic template(Urn template) {
         this.template = template;
         return this;
     }
@@ -63,12 +63,12 @@ public class Product {
         return icon;
     }
 
-    public Product icon(String icon) {
+    public ProductBasic icon(String icon) {
         this.icon = icon;
         return this;
     }
 
-    public Product name(String name) {
+    public ProductBasic name(String name) {
         this.name = name;
         return this;
     }
@@ -81,7 +81,7 @@ public class Product {
         return upgrade;
     }
 
-    public Product upgrade(List<String> upgrade) {
+    public ProductBasic upgrade(List<String> upgrade) {
         this.upgrade = upgrade;
         return this;
     }
@@ -90,7 +90,7 @@ public class Product {
         return protocol;
     }
 
-    public Product protocol(String protocol) {
+    public ProductBasic protocol(String protocol) {
         this.protocol = protocol;
         return this;
     }
@@ -99,12 +99,12 @@ public class Product {
         return lifecycle;
     }
 
-    public Product lifecycle(Lifecycle lifecycle) {
+    public ProductBasic lifecycle(Lifecycle lifecycle) {
         this.lifecycle = lifecycle;
         return this;
     }
 
-    public Product lifecycle(String lifecycle) {
+    public ProductBasic lifecycle(String lifecycle) {
         this.lifecycle = Lifecycle.fromString(lifecycle);
         return this;
     }
@@ -113,7 +113,7 @@ public class Product {
         return creator;
     }
 
-    public Product creator(Creator creator) {
+    public ProductBasic creator(Creator creator) {
         this.creator = creator;
         return this;
     }
@@ -122,7 +122,7 @@ public class Product {
         return updater;
     }
 
-    public Product updater(Updater updater) {
+    public ProductBasic updater(Updater updater) {
         this.updater = updater;
         return this;
     }
@@ -131,7 +131,7 @@ public class Product {
         return naming;
     }
 
-    public Product naming(List<String> naming) {
+    public ProductBasic naming(List<String> naming) {
         this.naming = naming;
         return this;
     }
