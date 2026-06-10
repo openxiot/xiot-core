@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+@Deprecated
 public class SpaceTreeCodec {
 
     public static JsonArray encode(SpaceTree tree) {

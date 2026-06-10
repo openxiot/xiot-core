@@ -7,6 +7,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+@Deprecated
 public class SpaceCodec {
 
     public static Space decode(JSONObject o) {

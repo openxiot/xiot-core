@@ -1,0 +1,14 @@
+{
+  "lifecycle": "development",
+  "version": {"name": "20251114113055_1", "code": 9},
+  "minUpgradeVersionCode": 6,
+  "type": "simple",
+  "simple": {
+    "url": "https://smart-h.bin",
+    "size": 1220352,
+    "memo": "正式版本v1.0.0",
+    "md5": "55b5a6620a84ac1146b96ee421cc1ef5"
+  },
+  "creator": {"id": "xxx", "name": "xxx", "timestamp": 0},
+  "updater": {"id": "xxx", "name": "xxx", "timestamp": 0}
+}

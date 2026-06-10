@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+@Deprecated
 public class SpaceLinkCodec {
 
     public static JSONArray encode(SpaceLink link) {

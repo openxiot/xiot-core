@@ -1,6 +1,7 @@
 package cn.geekcity.xiot.spec.codec.generic.product;
 
-import cn.geekcity.xiot.spec.codec.generic.lifecycle.product.VersionWithLifecycleCodec;
+import cn.geekcity.xiot.spec.codec.generic.by.CreatorCodec;
+import cn.geekcity.xiot.spec.codec.generic.by.UpdaterCodec;
 import cn.geekcity.xiot.spec.definition.urn.DeviceType;
 import cn.geekcity.xiot.spec.product.Product;
 import org.json.JSONArray;
@@ -14,57 +15,68 @@ public class ProductCodec {
     private ProductCodec() {
     }
 
+    private static List<String> decodeList(JSONArray values) {
+        List<String> list = new ArrayList<>();
+
+        if (values != null) {
+            for (Object o : values) {
+                if (o instanceof String) {
+                    list.add((String) o);
+                }
+            }
+        }
+
+        return list;
+    }
+
     public static Product decode(JSONObject o) {
         Product product = new Product()
                 .id(o.getString("id"))
-                .icon(o.getString("icon"))
-                .model(o.getString("model"))
-                .name(o.getString("name"))
                 .organization(o.getString("organization"))
-                .key(o.optString("key", null))
-                .cert(o.optString("cert", null))
-                .createBy(o.getString("createBy"))
-                .updateBy(o.getString("updateBy"))
-                .template(new DeviceType(o.getString("template")))
-                .protocol(o.getString("protocol"));
+                .model(o.getString("model"))
+                .icon(o.getString("icon"))
+                .name(o.getString("name"))
+                .upgrade(decodeList(o.getJSONArray("upgrade")))
+                .protocol(o.getString("protocol"))
+                .lifecycle(o.getString("lifecycle"))
+                .naming(decodeList(o.getJSONArray("naming")))
+                .creator(CreatorCodec.decode(o.getJSONObject("creator")))
+                .updater(UpdaterCodec.decode(o.getJSONObject("updater")));
 
-        product.createAt(o.optLong("createAt", 0L));
-        product.updateAt(o.optLong("updateAt", 0L));
-
-        JSONArray versions = o.getJSONArray("versions");
-        if (versions != null) {
-            product.versions(VersionWithLifecycleCodec.decode(versions));
+        String template = o.optString("template", null);
+        if (template != null) {
+            DeviceType type = new DeviceType(template);
+            if (! type.invalid()) {
+                product.template(type);
+            }
         }
 
         return product;
     }
 
-    public static JSONObject encode(Product product) {
+    public static JSONObject encode(Product x) {
+        if (x.template() == null) {
+            System.out.println("===> template is null !!!!");
+        }
+
         JSONObject o = new JSONObject()
-                .put("id", product.id())
-                .put("name", product.name())
-                .put("icon", product.icon())
-                .put("model", product.model())
-                .put("template", product.template().toString())
-                .put("organization", product.organization())
-                .put("key", product.key())
-                .put("cert", product.cert())
-                .put("createBy", product.createBy())
-                .put("updateBy", product.updateBy())
-                .put("protocol",product.protocol());
+                .put("id", x.id())
+                .put("organization", x.organization())
+                .put("model", x.model())
+                .put("template", x.template().toString())
+                .put("icon", x.icon())
+                .put("name", x.name())
+                .put("upgrade", x.upgrade())
+                .put("protocol", x.protocol())
+                .put("lifecycle", x.lifecycle().toString())
+                .put("naming", x.naming());
 
-        if (product.versions() != null) {
-            if (!product.versions().isEmpty()) {
-                o.put("versions", VersionWithLifecycleCodec.encode(product.versions()));
-            }
+        if (x.creator() != null) {
+            o.put("creator", CreatorCodec.encode(x.creator()));
         }
 
-        if (product.createAt() != null) {
-            o.put("createAt", product.createAtTime());
-        }
-
-        if (product.updateAt() != null) {
-            o.put("updateAt", product.updateAtTime());
+        if(x.updater()!=null){
+            o.put("updater", UpdaterCodec.encode(x.updater()));
         }
 
         return o;
@@ -84,15 +96,15 @@ public class ProductCodec {
         return list;
     }
 
-    public static JSONArray encode(List<Product> list) {
-        List<JSONObject> array = new ArrayList<>();
+    public static JSONArray encode(List<Product> array) {
+        List<JSONObject> list = new ArrayList<>();
 
-        if (list != null) {
-            for (Product product : list) {
-                array.add(encode(product));
+        if (array != null) {
+            for (Product o : array) {
+                list.add(encode(o));
             }
         }
 
-        return new JSONArray(array);
+        return new JSONArray(list);
     }
 }

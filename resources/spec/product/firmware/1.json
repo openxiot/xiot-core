@@ -1,0 +1,7 @@
+{
+  "name": "firmware",
+  "description": "固件",
+  "type": "simple",
+  "creator": {"id": "xxx","name": "xxx","timestamp": 0},
+  "updater": {"id": "xxx","name": "xxx","timestamp": 0}
+}

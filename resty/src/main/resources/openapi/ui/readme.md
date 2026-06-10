@@ -1,4 +1,4 @@
-# version
+# semanticVersion
 
 ``
 swagger-ui-5.17.10

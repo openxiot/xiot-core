@@ -1,26 +1,26 @@
 package cn.geekcity.xiot.spec.product;
 
 import cn.geekcity.xiot.spec.definition.urn.Urn;
-import cn.geekcity.xiot.spec.lifecycle.ObjectWithLifecycle;
-import cn.geekcity.xiot.spec.timestamp.UpsertTime;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
+import cn.geekcity.xiot.spec.by.Creator;
+import cn.geekcity.xiot.spec.by.Updater;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class Product extends UpsertTime {
+public class Product {
 
     private String id;
-    private String name;
-    private String icon;
+    private String organization;
     private String model;
     private Urn template;
-    private String organization;
-    private String key;
-    private String cert;
+    private String icon;
+    private String name;
+    private List<String> upgrade;
     private String protocol;
-    private String createBy;
-    private String updateBy;
-    private List<ObjectWithLifecycle<Integer>> versions = new ArrayList<>();
+    private Lifecycle lifecycle;
+    private List<String> naming;
+    private Creator creator;
+    private Updater updater;
 
     public String id() {
         return id;
@@ -28,51 +28,6 @@ public class Product extends UpsertTime {
 
     public Product id(String id) {
         this.id = id;
-        return this;
-    }
-
-    public List<ObjectWithLifecycle<Integer>> versions() {
-        return versions;
-    }
-
-    public Product versions(List<ObjectWithLifecycle<Integer>> versions) {
-        this.versions = versions;
-        return this;
-    }
-
-    public String name() {
-        return name;
-    }
-
-    public Urn template() {
-        return template;
-    }
-
-    public Product template(Urn template) {
-        this.template = template;
-        return this;
-    }
-
-    public Product name(String name) {
-        this.name = name;
-        return this;
-    }
-
-    public String icon() {
-        return icon;
-    }
-
-    public Product icon(String icon) {
-        this.icon = icon;
-        return this;
-    }
-
-    public String model() {
-        return model;
-    }
-
-    public Product model(String model) {
-        this.model = model;
         return this;
     }
 
@@ -85,39 +40,49 @@ public class Product extends UpsertTime {
         return this;
     }
 
-    public String key() {
-        return key;
+
+    public String model() {
+        return model;
     }
 
-    public Product key(String key) {
-        this.key = key;
+    public Product model(String model) {
+        this.model = model;
         return this;
     }
 
-    public String cert() {
-        return cert;
+    public Urn template() {
+        return template;
     }
 
-    public Product cert(String cert) {
-        this.cert = cert;
+    public Product template(Urn template) {
+        this.template = template;
         return this;
     }
 
-    public String createBy() {
-        return createBy;
+    public String icon() {
+        return icon;
     }
 
-    public Product createBy(String createBy) {
-        this.createBy = createBy;
+    public Product icon(String icon) {
+        this.icon = icon;
         return this;
     }
 
-    public String updateBy() {
-        return updateBy;
+    public Product name(String name) {
+        this.name = name;
+        return this;
     }
 
-    public Product updateBy(String updateBy) {
-        this.updateBy = updateBy;
+    public String name() {
+        return name;
+    }
+
+    public List<String> upgrade() {
+        return upgrade;
+    }
+
+    public Product upgrade(List<String> upgrade) {
+        this.upgrade = upgrade;
         return this;
     }
 
@@ -127,6 +92,47 @@ public class Product extends UpsertTime {
 
     public Product protocol(String protocol) {
         this.protocol = protocol;
+        return this;
+    }
+
+    public Lifecycle lifecycle() {
+        return lifecycle;
+    }
+
+    public Product lifecycle(Lifecycle lifecycle) {
+        this.lifecycle = lifecycle;
+        return this;
+    }
+
+    public Product lifecycle(String lifecycle) {
+        this.lifecycle = Lifecycle.fromString(lifecycle);
+        return this;
+    }
+
+    public Creator creator() {
+        return creator;
+    }
+
+    public Product creator(Creator creator) {
+        this.creator = creator;
+        return this;
+    }
+
+    public Updater updater() {
+        return updater;
+    }
+
+    public Product updater(Updater updater) {
+        this.updater = updater;
+        return this;
+    }
+
+    public List<String> naming() {
+        return naming;
+    }
+
+    public Product naming(List<String> naming) {
+        this.naming = naming;
         return this;
     }
 }

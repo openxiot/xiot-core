@@ -7,6 +7,7 @@ import io.vertx.core.json.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 
+@Deprecated
 public class SpaceCodec {
 
     public static Space decode(JsonObject o) {
