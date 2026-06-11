@@ -4,7 +4,7 @@ public class Updater {
 
     private String id;
     private String name;
-    private int timestamp;
+    private long timestamp;
 
     public String id() {
         return id;
@@ -24,11 +24,11 @@ public class Updater {
         return this;
     }
 
-    public int timestamp() {
+    public long timestamp() {
         return timestamp;
     }
 
-    public Updater timestamp(int timestamp) {
+    public Updater timestamp(long timestamp) {
         this.timestamp = timestamp;
         return this;
     }

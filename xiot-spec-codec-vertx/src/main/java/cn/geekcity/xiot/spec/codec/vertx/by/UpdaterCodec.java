@@ -23,6 +23,6 @@ public class UpdaterCodec {
         return new Updater()
                 .id(o.getString("id"))
                 .name(o.getString("name"))
-                .timestamp(o.getInteger("timestamp"));
+                .timestamp(o.getLong("timestamp"));
     }
 }

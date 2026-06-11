@@ -23,6 +23,6 @@ public class CreatorCodec {
         return new Creator()
                 .id(o.getString("id"))
                 .name(o.getString("name"))
-                .timestamp(o.getInt("timestamp"));
+                .timestamp(o.getLong("timestamp"));
     }
 }

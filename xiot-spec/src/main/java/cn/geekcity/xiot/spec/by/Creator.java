@@ -4,7 +4,7 @@ public class Creator {
 
     private String id;
     private String name;
-    private int timestamp;
+    private long timestamp;
 
     public String id() {
         return id;
@@ -24,11 +24,11 @@ public class Creator {
         return this;
     }
 
-    public int timestamp() {
+    public long timestamp() {
         return timestamp;
     }
 
-    public Creator timestamp(int timestamp) {
+    public Creator timestamp(long timestamp) {
         this.timestamp = timestamp;
         return this;
     }
