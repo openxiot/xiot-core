@@ -4,6 +4,7 @@ public interface Spec {
 
     String CATEGORY = "category";
     String NAME = "name";
+    String ORGANIZATION = "organization";
     String NAMESPACE = "namespace";
     String IID = "iid";
     String TYPE = "type";

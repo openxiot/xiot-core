@@ -1,4 +1,5 @@
 {
+    "organization": "xiot",
     "namespace": "homekit-spec",
     "description": {
         "zh_CN": "可调亮度的灯泡",
