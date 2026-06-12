@@ -25,15 +25,13 @@ public final class NamespaceDefinitionCodec {
     }
 
     public static NamespaceDefinition decode(JsonObject object) {
-        String organization = object.getString(Spec.ORGANIZATION, "");
-
         String namespace = object.getString(Spec.NAMESPACE, "");
         if (namespace.isEmpty()) {
             throw new IllegalArgumentException("namespace is empty");
         }
 
         Map<String, String> description = DescriptionCodec.decode(object.getValue(Spec.DESCRIPTION));
-        return new NamespaceDefinition(organization, namespace, description);
+        return new NamespaceDefinition(namespace, description);
     }
 
     public static JsonObject encode(NamespaceDefinition def) {

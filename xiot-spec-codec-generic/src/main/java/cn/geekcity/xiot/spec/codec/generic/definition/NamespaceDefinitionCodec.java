@@ -37,14 +37,13 @@ public final class NamespaceDefinitionCodec {
     }
 
     public static NamespaceDefinition decode(JSONObject object) {
-        String organization = object.optString(Spec.ORGANIZATION, "");
         String namespace = object.optString(Spec.NAMESPACE, "");
         if (namespace.isEmpty()) {
             throw new IllegalArgumentException("namespace is empty");
         }
 
         Map<String, String> description = DescriptionCodec.decode(object.get(Spec.DESCRIPTION));
-        return new NamespaceDefinition(organization, namespace, description);
+        return new NamespaceDefinition(namespace, description);
     }
 
     public static JSONObject encode(NamespaceDefinition def) {

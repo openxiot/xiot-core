@@ -8,7 +8,6 @@ import java.util.Map;
  */
 public class NamespaceDefinition {
 
-    private String organization;
     private String namespace;
     private Map<String, String> description = new HashMap<>();
 
@@ -17,12 +16,6 @@ public class NamespaceDefinition {
     }
 
     public NamespaceDefinition(String namespace, Map<String, String> description) {
-        this.namespace = namespace;
-        this.description = description;
-    }
-
-    public NamespaceDefinition(String organization, String namespace, Map<String, String> description) {
-        this.organization = organization;
         this.namespace = namespace;
         this.description = description;
     }
@@ -42,15 +35,6 @@ public class NamespaceDefinition {
 
     public NamespaceDefinition description(Map<String, String> description) {
         this.description = description;
-        return this;
-    }
-
-    public String organization() {
-        return organization;
-    }
-
-    public NamespaceDefinition organization(String organization) {
-        this.organization = organization;
         return this;
     }
 }
