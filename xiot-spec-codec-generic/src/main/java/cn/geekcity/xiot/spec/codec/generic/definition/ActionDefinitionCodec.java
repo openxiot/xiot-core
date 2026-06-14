@@ -4,6 +4,7 @@ import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.ActionDefinition;
 import cn.geekcity.xiot.spec.definition.ArgumentDefinition;
 import cn.geekcity.xiot.spec.definition.urn.ActionType;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -18,12 +19,15 @@ public final class ActionDefinitionCodec {
     private ActionDefinitionCodec() {
     }
 
-    public static ActionDefinition decode(JSONObject object) {
-        ActionType type = ActionType.parse(object.optString(Spec.TYPE, ""));
-        Map<String, String> description = DescriptionCodec.decode(object.get(Spec.DESCRIPTION));
-        List<ArgumentDefinition> in = ArgumentDefinitionCodec.decodeArray(object.optJSONArray(Spec.IN));
-        List<ArgumentDefinition> out = ArgumentDefinitionCodec.decodeArray(object.optJSONArray(Spec.OUT));
-        return new ActionDefinition(type, description, in, out);
+    public static ActionDefinition decode(JSONObject o) {
+        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        ActionType type = ActionType.parse(o.optString(Spec.TYPE, ""));
+        Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
+        List<ArgumentDefinition> in = ArgumentDefinitionCodec.decodeArray(o.optJSONArray(Spec.IN));
+        List<ArgumentDefinition> out = ArgumentDefinitionCodec.decodeArray(o.optJSONArray(Spec.OUT));
+        ActionDefinition def = new ActionDefinition(type, description, in, out);
+        def.lifecycle(lifecycle);
+        return def;
     }
 
     public static JSONObject encode(ActionDefinition def) throws JSONException {
@@ -31,12 +35,16 @@ public final class ActionDefinitionCodec {
         o.put(Spec.TYPE, def.type().toString());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));
 
-        if (def.in().size() > 0) {
+        if (!def.in().isEmpty()) {
             o.put(Spec.IN, ArgumentDefinitionCodec.encodeArray(def.in()));
         }
 
-        if (def.out().size() > 0) {
+        if (!def.out().isEmpty()) {
             o.put(Spec.OUT, ArgumentDefinitionCodec.encodeArray(def.out()));
+        }
+
+        if (def.lifecycle() != Lifecycle.UNDEFINED) {
+            o.put(Spec.LIFECYCLE, def.lifecycle().toString());
         }
 
         return o;

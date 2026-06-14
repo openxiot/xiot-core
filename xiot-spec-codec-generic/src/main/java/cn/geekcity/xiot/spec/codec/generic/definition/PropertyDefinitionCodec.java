@@ -7,6 +7,7 @@ import cn.geekcity.xiot.spec.definition.property.ValueList;
 import cn.geekcity.xiot.spec.definition.property.ValueRange;
 import cn.geekcity.xiot.spec.definition.property.data.DataFormat;
 import cn.geekcity.xiot.spec.definition.urn.PropertyType;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -21,6 +22,7 @@ public final class PropertyDefinitionCodec {
     public static <T> PropertyDefinition<T> decode(JSONObject o) {
         PropertyDefinition<T> def = new PropertyDefinition<T>();
 
+        def.lifecycle(Lifecycle.fromString(o.optString(Spec.LIFECYCLE, "")));
         def.type(PropertyType.parse(o.optString(Spec.TYPE, "")));
         def.description(DescriptionCodec.decode(o.get(Spec.DESCRIPTION)));
         def.format(DataFormat.from(o.optString(Spec.FORMAT, "")));
@@ -88,6 +90,10 @@ public final class PropertyDefinitionCodec {
 
         if (def.element() != null) {
             o.put(Spec.ELEMENT, ElementDefinitionCodec.encode(def.element()));
+        }
+
+        if (def.lifecycle() != Lifecycle.UNDEFINED) {
+            o.put(Spec.LIFECYCLE, def.lifecycle().toString());
         }
 
         return o;

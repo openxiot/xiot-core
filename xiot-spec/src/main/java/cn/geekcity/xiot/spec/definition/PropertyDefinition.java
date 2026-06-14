@@ -5,6 +5,7 @@ import cn.geekcity.xiot.spec.definition.property.ConstraintValue;
 import cn.geekcity.xiot.spec.definition.property.data.DataFormat;
 import cn.geekcity.xiot.spec.definition.property.data.DataValue;
 import cn.geekcity.xiot.spec.definition.urn.PropertyType;
+import cn.geekcity.xiot.spec.lifecycle.WithLifecycle;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,7 +15,7 @@ import java.util.Map;
 /**
  * @author ouyang
  */
-public class PropertyDefinition<T> {
+public class PropertyDefinition<T> extends WithLifecycle {
 
     private PropertyType type;
     private Map<String, String> description = new HashMap<>();

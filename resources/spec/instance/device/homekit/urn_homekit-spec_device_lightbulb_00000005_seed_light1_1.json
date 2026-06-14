@@ -1,5 +1,6 @@
 {
     "type": "urn:homekit-spec:device:lightbulb:00000005:seed:light1:1",
+    "lifecycle": "preview",
     "description": "普通灯泡_TS",
     "services": [
         {

@@ -1,5 +1,6 @@
 {
   "type": "urn:knowin-spec:device:coffeeman:00000002:ks:coffeeman:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "Coffee Machine",
     "zh-TW": "咖啡機",

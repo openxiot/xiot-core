@@ -6,6 +6,7 @@ import cn.geekcity.xiot.spec.definition.urn.Urn;
 import cn.geekcity.xiot.spec.definition.urn.UrnType;
 import cn.geekcity.xiot.spec.instance.DeviceInstance;
 import cn.geekcity.xiot.spec.instance.Service;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 
@@ -19,11 +20,16 @@ public final class DeviceInstanceCodec {
     private DeviceInstanceCodec() {
     }
 
-    public static DeviceInstance decode(JsonObject object) {
-        Urn type = new Urn(Arrays.asList(UrnType.DEVICE, UrnType.GROUP), object.getString(Spec.TYPE, ""));
-        Map<String, String> description = DescriptionCodec.decode(object.getValue(Spec.DESCRIPTION));
-        List<Service> services = ServiceCodec.decode(object.getJsonArray(Spec.SERVICES));
-        return new DeviceInstance(type, description, services);
+    public static DeviceInstance decode(JsonObject o) {
+        Lifecycle lifecycle = Lifecycle.fromString(o.getString(Spec.LIFECYCLE, ""));
+        Urn type = new Urn(Arrays.asList(UrnType.DEVICE, UrnType.GROUP), o.getString(Spec.TYPE, ""));
+        Map<String, String> description = DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION));
+        List<Service> services = ServiceCodec.decode(o.getJsonArray(Spec.SERVICES));
+
+        DeviceInstance instance = new DeviceInstance(type, description, services);
+        instance.lifecycle(lifecycle);
+
+        return instance;
     }
 
 
@@ -36,6 +42,11 @@ public final class DeviceInstanceCodec {
         }
 
         o.put(Spec.SERVICES, new JsonArray(device.services().values().stream().sorted().map(ServiceCodec::encode).collect(Collectors.toList())));
+
+        if (device.lifecycle() != Lifecycle.UNDEFINED) {
+            o.put(Spec.LIFECYCLE, device.lifecycle().toString());
+        }
+
         return o;
     }
 }

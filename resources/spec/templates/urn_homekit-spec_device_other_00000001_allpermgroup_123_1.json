@@ -1,5 +1,6 @@
 {
   "type": "urn:homekit-spec:device:other:00000001:allpermgroup:123:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "test123",
     "zh-TW": "test123",

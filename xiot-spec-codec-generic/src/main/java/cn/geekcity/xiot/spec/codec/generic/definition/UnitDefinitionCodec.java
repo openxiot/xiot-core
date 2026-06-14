@@ -3,6 +3,7 @@ package cn.geekcity.xiot.spec.codec.generic.definition;
 import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.UnitDefinition;
 import cn.geekcity.xiot.spec.definition.urn.UnitType;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -37,16 +38,24 @@ public final class UnitDefinitionCodec {
         return list;
     }
 
-    public static UnitDefinition decode(JSONObject object) {
-        UnitType type = UnitType.parse(object.optString(Spec.TYPE, ""));
-        Map<String, String> description = DescriptionCodec.decode(object.get(Spec.DESCRIPTION));
-        return new UnitDefinition(type, description);
+    public static UnitDefinition decode(JSONObject o) {
+        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        UnitType type = UnitType.parse(o.optString(Spec.TYPE, ""));
+        Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
+        UnitDefinition def = new UnitDefinition(type, description);
+        def.lifecycle(lifecycle);
+        return def;
     }
 
     public static JSONObject encode(UnitDefinition def) {
         JSONObject o = new JSONObject();
         o.put(Spec.TYPE, def.type().toString());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));
+
+        if (def.lifecycle() != Lifecycle.UNDEFINED) {
+            o.put(Spec.LIFECYCLE, def.lifecycle().toString());
+        }
+
         return o;
     }
 }

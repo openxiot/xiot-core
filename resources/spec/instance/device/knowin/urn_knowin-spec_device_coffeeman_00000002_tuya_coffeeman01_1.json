@@ -1,5 +1,6 @@
 {
   "type": "urn:knowin-spec:device:coffeeman:00000002:tuya:coffeeman01:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "Tuya Cofeeman",
     "zh-TW": "塗鴉咖啡機",

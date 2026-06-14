@@ -6,6 +6,7 @@ import cn.geekcity.xiot.spec.definition.urn.Urn;
 import cn.geekcity.xiot.spec.definition.urn.UrnType;
 import cn.geekcity.xiot.spec.instance.DeviceInstance;
 import cn.geekcity.xiot.spec.instance.Service;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -21,18 +22,28 @@ public final class DeviceInstanceCodec {
     private DeviceInstanceCodec() {
     }
 
-    public static DeviceInstance decode(JSONObject object) {
-        Urn type = new Urn(Arrays.asList(UrnType.DEVICE, UrnType.GROUP), object.optString(Spec.TYPE, ""));
-        Map<String, String> description = DescriptionCodec.decode(object.get(Spec.DESCRIPTION));
-        List<Service> services = ServiceCodec.decode(object.optJSONArray(Spec.SERVICES));
-        return new DeviceInstance(type, description, services);
+    public static DeviceInstance decode(JSONObject o) {
+        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+
+        Urn type = new Urn(Arrays.asList(UrnType.DEVICE, UrnType.GROUP), o.optString(Spec.TYPE, ""));
+        Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
+        List<Service> services = ServiceCodec.decode(o.optJSONArray(Spec.SERVICES));
+
+        DeviceInstance instance = new DeviceInstance(type, description, services);
+        instance.lifecycle(lifecycle);
+        return instance;
     }
 
     public static JSONObject encode(DeviceInstance device) {
         JSONObject o = new JSONObject();
+
+        if (device.lifecycle() != Lifecycle.UNDEFINED) {
+            o.put(Spec.LIFECYCLE, device.lifecycle().toString());
+        }
+
         o.put(Spec.TYPE, device.type().toString());
 
-        if (device.description().size() > 0) {
+        if (!device.description().isEmpty()) {
             o.put(Spec.DESCRIPTION, DescriptionCodec.encode(device.description()));
         }
 

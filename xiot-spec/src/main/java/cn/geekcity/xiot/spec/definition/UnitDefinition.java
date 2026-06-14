@@ -1,6 +1,7 @@
 package cn.geekcity.xiot.spec.definition;
 
 import cn.geekcity.xiot.spec.definition.urn.UnitType;
+import cn.geekcity.xiot.spec.lifecycle.WithLifecycle;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -9,7 +10,7 @@ import java.util.Map;
  * only for console
  * @author ouyang
  */
-public class UnitDefinition {
+public class UnitDefinition extends WithLifecycle {
 
     private final UnitType type;
     private Map<String, String> description = new HashMap<>();

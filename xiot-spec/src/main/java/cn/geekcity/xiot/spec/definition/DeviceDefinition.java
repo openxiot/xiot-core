@@ -1,6 +1,7 @@
 package cn.geekcity.xiot.spec.definition;
 
 import cn.geekcity.xiot.spec.definition.urn.DeviceType;
+import cn.geekcity.xiot.spec.lifecycle.WithLifecycle;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -8,7 +9,7 @@ import java.util.Map;
 /**
  * @author ouyang
  */
-public class DeviceDefinition {
+public class DeviceDefinition extends WithLifecycle {
 
     private final String category;
     private final DeviceType type;

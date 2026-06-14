@@ -1,5 +1,6 @@
 {
   "type": "urn:xiot-spec:device:gateway:00000004:test:array:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "Homepad",
     "zh-TW": "中控屏",

@@ -1,12 +1,13 @@
 package cn.geekcity.xiot.spec.instance;
 
 import cn.geekcity.xiot.spec.definition.urn.Urn;
+import cn.geekcity.xiot.spec.lifecycle.WithLifecycle;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class DeviceInstance {
+public class DeviceInstance extends WithLifecycle {
 
     private Urn type;
     private Map<String, String> description = new HashMap<>();

@@ -1,5 +1,6 @@
 {
   "type": "urn:knowin-spec:device:gateway:00000001:ks:insight:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "Insight",
     "zh-TW": "如影中控屏",

@@ -1,5 +1,6 @@
 {
     "type": "urn:homekit-spec:device:lightbulb:00010001:arrizo-v1",
+    "lifecycle": "preview",
     "description": "Lightbulb",
     "services": [
         {

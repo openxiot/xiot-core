@@ -1,5 +1,6 @@
 {
   "type": "urn:homekit-spec:device:switch:00000008:ks:s2:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "Two-key switch",
     "zh-TW": "雙鍵開關",

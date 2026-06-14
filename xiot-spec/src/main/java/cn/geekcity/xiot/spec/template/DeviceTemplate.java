@@ -1,6 +1,7 @@
 package cn.geekcity.xiot.spec.template;
 
 import cn.geekcity.xiot.spec.definition.urn.DeviceType;
+import cn.geekcity.xiot.spec.lifecycle.WithLifecycle;
 
 import java.util.HashMap;
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.Map;
 /**
  * @author ouyang
  */
-public class DeviceTemplate {
+public class DeviceTemplate extends WithLifecycle {
 
     private DeviceType type;
     private Map<String, String> description = new HashMap<>();

@@ -1,5 +1,6 @@
 {
   "type": "urn:homekit-spec:device:lightbulb:00000005:ks:b1:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "Ordinary bulb",
     "zh-TW": "普通燈泡",

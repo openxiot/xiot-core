@@ -4,6 +4,7 @@ import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.ArgumentDefinition;
 import cn.geekcity.xiot.spec.definition.EventDefinition;
 import cn.geekcity.xiot.spec.definition.urn.EventType;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import io.vertx.core.json.JsonObject;
 
 import java.util.List;
@@ -23,11 +24,14 @@ public final class EventDefinitionCodec {
         return list.stream().map(EventDefinitionCodec::encode).collect(Collectors.toList());
     }
 
-    public static EventDefinition decode(JsonObject object) {
-        EventType type = EventType.parse(object.getString(Spec.TYPE, ""));
-        Map<String, String> description = DescriptionCodec.decode(object.getValue(Spec.DESCRIPTION));
-        List<ArgumentDefinition> arguments = ArgumentDefinitionCodec.decode(object.getJsonArray(Spec.ARGUMENTS, null));
-        return new EventDefinition(type, description, arguments);
+    public static EventDefinition decode(JsonObject o) {
+        Lifecycle lifecycle = Lifecycle.fromString(o.getString(Spec.LIFECYCLE, ""));
+        EventType type = EventType.parse(o.getString(Spec.TYPE, ""));
+        Map<String, String> description = DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION));
+        List<ArgumentDefinition> arguments = ArgumentDefinitionCodec.decode(o.getJsonArray(Spec.ARGUMENTS, null));
+        EventDefinition def = new EventDefinition(type, description, arguments);
+        def.lifecycle(lifecycle);
+        return def;
     }
 
     public static JsonObject encode(EventDefinition def) {
@@ -35,8 +39,12 @@ public final class EventDefinitionCodec {
         o.put(Spec.TYPE, def.type().toString());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));
 
-        if (def.arguments().size() > 0) {
+        if (!def.arguments().isEmpty()) {
             o.put(Spec.ARGUMENTS, ArgumentDefinitionCodec.encode(def.arguments()));
+        }
+
+        if (def.lifecycle() != Lifecycle.UNDEFINED) {
+            o.put(Spec.LIFECYCLE, def.lifecycle().toString());
         }
 
         return o;

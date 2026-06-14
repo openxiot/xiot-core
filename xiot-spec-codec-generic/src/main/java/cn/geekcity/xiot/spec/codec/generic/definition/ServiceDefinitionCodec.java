@@ -9,6 +9,7 @@ import cn.geekcity.xiot.spec.definition.urn.ActionType;
 import cn.geekcity.xiot.spec.definition.urn.EventType;
 import cn.geekcity.xiot.spec.definition.urn.PropertyType;
 import cn.geekcity.xiot.spec.definition.urn.ServiceType;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -20,18 +21,21 @@ public final class ServiceDefinitionCodec {
     private ServiceDefinitionCodec() {
     }
 
-    public static ServiceDefinition decode(JSONObject object) {
-        ServiceType type = ServiceType.parse(object.optString(Spec.TYPE, ""));
-        Map<String, String> description = DescriptionCodec.decode(object.get(Spec.DESCRIPTION));
+    public static ServiceDefinition decode(JSONObject o) {
+        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        ServiceType type = ServiceType.parse(o.optString(Spec.TYPE, ""));
+        Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
 
-        List<PropertyType> requiredProperties = PropertyTypeCodec.decode(object.optJSONArray(Spec.REQUIRED_PROPERTIES));
-        List<PropertyType> optionalProperties = PropertyTypeCodec.decode(object.optJSONArray(Spec.OPTIONAL_PROPERTIES));
-        List<ActionType> requiredActions = ActionTypeCodec.decode(object.optJSONArray(Spec.REQUIRED_ACTIONS));
-        List<ActionType> optionalActions = ActionTypeCodec.decode(object.optJSONArray(Spec.OPTIONAL_ACTIONS));
-        List<EventType> requiredEvents = EventTypeCodec.decode(object.optJSONArray(Spec.REQUIRED_EVENTS));
-        List<EventType> optionalEvents = EventTypeCodec.decode(object.optJSONArray(Spec.OPTIONAL_EVENTS));
-        return new ServiceDefinition(type, description, requiredProperties, optionalProperties,
+        List<PropertyType> requiredProperties = PropertyTypeCodec.decode(o.optJSONArray(Spec.REQUIRED_PROPERTIES));
+        List<PropertyType> optionalProperties = PropertyTypeCodec.decode(o.optJSONArray(Spec.OPTIONAL_PROPERTIES));
+        List<ActionType> requiredActions = ActionTypeCodec.decode(o.optJSONArray(Spec.REQUIRED_ACTIONS));
+        List<ActionType> optionalActions = ActionTypeCodec.decode(o.optJSONArray(Spec.OPTIONAL_ACTIONS));
+        List<EventType> requiredEvents = EventTypeCodec.decode(o.optJSONArray(Spec.REQUIRED_EVENTS));
+        List<EventType> optionalEvents = EventTypeCodec.decode(o.optJSONArray(Spec.OPTIONAL_EVENTS));
+        ServiceDefinition def = new ServiceDefinition(type, description, requiredProperties, optionalProperties,
                 requiredActions, optionalActions, requiredEvents, optionalEvents);
+        def.lifecycle(lifecycle);
+        return def;
     }
 
     public static JSONObject encode(ServiceDefinition def) throws JSONException {
@@ -39,28 +43,32 @@ public final class ServiceDefinitionCodec {
         o.put(Spec.TYPE, def.type().toString());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));
 
-        if (def.requiredProperties().size() > 0) {
+        if (!def.requiredProperties().isEmpty()) {
             o.put(Spec.REQUIRED_PROPERTIES, PropertyTypeCodec.encode(def.requiredProperties()));
         }
 
-        if (def.optionalProperties().size() > 0) {
+        if (!def.optionalProperties().isEmpty()) {
             o.put(Spec.OPTIONAL_PROPERTIES, PropertyTypeCodec.encode(def.optionalProperties()));
         }
 
-        if (def.requiredActions().size() > 0) {
+        if (!def.requiredActions().isEmpty()) {
             o.put(Spec.REQUIRED_ACTIONS, ActionTypeCodec.encode(def.requiredActions()));
         }
 
-        if (def.optionalActions().size()> 0) {
+        if (!def.optionalActions().isEmpty()) {
             o.put(Spec.OPTIONAL_ACTIONS, ActionTypeCodec.encode(def.optionalActions()));
         }
 
-        if (def.requiredEvents().size() > 0) {
+        if (!def.requiredEvents().isEmpty()) {
             o.put(Spec.REQUIRED_EVENTS, EventTypeCodec.encode(def.requiredEvents()));
         }
 
-        if (def.optionalEvents().size() > 0) {
+        if (!def.optionalEvents().isEmpty()) {
             o.put(Spec.OPTIONAL_EVENTS, EventTypeCodec.encode(def.optionalEvents()));
+        }
+
+        if (def.lifecycle() != Lifecycle.UNDEFINED) {
+            o.put(Spec.LIFECYCLE, def.lifecycle().toString());
         }
 
         return o;

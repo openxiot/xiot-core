@@ -1,6 +1,7 @@
 package cn.geekcity.xiot.spec.definition;
 
 import cn.geekcity.xiot.spec.definition.urn.EventType;
+import cn.geekcity.xiot.spec.lifecycle.WithLifecycle;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,7 +11,7 @@ import java.util.Map;
 /**
  * @author ouyang
  */
-public class EventDefinition {
+public class EventDefinition extends WithLifecycle {
 
     private EventType type;
     private Map<String, String> description = new HashMap<>();

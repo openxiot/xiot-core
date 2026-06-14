@@ -1,5 +1,6 @@
 {
   "type": "urn:miot-spec-v2:device:light:0000A001:ks:light:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "Light",
     "zh-TW": "燈",

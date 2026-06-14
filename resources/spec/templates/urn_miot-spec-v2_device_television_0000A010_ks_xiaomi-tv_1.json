@@ -1,5 +1,6 @@
 {
   "type": "urn:miot-spec-v2:device:television:0000A010:ks:xiaomi-tv:1",
+  "lifecycle": "preview",
   "description": {
     "en-US": "Xiaomi Television",
     "zh-TW": "小米电视",

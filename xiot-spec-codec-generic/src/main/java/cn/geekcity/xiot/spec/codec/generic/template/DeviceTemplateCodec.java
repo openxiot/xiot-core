@@ -3,6 +3,7 @@ package cn.geekcity.xiot.spec.codec.generic.template;
 import cn.geekcity.xiot.spec.codec.generic.definition.DescriptionCodec;
 import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.urn.DeviceType;
+import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import cn.geekcity.xiot.spec.template.DeviceTemplate;
 import cn.geekcity.xiot.spec.template.ServiceTemplate;
 import org.json.JSONArray;
@@ -46,16 +47,25 @@ public final class DeviceTemplateCodec {
     }
 
     public static DeviceTemplate decode(JSONObject o) {
+        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
         DeviceType type = DeviceType.parse(o.getString(Spec.TYPE));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
         List<ServiceTemplate> services = ServiceTemplateCodec.decode(o.optJSONArray(Spec.SERVICES));
-        return new DeviceTemplate(type, description, services);
+        DeviceTemplate template = new DeviceTemplate(type, description, services);
+        template.lifecycle(lifecycle);
+        return template;
     }
 
     public static JSONObject encode(DeviceTemplate template) {
-        return new JSONObject()
+        JSONObject o = new JSONObject()
                 .put(Spec.TYPE, template.type().toString())
                 .put(Spec.DESCRIPTION, DescriptionCodec.encode(template.description()))
                 .put(Spec.SERVICES, ServiceTemplateCodec.encode(template.services().values()));
+
+        if (template.lifecycle() != Lifecycle.UNDEFINED) {
+            o.put(Spec.LIFECYCLE, template.lifecycle().toString());
+        }
+
+        return o;
     }
 }

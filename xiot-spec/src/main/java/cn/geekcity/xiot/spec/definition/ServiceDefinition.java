@@ -4,6 +4,7 @@ import cn.geekcity.xiot.spec.definition.urn.ActionType;
 import cn.geekcity.xiot.spec.definition.urn.EventType;
 import cn.geekcity.xiot.spec.definition.urn.PropertyType;
 import cn.geekcity.xiot.spec.definition.urn.ServiceType;
+import cn.geekcity.xiot.spec.lifecycle.WithLifecycle;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -13,7 +14,7 @@ import java.util.Map;
 /**
  * @author ouyang
  */
-public class ServiceDefinition {
+public class ServiceDefinition extends WithLifecycle {
 
     private ServiceType type;
     private Map<String, String> description = new HashMap<>();

@@ -1,5 +1,6 @@
 {
     "type": "urn:homekit-spec:device:window-covering:0000000e:know:windows1:1",
+    "lifecycle": "preview",
     "description": {
       "en-US": "window-covering",
       "zh-TW": "窗簾",
