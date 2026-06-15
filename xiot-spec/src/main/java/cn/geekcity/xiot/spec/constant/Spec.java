@@ -2,6 +2,7 @@ package cn.geekcity.xiot.spec.constant;
 
 public interface Spec {
 
+    String VISIBILITY = "visibility";
     String LIFECYCLE = "lifecycle";
     String CATEGORY = "category";
     String NAME = "name";

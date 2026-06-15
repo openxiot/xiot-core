@@ -2,6 +2,7 @@ package cn.geekcity.xiot.spec.codec.generic.definition;
 
 import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.NamespaceDefinition;
+import cn.geekcity.xiot.spec.visibility.Visibility;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -37,19 +38,29 @@ public final class NamespaceDefinitionCodec {
     }
 
     public static NamespaceDefinition decode(JSONObject object) {
+        String visibility = object.optString(Spec.VISIBILITY, "");
+
         String namespace = object.optString(Spec.NAMESPACE, "");
         if (namespace.isEmpty()) {
             throw new IllegalArgumentException("namespace is empty");
         }
 
         Map<String, String> description = DescriptionCodec.decode(object.get(Spec.DESCRIPTION));
-        return new NamespaceDefinition(namespace, description);
+        NamespaceDefinition def = new NamespaceDefinition(namespace, description);
+        def.visibility(visibility);
+
+        return def;
     }
 
     public static JSONObject encode(NamespaceDefinition def) {
         JSONObject o = new JSONObject();
         o.put(Spec.NAMESPACE, def.namespace());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));
+
+        if (def.visibility() != Visibility.UNDEFINED) {
+            o.put(Spec.VISIBILITY, def.visibility().toString());
+        }
+
         return o;
     }
 }

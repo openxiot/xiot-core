@@ -1,5 +1,7 @@
 package cn.geekcity.xiot.spec.definition;
 
+import cn.geekcity.xiot.spec.visibility.Visibility;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -10,6 +12,7 @@ public class NamespaceDefinition {
 
     private String namespace;
     private Map<String, String> description = new HashMap<>();
+    private Visibility visibility = Visibility.PUBLIC;
 
     public NamespaceDefinition(String namespace) {
         this.namespace = namespace;
@@ -36,5 +39,18 @@ public class NamespaceDefinition {
     public NamespaceDefinition description(Map<String, String> description) {
         this.description = description;
         return this;
+    }
+
+    public Visibility visibility() {
+        return visibility;
+    }
+
+    public NamespaceDefinition visibility(Visibility visibility) {
+        this.visibility = visibility;
+        return this;
+    }
+
+    public NamespaceDefinition visibility(String visibility) {
+        return visibility(Visibility.of(visibility));
     }
 }
