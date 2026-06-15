@@ -13,6 +13,7 @@ public class NamespaceDefinition {
     private String namespace;
     private Map<String, String> description = new HashMap<>();
     private Visibility visibility = Visibility.UNDEFINED;
+    private String organization;
 
     public NamespaceDefinition(String namespace) {
         this.namespace = namespace;
@@ -52,5 +53,14 @@ public class NamespaceDefinition {
 
     public NamespaceDefinition visibility(String visibility) {
         return visibility(Visibility.of(visibility));
+    }
+
+    public String organization() {
+        return organization;
+    }
+
+    public NamespaceDefinition organization(String organization) {
+        this.organization = organization;
+        return this;
     }
 }

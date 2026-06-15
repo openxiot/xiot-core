@@ -38,6 +38,7 @@ public final class NamespaceDefinitionCodec {
     }
 
     public static NamespaceDefinition decode(JSONObject object) {
+        String organization = object.optString(Spec.ORGANIZATION, "");
         String visibility = object.optString(Spec.VISIBILITY, "");
 
         String namespace = object.optString(Spec.NAMESPACE, "");
@@ -48,6 +49,7 @@ public final class NamespaceDefinitionCodec {
         Map<String, String> description = DescriptionCodec.decode(object.get(Spec.DESCRIPTION));
         NamespaceDefinition def = new NamespaceDefinition(namespace, description);
         def.visibility(visibility);
+        def.organization(organization);
 
         return def;
     }
@@ -57,12 +59,16 @@ public final class NamespaceDefinitionCodec {
         o.put(Spec.NAMESPACE, def.namespace());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));
 
+        if (def.organization() != null) {
+            o.put(Spec.ORGANIZATION, def.organization());
+        }
+
         if (def.visibility() != null) {
             if (def.visibility() != Visibility.UNDEFINED) {
                 o.put(Spec.VISIBILITY, def.visibility().toString());
             }
         }
-    
+
         return o;
     }
 }
