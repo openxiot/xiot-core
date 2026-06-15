@@ -57,10 +57,12 @@ public final class NamespaceDefinitionCodec {
         o.put(Spec.NAMESPACE, def.namespace());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));
 
-        if (def.visibility() != Visibility.UNDEFINED) {
-            o.put(Spec.VISIBILITY, def.visibility().toString());
+        if (def.visibility() != null) {
+            if (def.visibility() != Visibility.UNDEFINED) {
+                o.put(Spec.VISIBILITY, def.visibility().toString());
+            }
         }
-
+    
         return o;
     }
 }

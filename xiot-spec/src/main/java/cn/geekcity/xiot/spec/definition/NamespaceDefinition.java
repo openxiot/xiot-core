@@ -12,7 +12,7 @@ public class NamespaceDefinition {
 
     private String namespace;
     private Map<String, String> description = new HashMap<>();
-    private Visibility visibility = Visibility.PUBLIC;
+    private Visibility visibility = Visibility.UNDEFINED;
 
     public NamespaceDefinition(String namespace) {
         this.namespace = namespace;
