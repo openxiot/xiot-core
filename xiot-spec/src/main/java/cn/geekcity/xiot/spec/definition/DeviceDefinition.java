@@ -11,23 +11,16 @@ import java.util.Map;
  */
 public class DeviceDefinition extends WithLifecycle {
 
-    private final String category;
     private final DeviceType type;
     private Map<String, String> description = new HashMap<>();
 
-    public DeviceDefinition(String category, DeviceType type) {
-        this.category = category;
+    public DeviceDefinition(DeviceType type) {
         this.type = type;
     }
 
-    public DeviceDefinition(String category, DeviceType type, Map<String, String> description) {
-        this.category = category;
+    public DeviceDefinition(DeviceType type, Map<String, String> description) {
         this.type = type;
         this.description = description;
-    }
-
-    public String category() {
-        return category;
     }
 
     public DeviceType type() {

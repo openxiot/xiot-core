@@ -28,21 +28,16 @@ public final class DeviceDefinitionCodec {
 
     public static DeviceDefinition decode(JsonObject o) {
         Lifecycle lifecycle = Lifecycle.fromString(o.getString(Spec.LIFECYCLE, ""));
-        String category = o.getString(Spec.CATEGORY, null);
         DeviceType type = DeviceType.parse(o.getString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION));
 
-        DeviceDefinition def = new DeviceDefinition(category, type, description);
+        DeviceDefinition def = new DeviceDefinition(type, description);
         def.lifecycle(lifecycle);
         return def;
     }
 
     public static JsonObject encode(DeviceDefinition def) {
         JsonObject o = new JsonObject();
-
-        if (def.category() != null) {
-            o.put(Spec.CATEGORY, def.category());
-        }
 
         o.put(Spec.TYPE, def.type().toString());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));

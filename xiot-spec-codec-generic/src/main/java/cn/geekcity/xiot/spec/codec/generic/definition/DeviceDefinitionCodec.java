@@ -19,20 +19,15 @@ public final class DeviceDefinitionCodec {
 
     public static DeviceDefinition decode(JSONObject o) {
         Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
-        String category = o.optString(Spec.CATEGORY, null);
         DeviceType type = DeviceType.parse(o.optString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
-        DeviceDefinition def = new DeviceDefinition(category, type, description);
+        DeviceDefinition def = new DeviceDefinition(type, description);
         def.lifecycle(lifecycle);
         return def;
     }
 
     public static JSONObject encode(DeviceDefinition def) throws JSONException {
         JSONObject o = new JSONObject();
-
-        if (def.category() != null) {
-            o.put(Spec.CATEGORY, def.category());
-        }
 
         o.put(Spec.TYPE, def.type().toString());
         o.put(Spec.DESCRIPTION, DescriptionCodec.encode(def.description()));
