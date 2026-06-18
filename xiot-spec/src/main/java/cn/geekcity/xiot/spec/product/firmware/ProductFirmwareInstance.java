@@ -25,7 +25,7 @@ public class ProductFirmwareInstance {
     }
 
     public ProductFirmwareInstance lifecycle(String lifecycle) {
-        this.lifecycle = Lifecycle.fromString(lifecycle);
+        this.lifecycle = Lifecycle.of(lifecycle);
         return this;
     }
 

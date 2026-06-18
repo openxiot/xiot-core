@@ -47,7 +47,7 @@ public final class DeviceTemplateCodec {
     }
 
     public static DeviceTemplate decode(JSONObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.optString(Spec.LIFECYCLE, ""));
         DeviceType type = DeviceType.parse(o.getString(Spec.TYPE));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
         List<ServiceTemplate> services = ServiceTemplateCodec.decode(o.optJSONArray(Spec.SERVICES));

@@ -35,7 +35,7 @@ public final class CloudConfigWithLifecycleCodec {
     }
 
     public static ObjectWithLifecycle<CloudConfig> decode(JsonObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.getString("lifecycle"));
+        Lifecycle lifecycle = Lifecycle.of(o.getString("lifecycle"));
         JsonObject obj = o.getJsonObject("cloud");
         return new ObjectWithLifecycle<>(lifecycle, CloudConfigCodec.decode(obj));
     }

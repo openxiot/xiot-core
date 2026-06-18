@@ -18,7 +18,7 @@ public enum Lifecycle {
         return this.value;
     }
 
-    public static Lifecycle fromString(String s) {
+    public static Lifecycle of(String s) {
         if (s != null) {
             for (Lifecycle t : values()) {
                 if (t.toString().equals(s)) {

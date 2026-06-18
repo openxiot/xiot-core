@@ -30,7 +30,7 @@ public final class ServiceDefinitionCodec {
     }
 
     public static ServiceDefinition decode(JsonObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.getString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.getString(Spec.LIFECYCLE, ""));
         ServiceType type = ServiceType.parse(o.getString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION));
 

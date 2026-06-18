@@ -23,7 +23,7 @@ public final class DeviceInstanceCodec {
     }
 
     public static DeviceInstance decode(JSONObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.optString(Spec.LIFECYCLE, ""));
 
         Urn type = new Urn(Arrays.asList(UrnType.DEVICE, UrnType.GROUP), o.optString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));

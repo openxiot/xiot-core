@@ -33,7 +33,7 @@ public class ProductWizard {
     }
 
     public ProductWizard lifecycle(String lifecycle) {
-        this.lifecycle = Lifecycle.fromString(lifecycle);
+        this.lifecycle = Lifecycle.of(lifecycle);
         return this;
     }
 

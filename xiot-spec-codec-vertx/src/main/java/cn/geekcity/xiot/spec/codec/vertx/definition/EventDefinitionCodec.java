@@ -25,7 +25,7 @@ public final class EventDefinitionCodec {
     }
 
     public static EventDefinition decode(JsonObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.getString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.getString(Spec.LIFECYCLE, ""));
         EventType type = EventType.parse(o.getString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION));
         List<ArgumentDefinition> arguments = ArgumentDefinitionCodec.decode(o.getJsonArray(Spec.ARGUMENTS, null));

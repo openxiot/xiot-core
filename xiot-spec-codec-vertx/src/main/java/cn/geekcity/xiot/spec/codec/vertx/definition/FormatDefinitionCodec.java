@@ -27,7 +27,7 @@ public final class FormatDefinitionCodec {
     }
 
     public static FormatDefinition decode(JsonObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.getString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.getString(Spec.LIFECYCLE, ""));
         FormatType type = FormatType.parse(o.getString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION));
         FormatDefinition def = new FormatDefinition(type, description);

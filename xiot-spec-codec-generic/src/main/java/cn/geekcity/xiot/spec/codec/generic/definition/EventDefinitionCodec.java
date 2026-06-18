@@ -17,7 +17,7 @@ public final class EventDefinitionCodec {
     }
 
     public static EventDefinition decode(JSONObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.optString(Spec.LIFECYCLE, ""));
         EventType type = EventType.parse(o.optString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
         List<ArgumentDefinition> arguments = ArgumentDefinitionCodec.decodeArray(o.optJSONArray(Spec.ARGUMENTS));

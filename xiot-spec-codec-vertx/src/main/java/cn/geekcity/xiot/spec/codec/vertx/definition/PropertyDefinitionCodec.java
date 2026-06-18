@@ -32,7 +32,7 @@ public final class PropertyDefinitionCodec {
     public static <T> PropertyDefinition<T> decode(JsonObject o) {
         PropertyDefinition<T> def = new PropertyDefinition<T>();
 
-        def.lifecycle(Lifecycle.fromString(o.getString(Spec.LIFECYCLE, "")));
+        def.lifecycle(Lifecycle.of(o.getString(Spec.LIFECYCLE, "")));
         def.type(PropertyType.parse(o.getString(Spec.TYPE, "")));
         def.description(DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION)));
         def.format(DataFormat.from(o.getString(Spec.FORMAT, "")));

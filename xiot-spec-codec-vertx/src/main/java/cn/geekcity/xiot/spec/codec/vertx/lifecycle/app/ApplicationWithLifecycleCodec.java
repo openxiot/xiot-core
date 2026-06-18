@@ -34,7 +34,7 @@ public final class ApplicationWithLifecycleCodec {
     }
 
     public static ObjectWithLifecycle<Application> decode(JsonObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.getString("lifecycle", ""));
+        Lifecycle lifecycle = Lifecycle.of(o.getString("lifecycle", ""));
         JsonObject application = o.getJsonObject("application");
         return new ObjectWithLifecycle<>(lifecycle, ApplicationCodec.decode(application));
     }

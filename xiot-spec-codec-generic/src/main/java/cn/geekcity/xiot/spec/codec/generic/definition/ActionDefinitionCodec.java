@@ -20,7 +20,7 @@ public final class ActionDefinitionCodec {
     }
 
     public static ActionDefinition decode(JSONObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.optString(Spec.LIFECYCLE, ""));
         ActionType type = ActionType.parse(o.optString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
         List<ArgumentDefinition> in = ArgumentDefinitionCodec.decodeArray(o.optJSONArray(Spec.IN));

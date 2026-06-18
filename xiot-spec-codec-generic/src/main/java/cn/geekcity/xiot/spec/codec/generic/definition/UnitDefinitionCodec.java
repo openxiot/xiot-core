@@ -39,7 +39,7 @@ public final class UnitDefinitionCodec {
     }
 
     public static UnitDefinition decode(JSONObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.optString(Spec.LIFECYCLE, ""));
         UnitType type = UnitType.parse(o.optString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
         UnitDefinition def = new UnitDefinition(type, description);

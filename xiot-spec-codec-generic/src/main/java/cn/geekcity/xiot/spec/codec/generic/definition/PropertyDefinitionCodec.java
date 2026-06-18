@@ -22,7 +22,7 @@ public final class PropertyDefinitionCodec {
     public static <T> PropertyDefinition<T> decode(JSONObject o) {
         PropertyDefinition<T> def = new PropertyDefinition<T>();
 
-        def.lifecycle(Lifecycle.fromString(o.optString(Spec.LIFECYCLE, "")));
+        def.lifecycle(Lifecycle.of(o.optString(Spec.LIFECYCLE, "")));
         def.type(PropertyType.parse(o.optString(Spec.TYPE, "")));
         def.description(DescriptionCodec.decode(o.get(Spec.DESCRIPTION)));
         def.format(DataFormat.from(o.optString(Spec.FORMAT, "")));

@@ -18,7 +18,7 @@ public final class DeviceDefinitionCodec {
     }
 
     public static DeviceDefinition decode(JSONObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.optString(Spec.LIFECYCLE, ""));
         DeviceType type = DeviceType.parse(o.optString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
         DeviceDefinition def = new DeviceDefinition(type, description);

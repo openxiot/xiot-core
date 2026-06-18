@@ -38,7 +38,7 @@ public class ProductFirmwareInstanceCodec {
 
     public static ProductFirmwareInstance decode(JsonObject o) {
         return new ProductFirmwareInstance()
-                .lifecycle(Lifecycle.fromString(o.getString("lifecycle")))
+                .lifecycle(Lifecycle.of(o.getString("lifecycle")))
                 .minUpgradeVersionCode(o.getInteger("minUpgradeVersionCode", 0))
                 .version(GenericVersionCodec.decode(o.getJsonObject("version")))
                 .type(ProductFirmware.Type.of(o.getString("type")))

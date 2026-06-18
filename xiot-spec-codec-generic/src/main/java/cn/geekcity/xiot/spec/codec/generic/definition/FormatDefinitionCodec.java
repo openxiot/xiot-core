@@ -39,7 +39,7 @@ public final class FormatDefinitionCodec {
     }
 
     public static FormatDefinition decode(JSONObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.optString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.optString(Spec.LIFECYCLE, ""));
         FormatType type = FormatType.parse(o.optString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.get(Spec.DESCRIPTION));
         FormatDefinition def = new FormatDefinition(type, description);

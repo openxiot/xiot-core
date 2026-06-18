@@ -21,7 +21,7 @@ public final class DeviceInstanceCodec {
     }
 
     public static DeviceInstance decode(JsonObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.getString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.getString(Spec.LIFECYCLE, ""));
         Urn type = new Urn(Arrays.asList(UrnType.DEVICE, UrnType.GROUP), o.getString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION));
         List<Service> services = ServiceCodec.decode(o.getJsonArray(Spec.SERVICES));

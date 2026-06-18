@@ -11,4 +11,8 @@ public abstract class WithLifecycle {
     public void lifecycle(Lifecycle lifecycle) {
         this.lifecycle = lifecycle;
     }
+
+    public void lifecycle(String lifecycle) {
+        this.lifecycle = Lifecycle.of(lifecycle);
+    }
 }

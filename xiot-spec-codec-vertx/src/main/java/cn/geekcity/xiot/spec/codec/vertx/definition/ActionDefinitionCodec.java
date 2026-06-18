@@ -24,7 +24,7 @@ public final class ActionDefinitionCodec {
     }
 
     public static ActionDefinition decode(JsonObject o) {
-        Lifecycle lifecycle = Lifecycle.fromString(o.getString(Spec.LIFECYCLE, ""));
+        Lifecycle lifecycle = Lifecycle.of(o.getString(Spec.LIFECYCLE, ""));
         ActionType type = ActionType.parse(o.getString(Spec.TYPE, ""));
         Map<String, String> description = DescriptionCodec.decode(o.getValue(Spec.DESCRIPTION));
         List<ArgumentDefinition> in = ArgumentDefinitionCodec.decode(o.getJsonArray(Spec.IN, null));
