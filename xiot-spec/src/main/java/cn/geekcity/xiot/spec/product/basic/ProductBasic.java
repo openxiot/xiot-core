@@ -21,7 +21,6 @@ public class ProductBasic {
     private List<String> upgrade;
     private String protocol;
     private Lifecycle lifecycle;
-    private List<String> naming;
     private Creator creator;
     private Updater updater;
 
@@ -126,15 +125,6 @@ public class ProductBasic {
 
     public ProductBasic updater(Updater updater) {
         this.updater = updater;
-        return this;
-    }
-
-    public List<String> naming() {
-        return naming;
-    }
-
-    public ProductBasic naming(List<String> naming) {
-        this.naming = naming;
         return this;
     }
 

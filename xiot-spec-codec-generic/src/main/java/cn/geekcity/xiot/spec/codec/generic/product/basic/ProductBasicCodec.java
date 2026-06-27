@@ -41,7 +41,6 @@ public class ProductBasicCodec {
                 .upgrade(decodeArray(o.getJSONArray("upgrade")))
                 .protocol(o.getString("protocol"))
                 .lifecycle(o.getString("lifecycle"))
-                .naming(decodeArray(o.getJSONArray("naming")))
                 .creator(CreatorCodec.decode(o.getJSONObject("creator")))
                 .updater(UpdaterCodec.decode(o.getJSONObject("updater")));
 
@@ -71,8 +70,7 @@ public class ProductBasicCodec {
                 .put("alias", LocalizedNameCodec.encodeArray(x.alias()))
                 .put("upgrade", x.upgrade())
                 .put("protocol", x.protocol())
-                .put("lifecycle", x.lifecycle().toString())
-                .put("naming", x.naming());
+                .put("lifecycle", x.lifecycle().toString());
 
         if (x.creator() != null) {
             o.put("creator", CreatorCodec.encode(x.creator()));

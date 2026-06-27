@@ -22,10 +22,6 @@
         "Ble"
       ],
       "protocol": "wifi",
-      "naming": [
-        "灯",
-        "xx"
-      ],
       "lifecycle": "development",
       "creator": {
         "id": "xxx",
