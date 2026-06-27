@@ -33,7 +33,10 @@ public final class DescriptionCodec {
 
     public static Object encode(Map<String, String> description) {
         if (description.size() == 1) {
-            return description.get(Spec.DESCRIPTION_EN_US);
+            String enValue = description.get(Spec.DESCRIPTION_EN_US);
+            if (enValue != null) {
+                return enValue;
+            }
         }
 
         JsonObject o = new JsonObject();
