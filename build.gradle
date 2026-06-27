@@ -4,7 +4,7 @@ plugins {
 
 allprojects {
     group = 'cc.openxiot'
-    version = '0.0.22'
+    version = '0.0.23'
     repositories {
         mavenLocal()
         mavenCentral()

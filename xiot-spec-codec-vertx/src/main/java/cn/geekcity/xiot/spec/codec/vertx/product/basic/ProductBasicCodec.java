@@ -36,7 +36,7 @@ public class ProductBasicCodec {
                 .organization(o.getString("organization"))
                 .model(o.getString("model"))
                 .icon(o.getString("icon"))
-                .name(LocalizedNameCodec.decode(o.getJsonObject("name")))
+                .name(LocalizedNameCodec.decode(o.getValue("name")))
                 .alias(LocalizedNameCodec.decodeArray(o.getJsonArray("alias")))
                 .upgrade(decodeList(o.getJsonArray("upgrade")))
                 .protocol(o.getString("protocol"))
