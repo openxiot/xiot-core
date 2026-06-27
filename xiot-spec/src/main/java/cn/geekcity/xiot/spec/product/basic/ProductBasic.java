@@ -5,7 +5,9 @@ import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import cn.geekcity.xiot.spec.by.Creator;
 import cn.geekcity.xiot.spec.by.Updater;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProductBasic {
 
@@ -14,7 +16,7 @@ public class ProductBasic {
     private String model;
     private Urn template;
     private String icon;
-    private String name;
+    private Map<String, String> name = new HashMap<>();
     private List<String> upgrade;
     private String protocol;
     private Lifecycle lifecycle;
@@ -68,12 +70,12 @@ public class ProductBasic {
         return this;
     }
 
-    public ProductBasic name(String name) {
+    public ProductBasic name(Map<String, String> name) {
         this.name = name;
         return this;
     }
 
-    public String name() {
+    public Map<String, String> name() {
         return name;
     }
 

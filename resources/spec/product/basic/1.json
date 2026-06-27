@@ -2,11 +2,14 @@
   "products": [
     {
       "id": "1",
-      "organization": "jd",
-      "model": "DpGxgFgcvkevnWaR",
+      "organization": "openxiot",
+      "model": "j10",
       "template": "urn:homekit-spec:device:lightbulb:00000005:ks:b1:1",
       "icon": "http://xxx/1.png",
-      "name": "HAcYwRQP",
+      "name": {
+        "en-US": "xxx",
+        "zh-CN": "zz"
+      },
       "upgrade": ["Direct", "Gateway", "Ble"],
       "protocol": "wifi",
       "naming": ["灯", "xx"],

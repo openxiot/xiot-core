@@ -2,6 +2,8 @@ package cn.geekcity.xiot.spec.codec.generic.product.basic;
 
 import cn.geekcity.xiot.spec.codec.generic.by.CreatorCodec;
 import cn.geekcity.xiot.spec.codec.generic.by.UpdaterCodec;
+import cn.geekcity.xiot.spec.codec.generic.definition.DescriptionCodec;
+import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.urn.DeviceType;
 import cn.geekcity.xiot.spec.product.basic.ProductBasic;
 import org.json.JSONArray;
@@ -15,7 +17,7 @@ public class ProductBasicCodec {
     private ProductBasicCodec() {
     }
 
-    private static List<String> decodeList(JSONArray values) {
+    private static List<String> decodeArray(JSONArray values) {
         List<String> list = new ArrayList<>();
 
         if (values != null) {
@@ -35,11 +37,11 @@ public class ProductBasicCodec {
                 .organization(o.getString("organization"))
                 .model(o.getString("model"))
                 .icon(o.getString("icon"))
-                .name(o.getString("name"))
-                .upgrade(decodeList(o.getJSONArray("upgrade")))
+                .name(DescriptionCodec.decode(o.get("name")))
+                .upgrade(decodeArray(o.getJSONArray("upgrade")))
                 .protocol(o.getString("protocol"))
                 .lifecycle(o.getString("lifecycle"))
-                .naming(decodeList(o.getJSONArray("naming")))
+                .naming(decodeArray(o.getJSONArray("naming")))
                 .creator(CreatorCodec.decode(o.getJSONObject("creator")))
                 .updater(UpdaterCodec.decode(o.getJSONObject("updater")));
 
@@ -65,7 +67,7 @@ public class ProductBasicCodec {
                 .put("model", x.model())
                 .put("template", x.template().toString())
                 .put("icon", x.icon())
-                .put("name", x.name())
+                .put("name", DescriptionCodec.encode(x.name()))
                 .put("upgrade", x.upgrade())
                 .put("protocol", x.protocol())
                 .put("lifecycle", x.lifecycle().toString())
