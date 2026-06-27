@@ -4,7 +4,9 @@ import cn.geekcity.xiot.spec.definition.urn.Urn;
 import cn.geekcity.xiot.spec.lifecycle.Lifecycle;
 import cn.geekcity.xiot.spec.by.Creator;
 import cn.geekcity.xiot.spec.by.Updater;
+import cn.geekcity.xiot.spec.name.LocalizedName;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProductBasic {
@@ -14,7 +16,8 @@ public class ProductBasic {
     private String model;
     private Urn template;
     private String icon;
-    private ProductName name = new ProductName();
+    private LocalizedName name = new LocalizedName();
+    private List<LocalizedName> alias = new ArrayList<>();
     private List<String> upgrade;
     private String protocol;
     private Lifecycle lifecycle;
@@ -39,7 +42,6 @@ public class ProductBasic {
         this.organization = group;
         return this;
     }
-
 
     public String model() {
         return model;
@@ -68,12 +70,12 @@ public class ProductBasic {
         return this;
     }
 
-    public ProductBasic name(ProductName name) {
+    public ProductBasic name(LocalizedName name) {
         this.name = name;
         return this;
     }
 
-    public ProductName name() {
+    public LocalizedName name() {
         return name;
     }
 
@@ -133,6 +135,15 @@ public class ProductBasic {
 
     public ProductBasic naming(List<String> naming) {
         this.naming = naming;
+        return this;
+    }
+
+    public List<LocalizedName> alias() {
+        return alias;
+    }
+
+    public ProductBasic alias(List<LocalizedName> alias) {
+        this.alias = alias;
         return this;
     }
 }
