@@ -2,7 +2,6 @@ package cn.geekcity.xiot.spec.codec.vertx.product.basic;
 
 import cn.geekcity.xiot.spec.codec.vertx.by.CreatorCodec;
 import cn.geekcity.xiot.spec.codec.vertx.by.UpdaterCodec;
-import cn.geekcity.xiot.spec.codec.vertx.definition.DescriptionCodec;
 import cn.geekcity.xiot.spec.definition.urn.DeviceType;
 import cn.geekcity.xiot.spec.product.basic.ProductBasic;
 import io.vertx.core.json.JsonArray;
@@ -36,7 +35,7 @@ public class ProductBasicCodec {
                 .organization(o.getString("organization"))
                 .model(o.getString("model"))
                 .icon(o.getString("icon"))
-                .name(DescriptionCodec.decode(o.getValue("name")))
+                .name(ProductNameCodec.decode(o.getJsonObject("name")))
                 .upgrade(decodeList(o.getJsonArray("upgrade")))
                 .protocol(o.getString("protocol"))
                 .lifecycle(o.getString("lifecycle"))
@@ -66,7 +65,7 @@ public class ProductBasicCodec {
                 .put("model", x.model())
                 .put("template", x.template().toString())
                 .put("icon", x.icon())
-                .put("name", DescriptionCodec.encode(x.name()))
+                .put("name", ProductNameCodec.encode(x.name()))
                 .put("upgrade", x.upgrade())
                 .put("protocol", x.protocol())
                 .put("lifecycle", x.lifecycle().toString())

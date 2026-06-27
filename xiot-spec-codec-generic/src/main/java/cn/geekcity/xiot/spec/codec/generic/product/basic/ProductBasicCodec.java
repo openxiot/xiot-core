@@ -2,8 +2,6 @@ package cn.geekcity.xiot.spec.codec.generic.product.basic;
 
 import cn.geekcity.xiot.spec.codec.generic.by.CreatorCodec;
 import cn.geekcity.xiot.spec.codec.generic.by.UpdaterCodec;
-import cn.geekcity.xiot.spec.codec.generic.definition.DescriptionCodec;
-import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.urn.DeviceType;
 import cn.geekcity.xiot.spec.product.basic.ProductBasic;
 import org.json.JSONArray;
@@ -37,7 +35,7 @@ public class ProductBasicCodec {
                 .organization(o.getString("organization"))
                 .model(o.getString("model"))
                 .icon(o.getString("icon"))
-                .name(DescriptionCodec.decode(o.get("name")))
+                .name(ProductNameCodec.decode(o.getJSONObject("name")))
                 .upgrade(decodeArray(o.getJSONArray("upgrade")))
                 .protocol(o.getString("protocol"))
                 .lifecycle(o.getString("lifecycle"))
@@ -67,7 +65,7 @@ public class ProductBasicCodec {
                 .put("model", x.model())
                 .put("template", x.template().toString())
                 .put("icon", x.icon())
-                .put("name", DescriptionCodec.encode(x.name()))
+                .put("name", ProductNameCodec.encode(x.name()))
                 .put("upgrade", x.upgrade())
                 .put("protocol", x.protocol())
                 .put("lifecycle", x.lifecycle().toString())
