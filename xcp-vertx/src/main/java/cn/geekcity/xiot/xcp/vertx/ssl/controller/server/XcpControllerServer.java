@@ -6,8 +6,6 @@ import cn.geekcity.xiot.xcp.stanza.iq.IQ;
 import cn.geekcity.xiot.xcp.stanza.iq.IQQuery;
 import cn.geekcity.xiot.xcp.stanza.message.Message;
 import cn.geekcity.xiot.xcp.vertx.ssl.controller.server.impl.XcpControllerHandler;
-import cn.geekcity.xiot.xcp.vertx.ssl.controller.server.impl.tcp.XcpControllerServerTcpImpl;
-import cn.geekcity.xiot.xcp.vertx.ssl.controller.server.impl.tcp.XcpControllerServerTcpOptions;
 import cn.geekcity.xiot.xcp.vertx.ssl.controller.server.impl.ws.XcpControllerServerWsImpl;
 import cn.geekcity.xiot.xcp.vertx.ssl.controller.server.impl.ws.XcpControllerServerWsOptions;
 import io.vertx.codegen.annotations.Fluent;
@@ -24,28 +22,6 @@ import java.util.function.BiFunction;
  * @author ouyang
  */
 public interface XcpControllerServer {
-
-    /**
-     * create xcp controller server over tcp, with default options.
-     * @param vertx a vertx instance
-     * @param codec a stanzaCodec instance
-     * @return controller server
-     */
-    static XcpControllerServer createTcp(Vertx vertx, StanzaCodec codec) {
-        return createTcp(vertx, new XcpControllerServerTcpOptions(), codec);
-    }
-
-    /**
-     * Create xcp controller server over tcp.
-     *
-     * @param vertx a vertx instance
-     * @param options server options
-     * @param codec a stanzaCodec instance
-     * @return controller server
-     */
-    static XcpControllerServer createTcp(Vertx vertx, XcpControllerServerTcpOptions options, StanzaCodec codec) {
-        return new XcpControllerServerTcpImpl(vertx, options, codec);
-    }
 
     /**
      * Create xcp controller server over websocket.

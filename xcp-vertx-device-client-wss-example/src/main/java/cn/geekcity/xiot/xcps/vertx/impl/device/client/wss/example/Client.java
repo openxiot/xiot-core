@@ -24,9 +24,12 @@ public class Client extends AbstractVerticle {
     private static final Logger logger = LoggerFactory.getLogger(TAG);
 
     private static final String DID = "E0014021600085@184";
-    private static final String DEVICE_TYPE = "urn:ke-spec:device:gateway:00000001:ke:homepad:1";
-    private static final String SERVER_IP = "localhost";
-    private static final int SERVER_PORT = 9090;
+    private static final String DEVICE_TYPE = "urn:homekit-spec:device:switch:00000008:fox:fffx:1";
+//    private static final String SERVER_IP = "localhost";
+//    private static final int SERVER_PORT = 8080;
+
+    private static final String SERVER_IP = "ap.openxiot.cn";
+    private static final int SERVER_PORT = 443;
 
     private XcpsDeviceClient client;
 
@@ -34,8 +37,10 @@ public class Client extends AbstractVerticle {
     @Override
     public void start() {
 //        HttpClientOptions options = Options.withCertInFile();
-        HttpClientOptions options = Options.withCertInResource();
-//        HttpClientOptions options = Options.withoutCert();
+//        HttpClientOptions options = Options.withCertInResource();
+//        HttpClientOptions options = Options.withoutAllCert();
+
+        HttpClientOptions options = Options.withoutClientCert();
 
         client = XcpsDeviceClient.createWs(
                 vertx,

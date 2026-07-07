@@ -5,8 +5,6 @@ import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.StanzaCodec;
 import cn.geekcity.xiot.xcp.stanza.iq.IQ;
 import cn.geekcity.xiot.xcp.stanza.iq.IQQuery;
 import cn.geekcity.xiot.xcp.stanza.message.Message;
-import cn.geekcity.xiot.xcp.vertx.ssl.controller.client.impl.tcp.XcpControllerClientTcpImpl;
-import cn.geekcity.xiot.xcp.vertx.ssl.controller.client.impl.tcp.XcpControllerClientTcpOptions;
 import cn.geekcity.xiot.xcp.vertx.ssl.controller.client.impl.ws.XcpControllerClientWsImpl;
 import cn.geekcity.xiot.xcp.vertx.ssl.controller.client.impl.ws.XcpControllerClientWsOptions;
 import io.vertx.codegen.annotations.Fluent;
@@ -20,14 +18,6 @@ import io.vertx.core.Vertx;
  * @author ouyang
  */
 public interface XcpControllerClient {
-
-    static XcpControllerClient createTcp(Vertx vertx, StanzaCodec codec) {
-        return new XcpControllerClientTcpImpl(vertx, new XcpControllerClientTcpOptions(), codec);
-    }
-
-    static XcpControllerClient createTcp(Vertx vertx, XcpControllerClientTcpOptions options, StanzaCodec codec) {
-        return new XcpControllerClientTcpImpl(vertx, options, codec);
-    }
 
     static XcpControllerClient createWs(Vertx vertx, StanzaCodec codec) {
         return new XcpControllerClientWsImpl(vertx, new XcpControllerClientWsOptions(), codec);

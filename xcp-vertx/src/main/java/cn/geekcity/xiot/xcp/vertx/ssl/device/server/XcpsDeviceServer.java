@@ -6,7 +6,6 @@ import cn.geekcity.xiot.xcp.vertx.common.device.server.*;
 import cn.geekcity.xiot.xcp.stanza.iq.IQ;
 import cn.geekcity.xiot.xcp.stanza.iq.IQQuery;
 import cn.geekcity.xiot.xcp.stanza.message.Message;
-import cn.geekcity.xiot.xcp.vertx.ssl.device.server.impl.mqtt.XcpsDeviceServerMqttImpl;
 import cn.geekcity.xiot.xcp.vertx.ssl.device.server.impl.ws.XcpsDeviceServerWsImpl;
 import io.vertx.codegen.annotations.Fluent;
 import io.vertx.core.AsyncResult;
@@ -14,7 +13,6 @@ import io.vertx.core.Future;
 import io.vertx.core.Handler;
 import io.vertx.core.Vertx;
 import io.vertx.core.http.HttpServerOptions;
-import io.vertx.mqtt.MqttServerOptions;
 
 import java.util.Collection;
 import java.util.List;
@@ -40,27 +38,6 @@ public interface XcpsDeviceServer {
     ) {
         return new XcpsDeviceServerWsImpl(vertx, options, accessKey, ownership, factory);
     }
-
-    /**
-     * 创建一个Mqtt类型的XcpDeviceServer实例。
-     *
-     * @param vertx Vertx实例
-     * @param options MQTT服务器选项
-     * @param accessKey XCP访问密钥
-     * @param ownership XCP Ownership
-     * @param factory XCP设备工厂
-     * @return XcpDeviceServer实例
-     */
-    static XcpsDeviceServer createMqtt(
-            Vertx vertx,
-            MqttServerOptions options,
-            XcpAccessKey accessKey,
-            XcpOwnership ownership,
-            XcpDeviceFactory factory
-    ) {
-        return new XcpsDeviceServerMqttImpl(vertx, options, accessKey, ownership, factory);
-    }
-
 
     /**
      * Start the server listening for incoming connections using the specified options

@@ -50,11 +50,19 @@ public class Options {
                 ;
     }
 
-    public static HttpClientOptions withoutCert() {
+    public static HttpClientOptions withoutAllCert() {
         return new HttpClientOptions()
                 .setIdleTimeout(60)
                 .setIdleTimeoutUnit(TimeUnit.SECONDS)
                 .setSsl(false)
+                ;
+    }
+
+    public static HttpClientOptions withoutClientCert() {
+        return new HttpClientOptions()
+                .setIdleTimeout(60)
+                .setIdleTimeoutUnit(TimeUnit.SECONDS)
+                .setSsl(true)
                 ;
     }
 }

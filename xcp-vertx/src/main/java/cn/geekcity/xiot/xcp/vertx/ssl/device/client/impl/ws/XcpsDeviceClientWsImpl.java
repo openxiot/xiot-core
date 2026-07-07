@@ -200,7 +200,7 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
     }
 
     private void doConnect(String host, int port, Handler<AsyncResult<Void>> connectHandler) {
-        String uri = "/" + did + "/" + type;
+        String uri = "/v1/" + did + "/" + type;
 
         logger.info(String.format("doConnect: %s://%s:%d%s", options.isSsl() ? "wss" : "ws", host, port, uri));
 

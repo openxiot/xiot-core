@@ -13,7 +13,7 @@ dependencies {
     implementation "io.vertx:vertx-core:${VertxVersion}"
 
     // log4j implementation: slf4j-simple or logback
-    implementation "org.slf4j:slf4j-simple:${Log4jSampleVersion}"
+    implementation "org.slf4j:slf4j-simple:${Slf4jVersion}"
 //    implementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
 
     testImplementation "junit:junit:${JunitVersion}"

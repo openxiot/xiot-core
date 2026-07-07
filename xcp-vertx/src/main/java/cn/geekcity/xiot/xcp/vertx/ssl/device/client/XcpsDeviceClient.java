@@ -7,8 +7,6 @@ import cn.geekcity.xiot.xcp.stanza.iq.IQError;
 import cn.geekcity.xiot.xcp.stanza.iq.IQQuery;
 import cn.geekcity.xiot.xcp.stanza.iq.IQResult;
 import cn.geekcity.xiot.xcp.stanza.message.Message;
-import cn.geekcity.xiot.xcp.vertx.ssl.device.client.impl.mqtt.vertx.XcpsDeviceClientMqttImpl;
-import cn.geekcity.xiot.xcp.vertx.ssl.device.client.impl.mqtt.paho.XcpsDeviceClientPahoImpl;
 import cn.geekcity.xiot.xcp.vertx.ssl.device.client.impl.ws.XcpsDeviceClientWsImpl;
 import io.vertx.codegen.annotations.Fluent;
 import io.vertx.core.AsyncResult;
@@ -16,9 +14,6 @@ import io.vertx.core.Future;
 import io.vertx.core.Handler;
 import io.vertx.core.Vertx;
 import io.vertx.core.http.HttpClientOptions;
-import io.vertx.mqtt.MqttClientOptions;
-
-import javax.net.ssl.SSLSocketFactory;
 
 public interface XcpsDeviceClient {
 
@@ -38,24 +33,6 @@ public interface XcpsDeviceClient {
             DeviceType type
     ) {
         return new XcpsDeviceClientWsImpl(vertx, options, did, type.toString());
-    }
-
-    static XcpsDeviceClient createMqtt(
-            Vertx vertx,
-            MqttClientOptions options,
-            String did,
-            String deviceType
-    ) {
-        return new XcpsDeviceClientMqttImpl(vertx, options, did, deviceType);
-    }
-
-    static XcpsDeviceClient createMqtt(
-            Vertx vertx,
-            SSLSocketFactory factory,
-            String did,
-            String deviceType
-    ) {
-        return new XcpsDeviceClientPahoImpl(vertx, factory, did, deviceType);
     }
 
     /**

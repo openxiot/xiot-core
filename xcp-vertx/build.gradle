@@ -10,7 +10,7 @@ archivesBaseName = 'xcp-vertx'
 
 dependencies {
     implementation project(":xiot-support-crypto-jdk7")
-    api project(":xcp-common-authentication")
+//    api project(":xcp-common-authentication")
     api project(":xcp-stanza-codec-vertx")
     api project(":xiot-support-vertx-utils")
     api "io.vertx:vertx-core:${VertxVersion}"
