@@ -112,13 +112,18 @@ public abstract class XcpsDeviceEndpoint implements XcpDeviceEndpoint {
         return root;
     }
 
+    private Handler<Void> disconnectHandler;
+    private Handler<Throwable> exceptionHandler;
+
     @Override
     public XcpDeviceEndpoint disconnectHandler(Handler<Void> handler) {
+        this.disconnectHandler = handler;
         return this;
     }
 
     @Override
     public XcpDeviceEndpoint exceptionHandler(Handler<Throwable> handler) {
+        this.exceptionHandler = handler;
         return this;
     }
 
@@ -313,24 +318,11 @@ public abstract class XcpsDeviceEndpoint implements XcpDeviceEndpoint {
         return invokeActions(stanzaId, Collections.singletonList(action)).map(x -> x.get(0));
     }
 
-//    private void onRecv(WebSocketFrame frame) {
-//        try {
-//            if (frame.isText()) {
-//                logger.info("RECV: " + frame.textData());
-//                JsonObject o = new JsonObject(frame.textData());
-//                handleStanza(stanzaCodec.decode(o));
-//            }
-//        } catch (Exception e) {
-//            if (e instanceof DecodeException) {
-//                this.write(new IQError("*", Status.INTERNAL_ERROR, "invalid json: " + e.getMessage()));
-//            }  else {
-//                this.write(new IQError("*", Status.INTERNAL_ERROR, "invalid message: " + e.getMessage()));
-//            }
-//        }
-//    }
-
     protected void onException(Throwable throwable) {
         logger.warn("onException: " + throwable.getMessage());
+        if (exceptionHandler != null) {
+            exceptionHandler.handle(throwable);
+        }
     }
 
     protected void onEnd(Void aVoid) {
@@ -345,6 +337,10 @@ public abstract class XcpsDeviceEndpoint implements XcpDeviceEndpoint {
         if (this.root != null) {
             this.offline(UUID.randomUUID().toString(), this.root);
             this.handler.onInactive(this);
+        }
+
+        if (disconnectHandler != null) {
+            disconnectHandler.handle(null);
         }
     }
 
@@ -440,8 +436,6 @@ public abstract class XcpsDeviceEndpoint implements XcpDeviceEndpoint {
         } else {
             logger.info("Message Handler not found: " + message.topic());
         }
-
-        send(message);
     }
 
     private void onGetAccessKey(IQQuery query) {

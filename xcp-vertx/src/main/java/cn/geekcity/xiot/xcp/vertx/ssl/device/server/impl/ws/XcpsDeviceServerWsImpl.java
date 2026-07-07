@@ -22,6 +22,7 @@ import io.vertx.core.impl.logging.LoggerFactory;
 
 import javax.net.ssl.SSLPeerUnverifiedException;
 import java.security.cert.Certificate;
+import java.security.cert.X509Certificate;
 import java.util.Collection;
 import java.util.List;
 
@@ -205,38 +206,20 @@ public class XcpsDeviceServerWsImpl implements XcpsDeviceServer {
 
         if (ws.isSsl()) {
             try {
-                // 只有强制要求客户端提供证书时，服务端才能验证客户端的证书，否则，服务端无法获取客户端的证书信息
-                logger.info("session: " + ws.sslSession().getPeerPrincipal().getName());
-
-                Certificate[] localCertificates = ws.sslSession().getLocalCertificates();
-                if (localCertificates != null) {
-                    logger.info("local certificates: " + localCertificates.length);
-                    for (Certificate certificate : localCertificates) {
-                        logger.info("  certificate: " + certificate.toString());
-                    }
-                }
-
                 Certificate[] peerCertificates = ws.sslSession().getPeerCertificates();
-                if (localCertificates != null) {
-                    logger.info("peer certificates: " + peerCertificates.length);
-                    for (Certificate certificate : peerCertificates) {
-                        logger.info("  certificate: " + certificate.toString());
+                if (peerCertificates != null && peerCertificates.length > 0) {
+                    X509Certificate cert = (X509Certificate) peerCertificates[0];
+                    String cn = getCN(cert);
+                    if (cn == null || !cn.equals(did)) {
+                        logger.error("certificate CN mismatch: expected=" + did + ", actual=" + cn);
+                        ws.reject();
+                        return;
                     }
+                    logger.info("certificate CN validated: " + cn);
                 }
-
-                // JDK17: This method is deprecated and marked for removal. Use the getPeerCertificates() method instead.
-//                X509Certificate[] peerCertificateChain = ws.sslSession().getPeerCertificateChain();
-//                if (localCertificates != null) {
-//                    logger.info("peerCertificateChain: " + peerCertificateChain.length);
-//                    for (X509Certificate certificate : peerCertificateChain) {
-//                        logger.info("  certificate: " + certificate.toString());
-//                    }
-//                }
             } catch (SSLPeerUnverifiedException e) {
-                logger.error("ssl peer unverified: " + e.getMessage());
+                logger.warn("ssl peer not verified (no client certificate?): " + e.getMessage());
             }
-        } else {
-            logger.info("session not ssl");
         }
 
         String protocol = ws.isSsl() ? DeviceAccessProtocol.XCP_OVER_WEBSOCKETS : DeviceAccessProtocol.XCP_OVER_WEBSOCKET;
@@ -248,5 +231,16 @@ public class XcpsDeviceServerWsImpl implements XcpsDeviceServer {
     private void createDeviceEndpoint(ServerWebSocket ws, DeviceImage device) {
         logger.info("create device endpoint, did: " + device.did() + ", type: " + device.summary().type());
         new XcpsDeviceEndpointWsImpl(vertx, ws, device, factory, accessKey, ownership, stanzaCodec, deviceManager);
+    }
+
+    private static String getCN(X509Certificate cert) {
+        String principal = cert.getSubjectX500Principal().getName();
+        for (String part : principal.split(",")) {
+            String[] kv = part.trim().split("=", 2);
+            if (kv.length == 2 && "CN".equalsIgnoreCase(kv[0].trim())) {
+                return kv[1].trim();
+            }
+        }
+        return null;
     }
 }

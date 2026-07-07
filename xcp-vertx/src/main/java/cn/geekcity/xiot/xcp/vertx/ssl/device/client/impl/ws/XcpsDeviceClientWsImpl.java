@@ -1,7 +1,6 @@
 package cn.geekcity.xiot.xcp.vertx.ssl.device.client.impl.ws;
 
 import cn.geekcity.xiot.spec.notice.Notice;
-import cn.geekcity.xiot.spec.status.Status;
 import cn.geekcity.xiot.xcp.stanza.Stanza;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.StanzaCodec;
 import cn.geekcity.xiot.xcp.stanza.iq.IQ;
@@ -17,7 +16,6 @@ import io.vertx.core.*;
 import io.vertx.core.http.*;
 import io.vertx.core.impl.logging.Logger;
 import io.vertx.core.impl.logging.LoggerFactory;
-import io.vertx.core.json.DecodeException;
 import io.vertx.core.json.JsonObject;
 
 import java.util.HashMap;
@@ -48,6 +46,7 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
     private boolean connected;
     private long stanzaId = 1;
     private long timer = 0;
+    private long lastSentTime = 0;
 
     public XcpsDeviceClientWsImpl(
             Vertx vertx,
@@ -101,7 +100,7 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
     public XcpsDeviceClient disconnect(Handler<AsyncResult<Void>> disconnectHandler) {
         this.send(new Byebye.Query(this.nextStanzaId()), ar -> {
             if (disconnectHandler != null) {
-                disconnectHandler.handle(Future.succeededFuture());
+                disconnectHandler.handle(ar.succeeded() ? Future.succeededFuture() : Future.failedFuture(ar.cause()));
             }
 
             if (socket != null) {
@@ -242,12 +241,19 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
                 timeout = 30;
             }
 
-            this.timer = vertx.setTimer(timeout, id -> send(new Ping.Query(nextStanzaId())).onComplete(x -> {}));
+            this.timer = vertx.setPeriodic(timeout, id -> sendHeartbeatIfNecessary(timeout));
         }
     }
 
     private void stopPingTimer() {
         vertx.cancelTimer(this.timer);
+    }
+
+    private void sendHeartbeatIfNecessary(long timeout) {
+        if (System.currentTimeMillis() - lastSentTime < timeout) {
+            return;
+        }
+        send(new Ping.Query(nextStanzaId())).onComplete(x -> {});
     }
 
     private void onEnd(Void aVoid) {
@@ -263,7 +269,8 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
             }
 
             this.connected = false;
-            this.stopPingTimer();
+
+            stopPingTimer();
         }
     }
 
@@ -284,16 +291,8 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
                 logger.info("onRecv: " + frame.type());
             }
         } catch (Exception e) {
-            logger.error("onRecv error: " + e);
-
-            if (e instanceof DecodeException) {
-                this.write(new IQError("*", Status.INTERNAL_ERROR, "invalid json: " + e.getMessage()));
-            } else {
-                this.write(new IQError("*", Status.INTERNAL_ERROR, "invalid message: " + e.getMessage()));
-            }
+            logger.error("onRecv error: " + e.getMessage());
         }
-
-        startPingTimer();
     }
 
     private void handleStanza(Stanza stanza) {
@@ -367,6 +366,7 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
         try {
             logger.info("send: " + text);
             this.socket.writeFinalTextFrame(text);
+            this.lastSentTime = System.currentTimeMillis();
         } catch (Exception e) {
             logger.error("send error: " + e);
         }

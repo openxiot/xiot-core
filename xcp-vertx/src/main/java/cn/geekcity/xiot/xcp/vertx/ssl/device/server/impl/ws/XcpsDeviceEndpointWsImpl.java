@@ -1,10 +1,8 @@
 package cn.geekcity.xiot.xcp.vertx.ssl.device.server.impl.ws;
 
 import cn.geekcity.xiot.spec.image.DeviceImage;
-import cn.geekcity.xiot.spec.status.Status;
 import cn.geekcity.xiot.xcp.stanza.Stanza;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.StanzaCodec;
-import cn.geekcity.xiot.xcp.stanza.iq.IQError;
 import cn.geekcity.xiot.xcp.vertx.common.device.DeviceAccessProtocol;
 import cn.geekcity.xiot.xcp.vertx.common.device.server.XcpAccessKey;
 import cn.geekcity.xiot.xcp.vertx.common.device.server.XcpDeviceEndpointHandler;
@@ -14,7 +12,6 @@ import cn.geekcity.xiot.xcp.vertx.ssl.device.server.impl.XcpsDeviceEndpoint;
 import io.vertx.core.Vertx;
 import io.vertx.core.http.ServerWebSocket;
 import io.vertx.core.http.WebSocketFrame;
-import io.vertx.core.json.DecodeException;
 import io.vertx.core.json.JsonObject;
 import io.vertx.core.net.SocketAddress;
 
@@ -91,11 +88,7 @@ public class XcpsDeviceEndpointWsImpl extends XcpsDeviceEndpoint {
                 handleStanza(stanzaCodec.decode(o));
             }
         } catch (Exception e) {
-            if (e instanceof DecodeException) {
-                this.write(new IQError("*", Status.INTERNAL_ERROR, "invalid json: " + e.getMessage()));
-            }  else {
-                this.write(new IQError("*", Status.INTERNAL_ERROR, "invalid message: " + e.getMessage()));
-            }
+            logger.error("onRecv error: " + e.getMessage());
         }
     }
 
