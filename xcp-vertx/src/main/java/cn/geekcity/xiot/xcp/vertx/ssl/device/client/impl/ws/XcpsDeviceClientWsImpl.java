@@ -1,6 +1,7 @@
 package cn.geekcity.xiot.xcp.vertx.ssl.device.client.impl.ws;
 
 import cn.geekcity.xiot.spec.notice.Notice;
+import cn.geekcity.xiot.spec.status.Status;
 import cn.geekcity.xiot.xcp.stanza.Stanza;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.StanzaCodec;
 import cn.geekcity.xiot.xcp.stanza.iq.IQ;
@@ -29,6 +30,7 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
 
     private static final Logger logger = LoggerFactory.getLogger(XcpsDeviceClientWsImpl.class.getSimpleName());
     private static final int DEFAULT_QUERY_TIMEOUT_MS = 3 * 1000;
+    private static final int DEFAULT_MIN_HEARTBEAT_MS = 30 * 1000;
     private final Vertx vertx;
     private final HttpClientOptions options;
     private final HttpClient client;
@@ -45,7 +47,8 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
     private final String id;
     private boolean connected;
     private long stanzaId = 1;
-    private long timer = 0;
+    private long timer = -1;
+    private final int timeout;
     private long lastSentTime = 0;
 
     public XcpsDeviceClientWsImpl(
@@ -71,6 +74,7 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
         this.did = did;
         this.type = type;
         this.stanzaCodec = StanzaCodec.getInstance();
+        this.timeout = Math.max(options.getIdleTimeout() * 1000 / 2, DEFAULT_MIN_HEARTBEAT_MS);
     }
 
     private String generateId() {
@@ -231,25 +235,21 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
         }
     }
 
-
     private void startPingTimer() {
         if (connected) {
             stopPingTimer();
-
-            int timeout = options.getIdleTimeout() * 1000 / 3 - 1;
-            if (timeout < 30) {
-                timeout = 30;
-            }
-
-            this.timer = vertx.setPeriodic(timeout, id -> sendHeartbeatIfNecessary(timeout));
+            this.timer = vertx.setPeriodic(timeout, this::sendHeartbeatIfNecessary);
         }
     }
 
     private void stopPingTimer() {
-        vertx.cancelTimer(this.timer);
+        if (this.timer >= 0) {
+            vertx.cancelTimer(this.timer);
+            this.timer = -1;
+        }
     }
 
-    private void sendHeartbeatIfNecessary(long timeout) {
+    private void sendHeartbeatIfNecessary(long id) {
         if (System.currentTimeMillis() - lastSentTime < timeout) {
             return;
         }
