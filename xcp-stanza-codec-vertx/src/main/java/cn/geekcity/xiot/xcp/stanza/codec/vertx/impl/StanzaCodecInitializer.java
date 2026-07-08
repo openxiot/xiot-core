@@ -8,17 +8,11 @@ import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.key.GetAccessKeyCo
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.key.SetAccessKeyCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.manager.*;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.*;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.verify.keypair.InitializeCodec;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.verify.keypair.VerifyFinishCodec;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.verify.keypair.VerifyStartCodec;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.other.config.GetConfigurationCodec;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.other.config.SetConfigurationCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.owner.manager.AddOwnerCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.owner.manager.GetOwnersCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.owner.manager.RemoveOwnerCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.owner.notify.OwnershipDisclaimedCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.owner.notify.OwnershipTakenCodec;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.user.SetUserEventFilterCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.message.device.DeviceMessageCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.message.owner.OwnerMessageCodec;
 import cn.geekcity.xiot.xcp.stanza.iq.basic.Byebye;
@@ -29,17 +23,11 @@ import cn.geekcity.xiot.xcp.stanza.iq.device.key.GetAccessKey;
 import cn.geekcity.xiot.xcp.stanza.iq.device.key.SetAccessKey;
 import cn.geekcity.xiot.xcp.stanza.iq.device.manager.*;
 import cn.geekcity.xiot.xcp.stanza.iq.device.notify.*;
-import cn.geekcity.xiot.xcp.stanza.iq.device.verify.keypair.Initialize;
-import cn.geekcity.xiot.xcp.stanza.iq.device.verify.keypair.VerifyFinish;
-import cn.geekcity.xiot.xcp.stanza.iq.device.verify.keypair.VerifyStart;
-import cn.geekcity.xiot.xcp.stanza.iq.other.config.GetConfiguration;
-import cn.geekcity.xiot.xcp.stanza.iq.other.config.SetConfiguration;
 import cn.geekcity.xiot.xcp.stanza.iq.owner.manager.AddOwner;
 import cn.geekcity.xiot.xcp.stanza.iq.owner.manager.GetOwners;
 import cn.geekcity.xiot.xcp.stanza.iq.owner.manager.RemoveOwner;
 import cn.geekcity.xiot.xcp.stanza.iq.owner.notify.OwnershipDisclaimed;
 import cn.geekcity.xiot.xcp.stanza.iq.owner.notify.OwnershipTaken;
-import cn.geekcity.xiot.xcp.stanza.iq.user.SetUserEventFilter;
 import cn.geekcity.xiot.xcp.stanza.message.device.DeviceMessage;
 import cn.geekcity.xiot.xcp.stanza.message.owner.OwnerMessage;
 
@@ -79,13 +67,13 @@ public final class StanzaCodecInitializer {
         codec.IQCodecs().put(SummaryChanged.METHOD, new SummaryChangedCodec());
 
         // device:verify
-        codec.IQCodecs().put(Initialize.METHOD, new InitializeCodec());
-        codec.IQCodecs().put(VerifyStart.METHOD, new VerifyStartCodec());
-        codec.IQCodecs().put(VerifyFinish.METHOD, new VerifyFinishCodec());
+//        codec.IQCodecs().put(Initialize.METHOD, new InitializeCodec());
+//        codec.IQCodecs().put(VerifyStart.METHOD, new VerifyStartCodec());
+//        codec.IQCodecs().put(VerifyFinish.METHOD, new VerifyFinishCodec());
 
         // other
-        codec.IQCodecs().put(GetConfiguration.METHOD, new GetConfigurationCodec());
-        codec.IQCodecs().put(SetConfiguration.METHOD, new SetConfigurationCodec());
+//        codec.IQCodecs().put(GetConfiguration.METHOD, new GetConfigurationCodec());
+//        codec.IQCodecs().put(SetConfiguration.METHOD, new SetConfigurationCodec());
 
         // owner
         codec.IQCodecs().put(GetOwners.METHOD, new GetOwnersCodec());
@@ -98,7 +86,7 @@ public final class StanzaCodecInitializer {
 //        codec.IQCodecs().put(Authentication.METHOD, new AuthenticationCodec());
 
         // user
-        codec.IQCodecs().put(SetUserEventFilter.METHOD, new SetUserEventFilterCodec());
+//        codec.IQCodecs().put(SetUserEventFilter.METHOD, new SetUserEventFilterCodec());
 
         // message
         codec.MessageCodecs().put(DeviceMessage.TOPIC, new DeviceMessageCodec());
