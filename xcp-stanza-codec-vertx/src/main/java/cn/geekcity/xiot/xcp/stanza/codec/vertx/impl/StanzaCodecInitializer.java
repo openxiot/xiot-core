@@ -7,6 +7,8 @@ import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.control.*;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.key.GetAccessKeyCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.key.SetAccessKeyCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.manager.*;
+import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.ChildrenAddedCodec;
+import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.ChildrenRemovedCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.EventOccurredCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.PropertiesChangedCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.verify.keypair.InitializeCodec;
@@ -29,6 +31,8 @@ import cn.geekcity.xiot.xcp.stanza.iq.device.control.*;
 import cn.geekcity.xiot.xcp.stanza.iq.device.key.GetAccessKey;
 import cn.geekcity.xiot.xcp.stanza.iq.device.key.SetAccessKey;
 import cn.geekcity.xiot.xcp.stanza.iq.device.manager.*;
+import cn.geekcity.xiot.xcp.stanza.iq.device.notify.ChildrenAdded;
+import cn.geekcity.xiot.xcp.stanza.iq.device.notify.ChildrenRemoved;
 import cn.geekcity.xiot.xcp.stanza.iq.device.notify.EventOccurred;
 import cn.geekcity.xiot.xcp.stanza.iq.device.notify.PropertiesChanged;
 import cn.geekcity.xiot.xcp.stanza.iq.device.verify.keypair.Initialize;
@@ -76,6 +80,8 @@ public final class StanzaCodecInitializer {
         // device:notify
         codec.IQCodecs().put(PropertiesChanged.METHOD, new PropertiesChangedCodec());
         codec.IQCodecs().put(EventOccurred.METHOD, new EventOccurredCodec());
+        codec.IQCodecs().put(ChildrenAdded.METHOD, new ChildrenAddedCodec());
+        codec.IQCodecs().put(ChildrenRemoved.METHOD, new ChildrenRemovedCodec());
 
         // device:verify
         codec.IQCodecs().put(Initialize.METHOD, new InitializeCodec());

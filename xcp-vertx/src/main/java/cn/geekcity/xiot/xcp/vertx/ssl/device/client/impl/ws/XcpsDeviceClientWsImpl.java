@@ -227,6 +227,8 @@ public class XcpsDeviceClientWsImpl implements XcpsDeviceClient {
             this.connectHandler.handle(Future.succeededFuture());
             startPingTimer();
         } else {
+            logger.error("handshake failed: " + ar.cause().getMessage());
+
             if (socket != null) {
                 this.socket.close();
             }
