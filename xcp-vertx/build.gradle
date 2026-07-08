@@ -9,7 +9,7 @@ java {
 archivesBaseName = 'xcp-vertx'
 
 dependencies {
-    implementation project(":xiot-support-crypto-jdk7")
+//    implementation project(":xiot-support-crypto-jdk7")
 //    api project(":xcp-common-authentication")
     api project(":xcp-stanza-codec-vertx")
     api project(":xiot-support-vertx-utils")
@@ -18,7 +18,7 @@ dependencies {
     api "io.vertx:vertx-web:${VertxVersion}"
     api "io.vertx:vertx-web-client:${VertxVersion}"
     api "io.vertx:vertx-mqtt:${VertxVersion}"
-    implementation "org.eclipse.paho:org.eclipse.paho.client.mqttv3:${PahoMqttv3Version}"
+//    implementation "org.eclipse.paho:org.eclipse.paho.client.mqttv3:${PahoMqttv3Version}"
     testImplementation "junit:junit:${JunitVersion}"
     testImplementation "ch.qos.logback:logback-classic:${LogbackClassicVersion}"
 }

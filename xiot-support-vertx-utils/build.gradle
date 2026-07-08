@@ -9,7 +9,7 @@ java {
 archivesBaseName = 'xiot-support-vertx-utils'
 
 dependencies {
-    implementation project(":xiot-support-crypto-jdk7")
+//    implementation project(":xiot-support-crypto-jdk7")
     implementation project(":xiot-spec")
     implementation project(":xiot-spec-codec-vertx")
     implementation "io.vertx:vertx-core:${VertxVersion}"
