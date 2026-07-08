@@ -7,10 +7,7 @@ import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.control.*;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.key.GetAccessKeyCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.key.SetAccessKeyCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.manager.*;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.ChildrenAddedCodec;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.ChildrenRemovedCodec;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.EventOccurredCodec;
-import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.PropertiesChangedCodec;
+import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.notify.*;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.verify.keypair.InitializeCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.verify.keypair.VerifyFinishCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.verify.keypair.VerifyStartCodec;
@@ -31,10 +28,7 @@ import cn.geekcity.xiot.xcp.stanza.iq.device.control.*;
 import cn.geekcity.xiot.xcp.stanza.iq.device.key.GetAccessKey;
 import cn.geekcity.xiot.xcp.stanza.iq.device.key.SetAccessKey;
 import cn.geekcity.xiot.xcp.stanza.iq.device.manager.*;
-import cn.geekcity.xiot.xcp.stanza.iq.device.notify.ChildrenAdded;
-import cn.geekcity.xiot.xcp.stanza.iq.device.notify.ChildrenRemoved;
-import cn.geekcity.xiot.xcp.stanza.iq.device.notify.EventOccurred;
-import cn.geekcity.xiot.xcp.stanza.iq.device.notify.PropertiesChanged;
+import cn.geekcity.xiot.xcp.stanza.iq.device.notify.*;
 import cn.geekcity.xiot.xcp.stanza.iq.device.verify.keypair.Initialize;
 import cn.geekcity.xiot.xcp.stanza.iq.device.verify.keypair.VerifyFinish;
 import cn.geekcity.xiot.xcp.stanza.iq.device.verify.keypair.VerifyStart;
@@ -82,6 +76,7 @@ public final class StanzaCodecInitializer {
         codec.IQCodecs().put(EventOccurred.METHOD, new EventOccurredCodec());
         codec.IQCodecs().put(ChildrenAdded.METHOD, new ChildrenAddedCodec());
         codec.IQCodecs().put(ChildrenRemoved.METHOD, new ChildrenRemovedCodec());
+        codec.IQCodecs().put(SummaryChanged.METHOD, new SummaryChangedCodec());
 
         // device:verify
         codec.IQCodecs().put(Initialize.METHOD, new InitializeCodec());
