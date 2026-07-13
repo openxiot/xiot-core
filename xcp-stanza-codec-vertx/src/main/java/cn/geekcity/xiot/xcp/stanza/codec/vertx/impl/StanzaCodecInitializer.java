@@ -4,6 +4,8 @@ import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.basic.ByebyeCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.basic.HelloCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.basic.PingCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.control.*;
+import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.did.ApplyDeviceIdCodec;
+import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.did.ApplyDeviceIdsCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.key.GetAccessKeyCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.key.SetAccessKeyCodec;
 import cn.geekcity.xiot.xcp.stanza.codec.vertx.impl.iq.device.manager.*;
@@ -19,6 +21,8 @@ import cn.geekcity.xiot.xcp.stanza.iq.basic.Byebye;
 import cn.geekcity.xiot.xcp.stanza.iq.basic.Hello;
 import cn.geekcity.xiot.xcp.stanza.iq.basic.Ping;
 import cn.geekcity.xiot.xcp.stanza.iq.device.control.*;
+import cn.geekcity.xiot.xcp.stanza.iq.device.did.ApplyDeviceId;
+import cn.geekcity.xiot.xcp.stanza.iq.device.did.ApplyDeviceIds;
 import cn.geekcity.xiot.xcp.stanza.iq.device.key.GetAccessKey;
 import cn.geekcity.xiot.xcp.stanza.iq.device.key.SetAccessKey;
 import cn.geekcity.xiot.xcp.stanza.iq.device.manager.*;
@@ -65,6 +69,10 @@ public final class StanzaCodecInitializer {
         codec.IQCodecs().put(ChildrenAdded.METHOD, new ChildrenAddedCodec());
         codec.IQCodecs().put(ChildrenRemoved.METHOD, new ChildrenRemovedCodec());
         codec.IQCodecs().put(SummaryChanged.METHOD, new SummaryChangedCodec());
+
+        // device:did
+        codec.IQCodecs().put(ApplyDeviceId.METHOD, new ApplyDeviceIdCodec());
+        codec.IQCodecs().put(ApplyDeviceIds.METHOD, new ApplyDeviceIdsCodec());
 
         // device:verify
 //        codec.IQCodecs().put(Initialize.METHOD, new InitializeCodec());

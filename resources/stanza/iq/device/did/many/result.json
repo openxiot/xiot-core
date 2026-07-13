@@ -1,0 +1,12 @@
+{
+  "iq": {
+    "type": "result",
+    "method": "urn:xiot:apply-device-ids",
+    "id": "5013",
+    "content": {
+      "aaa": "abcdef1234567890",
+      "bbb": "abcdef1234567891",
+      "ccc": "abcdef1234567892"
+    }
+  }
+}

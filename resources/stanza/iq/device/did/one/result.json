@@ -1,0 +1,10 @@
+{
+  "iq": {
+    "type": "result",
+    "method": "urn:xiot:apply-device-id",
+    "id": "5013",
+    "content": {
+      "did": "abcdef1234567890"
+    }
+  }
+}
