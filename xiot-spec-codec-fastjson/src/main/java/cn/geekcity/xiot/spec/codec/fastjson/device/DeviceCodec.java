@@ -37,7 +37,7 @@ public class DeviceCodec {
     public static Device decode(JSONObject o) {
         String did = FastJsonUtil.getStringWithDefault(o, "did", "");
         Summary summary = SummaryCodec.decode(o.getJSONObject("summary"));
-        return new Device(did).summary(summary).token(FastJsonUtil.getStringWithDefault(o, "token", null));
+        return new Device(did).summary(summary).key(FastJsonUtil.getStringWithDefault(o, "key", null));
     }
 
     public static JSONObject encode(Device child) {
@@ -47,8 +47,8 @@ public class DeviceCodec {
             o.put("summary", SummaryCodec.encode(child.summary()));
         }
 
-        if (child.token() != null) {
-            o.put("token", child.token());
+        if (child.key() != null) {
+            o.put("key", child.key());
         }
 
         return o;

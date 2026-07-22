@@ -195,7 +195,7 @@ public class Client extends AbstractVerticle {
     }
 
     private void getGetChildren(GetChildren.Query query) {
-        Device child = new Device("132s").token("asd6a87wer321sd")
+        Device child = new Device("132s").key("asd6a87wer321sd")
                 .summary(new Summary().online(true)
                         .type("urn:homekit-spec:device:switch:00000008:know:ld01:1")
                         .parentId("abc@1")

@@ -13,7 +13,7 @@ import java.util.Objects;
 public class Device {
 
     protected String did;
-    protected String token;
+    protected String key;
     protected Summary summary;
     protected Somewhere somewhere;
 
@@ -31,15 +31,15 @@ public class Device {
         this.somewhere = somewhere;
     }
 
-    public Device(String did, String token, Summary summary) {
+    public Device(String did, String key, Summary summary) {
         this.did = did;
-        this.token = token;
+        this.key = key;
         this.summary = summary;
     }
 
-    public Device(String did, String token, Summary summary, Somewhere somewhere) {
+    public Device(String did, String key, Summary summary, Somewhere somewhere) {
         this.did = did;
-        this.token = token;
+        this.key = key;
         this.summary = summary;
         this.somewhere = somewhere;
     }
@@ -132,12 +132,12 @@ public class Device {
         return this;
     }
 
-    public String token() {
-        return token;
+    public String key() {
+        return key;
     }
 
-    public Device token(String token) {
-        this.token = token;
+    public Device key(String key) {
+        this.key = key;
         return this;
     }
 
@@ -162,13 +162,13 @@ public class Device {
 
         Device device = (Device) o;
         return Objects.equals(did, device.did)
-                && Objects.equals(token, device.token)
+                && Objects.equals(key, device.key)
                 && Objects.equals(summary, device.summary)
                 && Objects.equals(somewhere, device.somewhere);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(did, token, summary, somewhere);
+        return Objects.hash(did, key, summary, somewhere);
     }
 }

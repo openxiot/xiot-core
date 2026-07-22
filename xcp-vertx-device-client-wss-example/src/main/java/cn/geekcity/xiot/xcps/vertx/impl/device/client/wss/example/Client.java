@@ -28,7 +28,7 @@ public class Client extends AbstractVerticle {
 //    private static final String SERVER_IP = "localhost";
 //    private static final int SERVER_PORT = 8080;
 
-    private static final String SERVER_IP = "ap.openxiot.cn";
+    private static final String SERVER_IP = "xcp.ap.openxiot.cn";
     private static final int SERVER_PORT = 443;
 
     private XcpsDeviceClient client;
@@ -171,7 +171,7 @@ public class Client extends AbstractVerticle {
     }
 
     private void getGetChildren(GetChildren.Query query) {
-        Device child = new Device("132s").token("asd6a87wer321sd")
+        Device child = new Device("132s").key("asd6a87wer321sd")
                 .summary(new Summary().online(true)
                         .type("urn:homekit-spec:device:switch:00000008:know:ld01:1")
                         .parentId("abc@1")

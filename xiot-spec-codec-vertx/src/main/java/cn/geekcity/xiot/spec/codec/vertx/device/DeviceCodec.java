@@ -37,17 +37,17 @@ public class DeviceCodec {
 
     public static Device decode(JsonObject o) {
         String did = o.getString("did", "");
-        String token = o.getString("token", null);
+        String key = o.getString("key", null);
         Summary summary = SummaryCodec.decode(o.getJsonObject("summary", null));
         Somewhere somewhere = SomewhereCodec.decode(o.getJsonObject("somewhere", null));
-        return new Device(did, token, summary, somewhere);
+        return new Device(did, key, summary, somewhere);
     }
 
     public static JsonObject encode(Device device) {
         JsonObject o = new JsonObject().put("did", device.did());
 
-        if (device.token() != null) {
-            o.put("token", device.token());
+        if (device.key() != null) {
+            o.put("key", device.key());
         }
 
         if (device.summary() != null) {

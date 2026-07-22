@@ -7,11 +7,11 @@
             "children": [
                 {
                     "did": "a",
-                    "token": "xxx"
+                    "key": "xxx"
                 },
                 {
                     "did": "b",
-                    "token": "xxx"
+                    "key": "xxx"
                 }
             ]
         },
@@ -22,11 +22,11 @@
             "children": [
                 {
                     "did": "xx",
-                    "token": "xxx"
+                    "key": "xxx"
                 },
                 {
                     "did": "yy",
-                    "token": "xxx"
+                    "key": "xxx"
                 }
             ]
         },
@@ -36,11 +36,11 @@
             "children": [
                 {
                     "did": "aa",
-                    "token": "xxx"
+                    "key": "xxx"
                 },
                 {
                     "did": "bb",
-                    "token": "xxx"
+                    "key": "xxx"
                 }
             ]
         },
