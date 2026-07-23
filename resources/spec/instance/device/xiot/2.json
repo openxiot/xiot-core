@@ -1,16 +1,16 @@
 {
     "type": "urn:homekit-spec:device:lightbulb:00000005:yingtuo:baimini:1",
     "description": {
-        "en_US": "HUE",
-        "zh_CN": "HUE"
+        "en-US": "HUE",
+        "zh-CN": "HUE"
     },
     "services": [
         {
             "iid": 1,
             "description": {
-                "en_US": "Accessory Information",
-                "zh_TW": "Accessory Information",
-                "zh_CN": "配件信息"
+                "en-US": "Accessory Information",
+                "zh-TW": "Accessory Information",
+                "zh-CN": "配件信息"
             },
             "type": "urn:homekit-spec:service:accessory-information:0000003e:yingtuo:baimini:1",
             "properties": [
@@ -21,9 +21,9 @@
                     "iid": 2,
                     "format": "bool",
                     "description": {
-                        "en_US": "Identify",
-                        "zh_TW": "Identify",
-                        "zh_CN": "鉴定"
+                        "en-US": "Identify",
+                        "zh-TW": "Identify",
+                        "zh-CN": "鉴定"
                     },
                     "type": "urn:homekit-spec:property:identify:00000014:yingtuo:baimini:1"
                 },
@@ -34,9 +34,9 @@
                     "iid": 3,
                     "format": "string",
                     "description": {
-                        "en_US": "Manufacturer",
-                        "zh_TW": "Manufacturer",
-                        "zh_CN": "生产厂家"
+                        "en-US": "Manufacturer",
+                        "zh-TW": "Manufacturer",
+                        "zh-CN": "生产厂家"
                     },
                     "type": "urn:homekit-spec:property:manufacturer:00000020:yingtuo:baimini:1"
                 },
@@ -47,9 +47,9 @@
                     "iid": 4,
                     "format": "string",
                     "description": {
-                        "en_US": "Model",
-                        "zh_TW": "Model",
-                        "zh_CN": "型号"
+                        "en-US": "Model",
+                        "zh-TW": "Model",
+                        "zh-CN": "型号"
                     },
                     "type": "urn:homekit-spec:property:model:00000021:yingtuo:baimini:1"
                 },
@@ -60,9 +60,9 @@
                     "iid": 5,
                     "format": "string",
                     "description": {
-                        "en_US": "Name",
-                        "zh_TW": "Name",
-                        "zh_CN": "名称"
+                        "en-US": "Name",
+                        "zh-TW": "Name",
+                        "zh-CN": "名称"
                     },
                     "type": "urn:homekit-spec:property:name:00000023:yingtuo:baimini:1"
                 },
@@ -73,9 +73,9 @@
                     "iid": 6,
                     "format": "string",
                     "description": {
-                        "en_US": "Serial Number",
-                        "zh_TW": "Serial Number",
-                        "zh_CN": "序列号"
+                        "en-US": "Serial Number",
+                        "zh-TW": "Serial Number",
+                        "zh-CN": "序列号"
                     },
                     "type": "urn:homekit-spec:property:serial-number:00000030:yingtuo:baimini:1"
                 },
@@ -86,9 +86,9 @@
                     "iid": 7,
                     "format": "string",
                     "description": {
-                        "en_US": "Firmware Revision",
-                        "zh_TW": "Firmware Revision",
-                        "zh_CN": "固件修订版本"
+                        "en-US": "Firmware Revision",
+                        "zh-TW": "Firmware Revision",
+                        "zh-CN": "固件修订版本"
                     },
                     "type": "urn:homekit-spec:property:firmware-revision:00000052:yingtuo:baimini:1"
                 }
@@ -97,9 +97,9 @@
         {
             "iid": 8,
             "description": {
-                "en_US": "Lightbulb",
-                "zh_TW": "Lightbulb",
-                "zh_CN": "灯泡"
+                "en-US": "Lightbulb",
+                "zh-TW": "Lightbulb",
+                "zh-CN": "灯泡"
             },
             "type": "urn:homekit-spec:service:lightbulb:00000043:yingtuo:baimini:1",
             "properties": [
@@ -110,9 +110,9 @@
                     "iid": 9,
                     "format": "string",
                     "description": {
-                        "en_US": "Name",
-                        "zh_TW": "Name",
-                        "zh_CN": "名称"
+                        "en-US": "Name",
+                        "zh-TW": "Name",
+                        "zh-CN": "名称"
                     },
                     "type": "urn:homekit-spec:property:name:00000023:yingtuo:baimini:1"
                 },
@@ -125,9 +125,9 @@
                     "iid": 10,
                     "format": "bool",
                     "description": {
-                        "en_US": "On",
-                        "zh_TW": "On",
-                        "zh_CN": "开关"
+                        "en-US": "On",
+                        "zh-TW": "On",
+                        "zh-CN": "开关"
                     },
                     "type": "urn:homekit-spec:property:on:00000025:yingtuo:baimini:1"
                 },
@@ -136,9 +136,9 @@
                     "iid": 11,
                     "format": "int32",
                     "description": {
-                        "en_US": "Brightness",
-                        "zh_TW": "Brightness",
-                        "zh_CN": "亮度"
+                        "en-US": "Brightness",
+                        "zh-TW": "Brightness",
+                        "zh-CN": "亮度"
                     },
                     "value-range": [
                         0,
@@ -152,9 +152,9 @@
                     "iid": 12,
                     "format": "int32",
                     "description": {
-                        "en_US": "hue",
-                        "zh_TW": "hue",
-                        "zh_CN": "hue"
+                        "en-US": "hue",
+                        "zh-TW": "hue",
+                        "zh-CN": "hue"
                     },
                     "value-range": [
                         0,
@@ -168,9 +168,9 @@
                     "iid": 13,
                     "format": "int32",
                     "description": {
-                        "en_US": "saturation",
-                        "zh_TW": "saturation",
-                        "zh_CN": "saturation"
+                        "en-US": "saturation",
+                        "zh-TW": "saturation",
+                        "zh-CN": "saturation"
                     },
                     "value-range": [
                         0,
@@ -185,9 +185,9 @@
                     "access": ["read", "write", "notify"],
                     "format": "combination",
                     "description": {
-                        "en_US": "HSV",
-                        "zh_TW": "HSV",
-                        "zh_CN": "HSV"
+                        "en-US": "HSV",
+                        "zh-TW": "HSV",
+                        "zh-CN": "HSV"
                     },
                     "members": [11, 12, 13]
                 }

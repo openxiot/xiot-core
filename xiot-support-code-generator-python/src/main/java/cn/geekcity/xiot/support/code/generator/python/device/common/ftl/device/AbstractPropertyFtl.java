@@ -153,10 +153,7 @@ public abstract class AbstractPropertyFtl extends SourceFtl {
     public String defaultValue() {
         switch (property.format()) {
             case BOOL:
-                Object v = property.defaultValue().rawValue();
-                System.out.println("defaultValue: " + v);
-//                boolean v = (boolean) property.defaultValue().rawValue();
-                return  Boolean.parseBoolean(v.toString()) ? "True" : "False";
+                return  Boolean.parseBoolean(property.defaultValue().rawValue().toString()) ? "True" : "False";
 
             case STRING:
             case HEX:

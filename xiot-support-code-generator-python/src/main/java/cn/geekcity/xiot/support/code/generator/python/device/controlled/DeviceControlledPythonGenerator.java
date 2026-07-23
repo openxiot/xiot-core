@@ -1,5 +1,6 @@
 package cn.geekcity.xiot.support.code.generator.python.device.controlled;
 
+import cn.geekcity.xiot.spec.definition.urn.Urn;
 import cn.geekcity.xiot.support.code.generator.common.clazz.DeviceClazz;
 import cn.geekcity.xiot.support.code.generator.python.device.common.AbstractGenerator;
 import cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractActionFtl;
@@ -23,6 +24,16 @@ public abstract class DeviceControlledPythonGenerator extends AbstractGenerator 
 
     public DeviceControlledPythonGenerator() {
         super(PYTHON_FTL_BASE_PACKAGE_PATH, PYTHON_FILE_EXT_NAME);
+    }
+
+    @Override
+    protected DeviceClazz createFolder(Urn type) {
+        // Only create directories, no device_mapping.py or __init__.py
+        DeviceClazz clazz = new DeviceClazz(type);
+        mkdir("Create org directory", clazz.organization());
+        mkdir("Create type directory", clazz.organization(), clazz.type());
+        mkdir("Create model directory", clazz.organization(), clazz.type(), clazz.model());
+        return clazz;
     }
 
     public DeviceClazz createFiles(DeviceInstance instance) throws Exception {

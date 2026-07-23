@@ -36,6 +36,6 @@ public abstract class AbstractArgument extends AbstractPropertyFtl {
     }
 
     public boolean formatString() {
-        return super.pythonFormat().equals("String");
+        return super.pythonFormat().equals("str");
     }
 }
