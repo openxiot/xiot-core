@@ -128,6 +128,8 @@ public abstract class AbstractPropertyFtl extends SourceFtl {
 
     /**
      * TS 运行时的 DataFormat 没有 ARRAY 类型，ARRAY 类型的属性不支持生成。
+     *
+     * @return true 表示该属性支持生成，false 表示不支持
      */
     public boolean supported() {
         return property.format() != DataFormat.ARRAY;

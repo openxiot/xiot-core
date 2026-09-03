@@ -28,6 +28,8 @@ public class ActionFtl extends AbstractActionFtl {
 
     /**
      * TypeScript 参数声明，如: foo: FooValue, bars: number[]
+     *
+     * @return 生成的参数声明字符串
      */
     public String argumentsInForInvoke() {
         StringBuilder sb = new StringBuilder();

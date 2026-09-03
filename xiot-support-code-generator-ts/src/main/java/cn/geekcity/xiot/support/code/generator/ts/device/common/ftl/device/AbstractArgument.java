@@ -41,7 +41,9 @@ public abstract class AbstractArgument extends AbstractPropertyFtl {
 
     /**
      * 生成 ArgumentOperation.values 的 TypeScript 表达式：
-     * 单值参数 -> [foo]; list 参数 -> foos; 组合参数 -> [foo.toMap()]; 组合 list 参数 -> foos.map(x => x.toMap())
+     * 单值参数映射为 {@code [foo]}，list 参数映射为 {@code foos}，组合参数映射为 {@code [foo.toMap()]}，组合 list 参数映射为 {@code foos.map(x => x.toMap())}
+     *
+     * @return 生成的 TypeScript 表达式
      */
     public String argumentValue() {
         if (list()) {

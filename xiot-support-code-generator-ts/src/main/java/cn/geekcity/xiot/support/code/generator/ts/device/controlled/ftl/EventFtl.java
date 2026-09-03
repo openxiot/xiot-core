@@ -23,6 +23,8 @@ public class EventFtl extends AbstractEventFtl {
 
     /**
      * TypeScript 参数声明，如: foo: FooValue, bars: number[]
+     *
+     * @return 生成的参数声明字符串
      */
     public String argumentsInForDefinition() {
         StringBuilder sb = new StringBuilder();
@@ -65,6 +67,8 @@ public class EventFtl extends AbstractEventFtl {
 
     /**
      * 参数名列表，如: foo, bars; 无参数时返回空串。
+     *
+     * @return 参数名列表字符串，无参数时返回空串
      */
     public String argumentsInForCall() {
         StringBuilder sb = new StringBuilder();

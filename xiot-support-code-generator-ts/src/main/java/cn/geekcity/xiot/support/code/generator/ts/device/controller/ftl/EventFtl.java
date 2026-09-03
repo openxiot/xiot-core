@@ -23,6 +23,8 @@ public class EventFtl extends AbstractEventFtl {
 
     /**
      * 回调时传给 observer 的参数名列表，如: foo, bars; 无参数时返回空串。
+     *
+     * @return 参数名列表字符串，无参数时返回空串
      */
     public String argumentsInForEvent() {
         StringBuilder sb = new StringBuilder();

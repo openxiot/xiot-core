@@ -86,6 +86,8 @@ public class ActionFtl extends AbstractActionFtl {
 
     /**
      * 参数名列表，如: foo, bars
+     *
+     * @return 参数名列表字符串
      */
     public String argumentsInForCall() {
         StringBuilder sb = new StringBuilder();
