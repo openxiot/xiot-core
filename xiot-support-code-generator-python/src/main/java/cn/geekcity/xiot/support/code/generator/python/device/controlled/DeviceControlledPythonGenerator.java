@@ -19,7 +19,7 @@ import java.util.Map;
 
 public abstract class DeviceControlledPythonGenerator extends AbstractGenerator {
 
-    private static final String PYTHON_FTL_BASE_PACKAGE_PATH = "/openxiot/controlled/template/python/device/#organization/_#device/_#model";
+    private static final String PYTHON_FTL_BASE_PACKAGE_PATH = "/openxiot/controlled/template/python/device/organization/_device/_model";
     private static final String PYTHON_FILE_EXT_NAME = ".py";
 
     public DeviceControlledPythonGenerator() {
@@ -45,7 +45,7 @@ public abstract class DeviceControlledPythonGenerator extends AbstractGenerator 
         DeviceFtl f = new DeviceFtl(instance, clazz.folder(), this::parentDir);
         Map<String, Object> dataModel = super.createDeviceFtlDataModel(f);
 
-        configuration.getTemplate("#model" + fileExtName + ".ftl").process(dataModel, getWriter(clazz.folder(), f.className(), fileExtName));
+        configuration.getTemplate("model" + fileExtName + ".ftl").process(dataModel, getWriter(clazz.folder(), f.className(), fileExtName));
 
         createServices(f.services(), clazz.folder());
 //        createDeviceHandlerExample(f, folder);
@@ -61,7 +61,7 @@ public abstract class DeviceControlledPythonGenerator extends AbstractGenerator 
 //        dataModel.put("descriptions", f.descriptions());
 //        dataModel.put("comment", f.comment());
 //
-//        configuration.getTemplate("#model.handler.java.ftl")
+//        configuration.getTemplate("model.handler.java.ftl")
 //            .process(dataModel, FileUtils.writer(folder, f.className() + "HandlerExample", JAVA_FILE));
 //    }
 
@@ -76,7 +76,7 @@ public abstract class DeviceControlledPythonGenerator extends AbstractGenerator 
     private void createService(ServiceFtl s, String folder) throws IOException, TemplateException {
         Map<String, Object> dataModel = super.createServiceFtlDataModel(s);
 
-        configuration.getTemplate("_#service/#service" + fileExtName + ".ftl")
+        configuration.getTemplate("_service/service" + fileExtName + ".ftl")
             .process(dataModel, getWriter(folder, s.className(), fileExtName));
 
         createProperties(s.properties(), folder);
@@ -96,7 +96,7 @@ public abstract class DeviceControlledPythonGenerator extends AbstractGenerator 
 //        dataModel.put("hasProperties", f.properties().size() > 0);
 //
 //
-//        configuration.getTemplate("_#service/#service.handler.java.ftl")
+//        configuration.getTemplate("_service/service.handler.java.ftl")
 //            .process(dataModel, FileUtils.writer(folder, f.className() + "HandlerExample", JAVA_FILE));
 //    }
 
@@ -120,7 +120,7 @@ public abstract class DeviceControlledPythonGenerator extends AbstractGenerator 
         }
         dataModel.put("memberProperties", properties);
 
-        configuration.getTemplate("_#service/properties/#property" + fileExtName + ".ftl")
+        configuration.getTemplate("_service/properties/property" + fileExtName + ".ftl")
             .process(dataModel, getWriter(folder, p.className(), fileExtName));
     }
 
@@ -143,7 +143,7 @@ public abstract class DeviceControlledPythonGenerator extends AbstractGenerator 
         dataModel.put("argumentsInForInvoke", a.argumentsInForInvoke());
         dataModel.put("argumentsInForInvokeComments", a.argumentsInForInvokeComments());
 
-        configuration.getTemplate("_#service/actions/#action" + fileExtName + ".ftl")
+        configuration.getTemplate("_service/actions/action" + fileExtName + ".ftl")
             .process(dataModel, getWriter(folder, a.className(), fileExtName));
     }
 
@@ -160,7 +160,7 @@ public abstract class DeviceControlledPythonGenerator extends AbstractGenerator 
         dataModel.put("argumentsInForDefinitionComments", e.argumentsInForDefinitionComments());
         dataModel.put("argumentsInForCall", e.argumentsInForCall());
 
-        configuration.getTemplate("_#service/events/#event" + fileExtName + ".ftl")
+        configuration.getTemplate("_service/events/event" + fileExtName + ".ftl")
             .process(dataModel, getWriter(folder, e.className(), fileExtName));
     }
 }
