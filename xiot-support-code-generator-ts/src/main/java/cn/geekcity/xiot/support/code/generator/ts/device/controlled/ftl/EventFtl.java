@@ -1,0 +1,92 @@
+package cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl;
+
+import cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractArgument;
+import cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractEventFtl;
+import cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractPropertyFtl;
+import cn.geekcity.xiot.spec.instance.Event;
+import cn.geekcity.xiot.spec.instance.Property;
+
+import java.util.List;
+import java.util.function.Supplier;
+
+public class EventFtl extends AbstractEventFtl {
+
+    public EventFtl(
+            Event event,
+            List<AbstractPropertyFtl> properties,
+            String relativePath,
+            Supplier<String> parentPath,
+            boolean repeatedConflict
+    ) {
+        super(event, properties, relativePath, parentPath, repeatedConflict);
+    }
+
+    /**
+     * TypeScript 参数声明，如: foo: FooValue, bars: number[]
+     */
+    public String argumentsInForDefinition() {
+        StringBuilder sb = new StringBuilder();
+
+        List<AbstractArgument> list = arguments();
+        for (int i = 0; i < list.size(); i++) {
+            AbstractArgument a = list.get(i);
+
+            sb.append(a.instanceName()).append(a.list() ? "s" : "").append(": ");
+
+            if (a.hasMember()) {
+                sb.append(a.className()).append("Value");
+            } else {
+                sb.append(a.tsFormat());
+            }
+            if (a.list()) {
+                sb.append("[]");
+            }
+
+            if (i + 1 < list.size()) {
+                sb.append(", ");
+            }
+        }
+
+        return sb.toString();
+    }
+
+    public String[] argumentsInForDefinitionComments() {
+        List<AbstractArgument> list = arguments();
+        String[] comments = new String[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            AbstractArgument a = list.get(i);
+            comments[i] = "@param "
+                + a.instanceName() + (a.list() ? "s " : " ")
+                + a.comment() + (a.list() ? "列表" : "");
+        }
+
+        return comments;
+    }
+
+    /**
+     * 参数名列表，如: foo, bars; 无参数时返回空串。
+     */
+    public String argumentsInForCall() {
+        StringBuilder sb = new StringBuilder();
+
+        List<AbstractArgument> list = arguments();
+        if (list.isEmpty()) {
+            return "";
+        }
+
+        for (int i = 0; i < list.size(); i++) {
+            AbstractArgument a = list.get(i);
+            sb.append(a.instanceName()).append(a.list() ? "s" : "");
+            if (i + 1 < list.size()) {
+                sb.append(", ");
+            }
+        }
+
+        return sb.toString();
+    }
+
+    @Override
+    protected AbstractArgument newArgumentFtl(Property<?> property, String relativePath, boolean repeatedConflict, int min, int max) {
+        return new ArgumentFtl(property, relativePath, getParentPath(), repeatedConflict, min, max);
+    }
+}
