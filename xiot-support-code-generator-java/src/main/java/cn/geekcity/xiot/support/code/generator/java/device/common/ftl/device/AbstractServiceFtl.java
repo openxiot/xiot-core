@@ -55,7 +55,11 @@ public abstract class AbstractServiceFtl extends SourceFtl {
     }
 
     public String propertiesPackageName() {
-        return String.join(".", propertiesFolders);
+        List<String> folders = new ArrayList<>();
+        folders.addAll(parentFolders);
+        folders.addAll(propertiesFolders);
+        return String.join(".", folders);
+//        return String.join(".", propertiesFolders);
     }
 
     protected String getTypeName() {
