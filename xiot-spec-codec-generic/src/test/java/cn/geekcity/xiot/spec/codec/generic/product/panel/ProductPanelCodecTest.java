@@ -1,7 +1,7 @@
 package cn.geekcity.xiot.spec.codec.generic.product.panel;
 
 import cn.geekcity.xiot.spec.codec.generic.TestBase;
-import cn.geekcity.xiot.spec.product.panel.ProductPanel;
+import cn.geekcity.xiot.spec.product.controller.ProductPanel;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;

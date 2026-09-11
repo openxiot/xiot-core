@@ -1,7 +1,7 @@
-package cn.geekcity.xiot.spec.codec.vertx.product.panel;
+package cn.geekcity.xiot.spec.codec.vertx.product.controller;
 
 import cn.geekcity.xiot.spec.codec.vertx.TestBase;
-import cn.geekcity.xiot.spec.product.panel.ProductPanel;
+import cn.geekcity.xiot.spec.product.controller.ProductController;
 import io.vertx.core.json.JsonObject;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -12,11 +12,11 @@ import java.io.IOException;
 import java.util.Collection;
 
 @RunWith(Parameterized.class)
-public class ProductPanelCodecTest extends TestBase {
+public class ProductControllerCodecTest extends TestBase {
 
     @Parameterized.Parameters(name = "{0}")
     public static Collection<File> data() {
-        String dir = "/product/panel";
+        String dir = "/product/controller";
         return getFiles(dir);
     }
 
@@ -27,8 +27,8 @@ public class ProductPanelCodecTest extends TestBase {
     }
 
     private void decode(JsonObject object) {
-        ProductPanel p = ProductPanelCodec.decode(object);
-        JsonObject newObject = ProductPanelCodec.encode(p);
+        ProductController p = ProductControllerCodec.decode(object);
+        JsonObject newObject = ProductControllerCodec.encode(p);
         assertJSONObject(object, newObject);
     }
 }

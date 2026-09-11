@@ -3,7 +3,7 @@ package cn.geekcity.xiot.spec.codec.generic.product.panel;
 import cn.geekcity.xiot.spec.codec.generic.by.CreatorCodec;
 import cn.geekcity.xiot.spec.codec.generic.by.UpdaterCodec;
 import cn.geekcity.xiot.spec.codec.generic.version.GenericVersionCodec;
-import cn.geekcity.xiot.spec.product.panel.ProductPanel;
+import cn.geekcity.xiot.spec.product.controller.ProductPanel;
 import org.json.JSONObject;
 
 public class ProductPanelCodec {
