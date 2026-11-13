@@ -147,4 +147,36 @@ class DeviceControlledCGeneratorTest {
         assertNotNull(clazz, "should return DeviceClazz for " + instance.type());
         assertFalse(gen.generatedFiles.isEmpty(), "Should generate at least one file for " + instance.type());
     }
+
+    /**
+     * 健壮性：挑选含 combination / 动作 / 事件 / 约束 的代表样例，各生成到独立目录
+     * （build/robustness/c/<name>/），供外部对产物做真实编译。
+     */
+    @Test
+    void testRobustnessSamples() throws Exception {
+        String[] samples = {
+            "xiot/urn_xiot-spec_device_lightbulb_00000001_ouyang_demo_2.json", // combination
+            "xiot/urn_xiot-spec_device_air-conditioner_0000A004_aden_a1_1.json", // actions
+            "xiot/urn_xiot-spec_device_washer_0000A01F_whp_wgf80870bi_1.json", // actions/events
+            "xiot/urn_xiot-spec_device_light_0000A001_boer_light1_1.json"      // events + range/unit
+        };
+        Path base = Paths.get("build", "robustness", "c").toAbsolutePath().normalize();
+        Files.createDirectories(base);
+        for (String s : samples) {
+            Path spec = Paths.get("..", "resources", "spec", "instance", "device", s).normalize();
+            DeviceInstance instance = decode(spec);
+            TestCGenerator gen = new TestCGenerator();
+            DeviceClazz clazz = gen.createFiles(instance);
+            assertNotNull(clazz);
+            assertFalse(gen.generatedFiles.isEmpty(), "no files for " + s);
+            // 复制到独立目录 build/robustness/c/<name>/
+            Path out = base.resolve(s.substring(s.lastIndexOf('/') + 1).replace(".json", ""));
+            Files.createDirectories(out);
+            for (Map.Entry<String, String> e : gen.generatedFiles.entrySet()) {
+                Path f = out.resolve(e.getKey());
+                Files.createDirectories(f.getParent());
+                Files.write(f, e.getValue().getBytes());
+            }
+        }
+    }
 }
