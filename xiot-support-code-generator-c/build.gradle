@@ -1,0 +1,28 @@
+apply plugin: 'java-library'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'xiot-support-code-generator-c'
+
+dependencies {
+    api project(":xiot-support-code-generator-common")
+    implementation project(":xiot-spec")
+    implementation "org.freemarker:freemarker:2.3.30"
+
+    // Use JUnit Jupiter for testing.
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.1'
+    testImplementation project(":xiot-spec-codec-vertx")
+    testImplementation "io.vertx:vertx-core:${VertxVersion}"
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}

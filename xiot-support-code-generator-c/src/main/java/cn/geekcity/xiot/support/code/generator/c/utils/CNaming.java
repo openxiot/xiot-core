@@ -1,0 +1,136 @@
+package cn.geekcity.xiot.support.code.generator.c.utils;
+
+import cn.geekcity.xiot.spec.definition.property.data.DataFormat;
+
+/**
+ * C 被控端代码的命名与映射工具。
+ *
+ * 命名约定（对齐 doc/c 参考样例）：
+ *  - Service :  S_&lt;siid&gt;_&lt;PascalName&gt; ，如 S_2_Switch
+ *  - Property:  P_&lt;siid&gt;_&lt;piid&gt;_&lt;PascalName&gt; ，如 P_2_1_On
+ *  - Action  :  A_&lt;siid&gt;_&lt;aid&gt;_&lt;PascalName&gt;
+ *  - Event   :  E_&lt;siid&gt;_&lt;eid&gt;_&lt;PascalName&gt;
+ *  - Product :  Product_&lt;PascalOrg&gt;_&lt;model&gt; ，如 Product_Loach_b4
+ *  - IID 宏  :  IID_&lt;siid&gt;_&lt;PascalName&gt; / IID_&lt;siid&gt;_&lt;iid&gt;_&lt;PascalName&gt;
+ */
+public final class CNaming {
+
+    private CNaming() {
+    }
+
+    /** "device-information" -> "DeviceInformation" */
+    public static String pascal(String name) {
+        String[] parts = name.replace(".", "-").split("-");
+        StringBuilder sb = new StringBuilder();
+        for (String p : parts) {
+            if (p.isEmpty()) {
+                continue;
+            }
+            sb.append(Character.toUpperCase(p.charAt(0))).append(p.substring(1));
+        }
+        return sb.toString();
+    }
+
+    public static String serviceId(int siid, String urnName) {
+        return "S_" + siid + "_" + pascal(urnName);
+    }
+
+    public static String propertyId(int siid, int piid, String urnName) {
+        return "P_" + siid + "_" + piid + "_" + pascal(urnName);
+    }
+
+    public static String actionId(int siid, int aiid, String urnName) {
+        return "A_" + siid + "_" + aiid + "_" + pascal(urnName);
+    }
+
+    public static String eventId(int siid, int eiid, String urnName) {
+        return "E_" + siid + "_" + eiid + "_" + pascal(urnName);
+    }
+
+    public static String serviceIid(int siid, String urnName) {
+        return "IID_" + siid + "_" + pascal(urnName);
+    }
+
+    public static String propertyIid(int siid, int piid, String urnName) {
+        return "IID_" + siid + "_" + piid + "_" + pascal(urnName);
+    }
+
+    public static String actionIid(int siid, int aiid, String urnName) {
+        return "IID_" + siid + "_" + aiid + "_" + pascal(urnName);
+    }
+
+    public static String eventIid(int siid, int eiid, String urnName) {
+        return "IID_" + siid + "_" + eiid + "_" + pascal(urnName);
+    }
+
+    public static String productId(String organization, String model) {
+        String org = (organization == null || organization.isEmpty()) ? "Device" : organization;
+        String mdl = (model == null || model.isEmpty()) ? "" : model.replace("-", "").replace(".", "");
+        return "Product_" + pascal(org) + (mdl.isEmpty() ? "" : "_" + mdl);
+    }
+
+    /** urn.value() (int) -> "0x00000005" */
+    public static String typeCode(int value) {
+        return String.format("0x%08X", value);
+    }
+
+    /** DataFormat -> 枚举名 FORMAT_* */
+    public static String format(DataFormat f) {
+        switch (f) {
+            case BOOL:
+                return "FORMAT_BOOL";
+            case STRING:
+                return "FORMAT_STRING";
+            case FLOAT:
+                return "FORMAT_FLOAT";
+            case UINT8:
+                return "FORMAT_UINT8";
+            case UINT16:
+                return "FORMAT_UINT16";
+            case UINT32:
+                return "FORMAT_UINT32";
+            case INT8:
+                return "FORMAT_INT8";
+            case INT16:
+                return "FORMAT_INT16";
+            case INT32:
+                return "FORMAT_INT32";
+            case INT64:
+                return "FORMAT_INT64";
+            case HEX:
+                return "FORMAT_HEX";
+            case TLV8:
+                return "FORMAT_TLV8";
+            case COMBINATION:
+                return "FORMAT_COMBINATION";
+            default:
+                return "FORMAT_UNDEFINED";
+        }
+    }
+
+    /** read/write/notify -> ACCESS_* 宏（read-only 为 ACCESS_READ，组合位为 RW/RN/WN/RWN） */
+    public static String access(boolean writable, boolean readable, boolean notifiable) {
+        if (readable && writable && notifiable) {
+            return "ACCESS_RWN";
+        }
+        if (readable && writable) {
+            return "ACCESS_RW";
+        }
+        if (readable && notifiable) {
+            return "ACCESS_RN";
+        }
+        if (writable && notifiable) {
+            return "ACCESS_WN";
+        }
+        if (readable) {
+            return "ACCESS_READ";
+        }
+        if (writable) {
+            return "ACCESS_WRITE";
+        }
+        if (notifiable) {
+            return "ACCESS_NOTIFY";
+        }
+        return "NONE";
+    }
+}

@@ -1,0 +1,46 @@
+#include "${svc.id()}.h"
+<#list svc.properties as p>
+#include "${definitionFolder}/${svc.id()}/properties/${p.id()}.h"
+</#list>
+#include "iid/IID.h"
+
+Service * ${svc.id()}(void)
+{
+    Service *thiz = NULL;
+
+    do
+    {
+        thiz = Service_NewInstance(${svc.iidMacro()}, "${svc.ns()}", "${svc.service.type().name()}", ${svc.typeCode()}, NULL);
+        if (thiz == NULL)
+        {
+            break;
+        }
+
+<#list svc.properties as p>
+        Property *prop_${p.iid()} = ${p.id()}();
+        if (prop_${p.iid()} == NULL)
+        {
+            Service_Delete(thiz);
+            thiz = NULL;
+            break;
+        }
+
+        if (RET_FAILED(TinyList_AddTail(&thiz->properties, prop_${p.iid()})))
+        {
+            Service_Delete(thiz);
+            thiz = NULL;
+            break;
+        }
+
+</#list>
+<#list svc.properties as p>
+<#if p.combination()>
+<#list p.memberProperties() as m>
+        Property_MemberAdd(prop_${p.iid()}, prop_${m.iid()});
+</#list>
+</#if>
+</#list>
+    } while (false);
+
+    return thiz;
+}
