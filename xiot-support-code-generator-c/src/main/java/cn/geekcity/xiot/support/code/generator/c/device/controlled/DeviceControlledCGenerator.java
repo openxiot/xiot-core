@@ -274,7 +274,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return wrapValueExpr(implGetterId() + "()");
         }
 
-        /** doSet 里从 o->value 取原始值的表达式，作为 setter 实参。 */
+        /** doSet 里从 {@code o->value} 取原始值的表达式，作为 setter 实参。 */
         public String setValueArgExpr() {
             return implSetterId() + "(" + extractValueExpr("o->value") + ")";
         }
