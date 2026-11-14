@@ -1,10 +1,10 @@
 #include <tinycore/tiny_log.h>
 #include <tinyspec/iot_typedef/product/product.h>
 #include <tinyspec/iot_typedef/status/iot_status.h>
-#include "iid/IID.h"
+#include "product/iid/IID.h"
 <#list services as s>
 <#if s.actions?has_content>
-#include "${s.id()}_doInvoke.h"
+#include "${s.id()}/${s.id()}_doInvoke.h"
 </#if>
 </#list>
 

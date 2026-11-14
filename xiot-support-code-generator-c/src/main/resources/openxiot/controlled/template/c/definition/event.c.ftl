@@ -1,5 +1,5 @@
 #include "${ev.id()}.h"
-#include "iid/IID.h"
+#include "product/iid/IID.h"
 
 Event * ${ev.id()}(void)
 {

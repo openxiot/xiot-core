@@ -1,5 +1,5 @@
 #include "${av.id()}.h"
-#include "iid/IID.h"
+#include "product/iid/IID.h"
 
 Action * ${av.id()}(void)
 {

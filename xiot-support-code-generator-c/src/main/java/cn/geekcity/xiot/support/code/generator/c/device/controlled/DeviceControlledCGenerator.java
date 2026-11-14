@@ -102,13 +102,18 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         }
 
         public String comment() {
-            return commentText(service.description().get("zh-CN"));
+            return commentText(desc(service.description()));
         }
     }
 
     public static class PropertyView {
         public Property<?> property;
         public ServiceView service;
+        public boolean combinationMember = false;   /* 该属性是某组合属性的成员（含传递） */
+
+        public boolean getCombinationMember() {
+            return combinationMember;
+        }
 
         public Property<?> getProperty() {
             return property;
@@ -219,7 +224,91 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         }
 
         public String comment() {
-            return commentText(property.description().get("zh-CN"));
+            return commentText(desc(property.description()));
+        }
+
+        // ============ product_impl 接口 ============
+
+        /** get_{siid}_{piid}_{PropName} */
+        public String implGetterId() {
+            return "get_" + service.service.iid() + "_" + property.iid() + "_" + CNaming.pascal(property.type().name());
+        }
+
+        /** set_{siid}_{piid}_{PropName} */
+        public String implSetterId() {
+            return "set_" + service.service.iid() + "_" + property.iid() + "_" + CNaming.pascal(property.type().name());
+        }
+
+        /** impl 接口用的 C 值类型。 */
+        public String implType() {
+            switch (property.format()) {
+                case BOOL:
+                    return "bool";
+                case STRING:
+                case HEX:
+                case TLV8:
+                    return "const char *";
+                case FLOAT:
+                    return "float";
+                case UINT8:
+                    return "uint8_t";
+                case UINT16:
+                    return "uint16_t";
+                case UINT32:
+                    return "uint32_t";
+                case INT8:
+                    return "int8_t";
+                case INT16:
+                    return "int16_t";
+                case INT32:
+                    return "int32_t";
+                case INT64:
+                    return "int64_t";
+                default:
+                    return "bool";
+            }
+        }
+
+        /** doGet 里把 getter 返回值包成 JsonValue 的完整表达式。 */
+        public String getValueExpr() {
+            return wrapValueExpr(implGetterId() + "()");
+        }
+
+        /** doSet 里从 o->value 取原始值的表达式，作为 setter 实参。 */
+        public String setValueArgExpr() {
+            return implSetterId() + "(" + extractValueExpr("o->value") + ")";
+        }
+
+        /** 从指定 JsonValue* 表达式取出原始值。 */
+        public String extractValueExpr(String valueRef) {
+            switch (property.format()) {
+                case BOOL:
+                    return valueRef + "->data.boolean->value";
+                case STRING:
+                case HEX:
+                case TLV8:
+                    return "JsonString_GetValue(" + valueRef + "->data.string)";
+                case FLOAT:
+                    return "JsonNumber_GetFloat(" + valueRef + "->data.number)";
+                default:
+                    return "JsonNumber_GetInteger(" + valueRef + "->data.number)";
+            }
+        }
+
+        /** 把原始值表达式包成 JsonValue_NewXxx(...) 。 */
+        public String wrapValueExpr(String valueExpr) {
+            switch (property.format()) {
+                case BOOL:
+                    return "JsonValue_NewBoolean(" + valueExpr + ")";
+                case STRING:
+                case HEX:
+                case TLV8:
+                    return "JsonValue_NewString(" + valueExpr + ")";
+                case FLOAT:
+                    return "JsonValue_NewFloat(" + valueExpr + ")";
+                default:
+                    return "JsonValue_NewInteger(" + valueExpr + ")";
+            }
         }
 
         /** 组合属性成员（同服务其余属性），按 members() 顺序。 */
@@ -228,6 +317,26 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             for (Integer iid : property.members()) {
                 PropertyView pv = service.propertyByIid.get(iid);
                 if (pv != null) {
+                    out.add(pv);
+                }
+            }
+            return out;
+        }
+
+        /**
+         * 组合属性的叶成员（递归展开嵌套组合），即真正携带值读取/写入的非组合属性。
+         * 供 doGet/doSet 组装组合值。
+         */
+        public List<PropertyView> leafMembers() {
+            List<PropertyView> out = new ArrayList<>();
+            for (Integer iid : property.members()) {
+                PropertyView pv = service.propertyByIid.get(iid);
+                if (pv == null) {
+                    continue;
+                }
+                if (pv.combination()) {
+                    out.addAll(pv.leafMembers());
+                } else {
                     out.add(pv);
                 }
             }
@@ -267,12 +376,77 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return argumentIds(action.in());
         }
 
+        // ============ product_impl 接口（invoke） ============
+
+        public String implInvokeId() {
+            return "invoke_" + service.service.iid() + "_" + action.iid() + "_" + CNaming.pascal(action.type().name());
+        }
+
+        public List<PropertyView> inArgProps() {
+            return argProps(action.in());
+        }
+
+        public List<PropertyView> outArgProps() {
+            return argProps(action.out());
+        }
+
+        /** invoke 调用实参：in_0, in_1, ..., out_0 指针引用等。 */
+        public String invokeCallArgs() {
+            StringBuilder sb = new StringBuilder();
+            List<PropertyView> in = inArgProps();
+            for (int i = 0; i < in.size(); i++) {
+                if (sb.length() > 0) {
+                    sb.append(", ");
+                }
+                sb.append("in_").append(i);
+            }
+            List<PropertyView> out = outArgProps();
+            for (int i = 0; i < out.size(); i++) {
+                if (sb.length() > 0) {
+                    sb.append(", ");
+                }
+                sb.append("&out_").append(i);
+            }
+            return sb.toString();
+        }
+
+        /** invoke 声明参数列表：in_0 传值，out_0 指针输出。 */
+        public String invokeArgsDecl() {
+            StringBuilder sb = new StringBuilder();
+            List<PropertyView> in = inArgProps();
+            for (int i = 0; i < in.size(); i++) {
+                if (sb.length() > 0) {
+                    sb.append(", ");
+                }
+                sb.append(in.get(i).implType()).append(" in_").append(i);
+            }
+            List<PropertyView> out = outArgProps();
+            for (int i = 0; i < out.size(); i++) {
+                if (sb.length() > 0) {
+                    sb.append(", ");
+                }
+                sb.append(out.get(i).implType()).append(" * out_").append(i);
+            }
+            return sb.toString();
+        }
+
+        private List<PropertyView> argProps(Map<Integer, Argument> args) {
+            List<PropertyView> out = new ArrayList<>();
+            for (Map.Entry<Integer, Argument> e : args.entrySet()) {
+                PropertyView pv = service.propertyByIid.get(e.getKey());
+                if (pv != null) {
+                    out.add(pv);
+                }
+            }
+            return out;
+        }
+
         public List<String> argumentOutIds() {
             return argumentIds(action.out());
         }
 
         public String comment() {
-            return commentText(action.description().get("zh-CN"));
+            return commentText(desc(action.description()));
         }
 
         private List<String> argumentIds(Map<Integer, Argument> args) {
@@ -316,7 +490,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         }
 
         public String comment() {
-            return commentText(event.description().get("zh-CN"));
+            return commentText(desc(event.description()));
         }
     }
 
@@ -325,6 +499,18 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return "";
         }
         return zh.trim();
+    }
+
+    /** 取描述的 zh-CN，缺失回退 en-US。 */
+    private static String desc(Map<String, String> description) {
+        if (description == null) {
+            return null;
+        }
+        String zh = description.get("zh-CN");
+        if (zh == null || zh.trim().isEmpty()) {
+            zh = description.get("en-US");
+        }
+        return zh;
     }
 
     /** 把一个 spec 值（Integer/Double/Float/Boolean/String）转成 C 表达式字面量（裸值）。 */
@@ -374,18 +560,28 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         root.put("productType", instance.type().toString());
         root.put("ns", instance.type().ns());
         root.put("model", instance.type().model());
-        root.put("comment", commentText(instance.description().get("zh-CN")));
+        root.put("comment", commentText(desc(instance.description())));
         root.put("services", services);
 
-        String definitionFolder = "definition";
-        String handlerFolder = "handler";
+        String implFolder = "impl";
+        String productFolder = "product";
+        String definitionFolder = productFolder + "/definition";
+        String handlerFolder = productFolder + "/handler";
+        root.put("implFolder", implFolder);
         root.put("definitionFolder", definitionFolder);
         root.put("handlerFolder", handlerFolder);
 
-        // 1. IID.h
-        render("iid/IID.h.ftl", "iid", "IID", ".h", root);
+        // 0. impl/product_impl.h/.c（工程师只改这个文件）
+        Map<String, Object> implModel = new LinkedHashMap<>();
+        implModel.put("services", services);
+        implModel.put("productId", root.get("productId"));
+        render("impl/product_impl.h.ftl", implFolder, "product_impl", ".h", implModel);
+        render("impl/product_impl.c.ftl", implFolder, "product_impl", ".c", implModel);
 
-        // 2. definition/Product_<org>_<model>.h/.c
+        // 1. IID.h → product/iid/IID.h
+        render("iid/IID.h.ftl", productFolder + "/iid", "IID", ".h", root);
+
+        // 2. product/definition/Product_<org>_<model>.h/.c
         render("definition/product.h.ftl", definitionFolder, (String) root.get("productId"), ".h", root);
         render("definition/product.c.ftl", definitionFolder, (String) root.get("productId"), ".c", root);
 
@@ -395,6 +591,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             Map<String, Object> sModel = new LinkedHashMap<>();
             sModel.put("svc", svc);
             sModel.put("productId", root.get("productId"));
+            sModel.put("implFolder", implFolder);
             sModel.put("definitionFolder", definitionFolder);
             sModel.put("handlerFolder", handlerFolder);
 
@@ -407,6 +604,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                     Map<String, Object> pModel = new LinkedHashMap<>();
                     pModel.put("svc", svc);
                     pModel.put("pv", pv);
+                    pModel.put("implFolder", implFolder);
                     pModel.put("definitionFolder", definitionFolder);
                     render("definition/property.h.ftl", propsFolder, pv.id(), ".h", pModel);
                     render("definition/property.c.ftl", propsFolder, pv.id(), ".c", pModel);
@@ -435,22 +633,51 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                 }
             }
 
-            // handler
+            // handler → product/handler/<svcId>/：单属性 doGet/doSet、单方法 doInvoke 拆独立文件，服务级只做分发
+            String handlerSvc = handlerFolder + "/" + svc.id();
+            String propsHandler = handlerSvc + "/properties";
+            String actionsHandler = handlerSvc + "/actions";
             Map<String, Object> hModel = new LinkedHashMap<>();
             hModel.put("svc", svc);
             hModel.put("productId", root.get("productId"));
-            render("handler/doGet.h.ftl", handlerFolder, svc.id() + "_doGet", ".h", hModel);
-            render("handler/doGet.c.ftl", handlerFolder, svc.id() + "_doGet", ".c", hModel);
-            render("handler/doSet.h.ftl", handlerFolder, svc.id() + "_doSet", ".h", hModel);
-            render("handler/doSet.c.ftl", handlerFolder, svc.id() + "_doSet", ".c", hModel);
+            hModel.put("implFolder", implFolder);
+
+            for (PropertyView pv : svc.properties) {
+                if (pv.property.readable()) {
+                    Map<String, Object> pm = new LinkedHashMap<>();
+                    pm.put("svc", svc);
+                    pm.put("pv", pv);
+                    render("handler/property_doGet.h.ftl", propsHandler, pv.id() + "_doGet", ".h", pm);
+                    render("handler/property_doGet.c.ftl", propsHandler, pv.id() + "_doGet", ".c", pm);
+                }
+                if (pv.property.writable()) {
+                    Map<String, Object> pm = new LinkedHashMap<>();
+                    pm.put("svc", svc);
+                    pm.put("pv", pv);
+                    render("handler/property_doSet.h.ftl", propsHandler, pv.id() + "_doSet", ".h", pm);
+                    render("handler/property_doSet.c.ftl", propsHandler, pv.id() + "_doSet", ".c", pm);
+                }
+            }
+
+            render("handler/doGet.h.ftl", handlerSvc, svc.id() + "_doGet", ".h", hModel);
+            render("handler/doGet.c.ftl", handlerSvc, svc.id() + "_doGet", ".c", hModel);
+            render("handler/doSet.h.ftl", handlerSvc, svc.id() + "_doSet", ".h", hModel);
+            render("handler/doSet.c.ftl", handlerSvc, svc.id() + "_doSet", ".c", hModel);
 
             if (!svc.actions.isEmpty()) {
-                render("handler/doInvoke.h.ftl", handlerFolder, svc.id() + "_doInvoke", ".h", hModel);
-                render("handler/doInvoke.c.ftl", handlerFolder, svc.id() + "_doInvoke", ".c", hModel);
+                for (ActionView av : svc.actions) {
+                    Map<String, Object> am = new LinkedHashMap<>();
+                    am.put("svc", svc);
+                    am.put("av", av);
+                    render("handler/action_doInvoke.h.ftl", actionsHandler, av.id() + "_doInvoke", ".h", am);
+                    render("handler/action_doInvoke.c.ftl", actionsHandler, av.id() + "_doInvoke", ".c", am);
+                }
+                render("handler/doInvoke.h.ftl", handlerSvc, svc.id() + "_doInvoke", ".h", hModel);
+                render("handler/doInvoke.c.ftl", handlerSvc, svc.id() + "_doInvoke", ".c", hModel);
             }
         }
 
-        // 4. handler/OnPropertyGet / OnPropertySet / OnActionInvoke
+        // 4. product/handler/OnPropertyGet / OnPropertySet / OnActionInvoke
         render("handler/OnPropertyGet.h.ftl", handlerFolder, "OnPropertyGet", ".h", root);
         render("handler/OnPropertyGet.c.ftl", handlerFolder, "OnPropertyGet", ".c", root);
         render("handler/OnPropertySet.h.ftl", handlerFolder, "OnPropertySet", ".h", root);
@@ -458,12 +685,12 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         render("handler/OnActionInvoke.h.ftl", handlerFolder, "OnActionInvoke", ".h", root);
         render("handler/OnActionInvoke.c.ftl", handlerFolder, "OnActionInvoke", ".c", root);
 
-        // 5. ProductCreate.c/.h：serialNumber 透传（决策 9）
+        // 5. product/ProductCreate.c/.h：serialNumber 透传（决策 9）
         Map<String, Object> pcModel = new LinkedHashMap<>();
         pcModel.put("productId", root.get("productId"));
         pcModel.put("comment", root.get("comment"));
-        render("ProductCreate.h.ftl", "", "ProductCreate", ".h", pcModel);
-        render("ProductCreate.c.ftl", "", "ProductCreate", ".c", pcModel);
+        render("ProductCreate.h.ftl", productFolder, "ProductCreate", ".h", pcModel);
+        render("ProductCreate.c.ftl", productFolder, "ProductCreate", ".c", pcModel);
 
         return clazz;
     }
@@ -480,6 +707,18 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                 pv.service = svc;
                 svc.properties.add(pv);
                 svc.propertyByIid.put(p.iid(), pv);
+            }
+
+            // 标记"是某组合属性的成员"（组合叶成员，即使自身 access 为空也要有 impl 读写）
+            for (DeviceControlledCGenerator.PropertyView pv : svc.properties) {
+                if (pv.combination()) {
+                    for (Integer miid : pv.property.members()) {
+                        DeviceControlledCGenerator.PropertyView mp = svc.propertyByIid.get(miid);
+                        if (mp != null) {
+                            mp.combinationMember = true;
+                        }
+                    }
+                }
             }
             for (Action a : s.actions().values()) {
                 DeviceControlledCGenerator.ActionView av = new DeviceControlledCGenerator.ActionView();

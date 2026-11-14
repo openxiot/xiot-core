@@ -2,9 +2,9 @@
 #include <tinyspec/iot_typedef/product/product.h>
 #include <tinyspec/iot_typedef/status/iot_status.h>
 #include "OnPropertySet.h"
-#include "iid/IID.h"
+#include "product/iid/IID.h"
 <#list services as s>
-#include "${s.id()}_doSet.h"
+#include "${s.id()}/${s.id()}_doSet.h"
 </#list>
 
 void OnPropertySet(PropertyOperation *o, void *product)

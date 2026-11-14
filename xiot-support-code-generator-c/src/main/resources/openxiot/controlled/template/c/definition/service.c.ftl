@@ -2,7 +2,7 @@
 <#list svc.properties as p>
 #include "${definitionFolder}/${svc.id()}/properties/${p.id()}.h"
 </#list>
-#include "iid/IID.h"
+#include "product/iid/IID.h"
 
 Service * ${svc.id()}(void)
 {

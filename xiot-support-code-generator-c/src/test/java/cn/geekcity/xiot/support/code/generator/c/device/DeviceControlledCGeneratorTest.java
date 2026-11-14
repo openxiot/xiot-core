@@ -96,27 +96,31 @@ class DeviceControlledCGeneratorTest {
         TestCGenerator gen = new TestCGenerator();
         gen.createFiles(instance);
 
-        assertTrue(gen.generatedFiles.containsKey("iid/IID.h"), "IID.h missing");
-        assertTrue(gen.generatedFiles.containsKey("ProductCreate.h"), "ProductCreate.h missing");
-        assertTrue(gen.generatedFiles.containsKey("ProductCreate.c"), "ProductCreate.c missing");
-        assertTrue(gen.generatedFiles.containsKey("handler/OnPropertyGet.c"), "OnPropertyGet.c missing");
-        assertTrue(gen.generatedFiles.containsKey("handler/OnPropertySet.c"), "OnPropertySet.c missing");
-        assertTrue(gen.generatedFiles.containsKey("handler/OnActionInvoke.c"), "OnActionInvoke.c missing");
+        assertTrue(gen.generatedFiles.containsKey("product/iid/IID.h"), "IID.h missing");
+        assertTrue(gen.generatedFiles.containsKey("product/ProductCreate.h"), "ProductCreate.h missing");
+        assertTrue(gen.generatedFiles.containsKey("product/ProductCreate.c"), "ProductCreate.c missing");
+        assertTrue(gen.generatedFiles.containsKey("impl/product_impl.h"), "product_impl.h missing");
+        assertTrue(gen.generatedFiles.containsKey("impl/product_impl.c"), "product_impl.c missing");
+        assertTrue(gen.generatedFiles.containsKey("product/handler/OnPropertyGet.c"), "OnPropertyGet.c missing");
+        assertTrue(gen.generatedFiles.containsKey("product/handler/OnPropertySet.c"), "OnPropertySet.c missing");
+        assertTrue(gen.generatedFiles.containsKey("product/handler/OnActionInvoke.c"), "OnActionInvoke.c missing");
 
         // 至少一个 service 的 definition 与 handler
         boolean hasServiceDef = gen.generatedFiles.keySet().stream()
-                .anyMatch(k -> k.matches("definition/S_\\d+_.*/S_\\d+_.*\\.c"));
+                .anyMatch(k -> k.matches("product/definition/S_\\d+_.*/S_\\d+_.*\\.c"));
         assertTrue(hasServiceDef, "no service definition generated:\n" + gen.generatedFiles.keySet());
         assertTrue(gen.generatedFiles.keySet().stream().anyMatch(k -> k.endsWith("_doGet.c")), "doGet missing");
         assertTrue(gen.generatedFiles.keySet().stream().anyMatch(k -> k.endsWith("_doSet.c")), "doSet missing");
 
-        // Property 工厂要有 Property_NewInstance；IID.h 要有 IID_ 宏
+        // Property 工厂要有 Property_NewInstance；IID.h 要有 IID_ 宏；impl 有 getter
         String someProperty = gen.generatedFiles.entrySet().stream()
                 .filter(e -> e.getKey().contains("/properties/") && e.getKey().endsWith(".c"))
                 .map(Map.Entry::getValue).findFirst().orElse(null);
         assertNotNull(someProperty, "no property .c generated");
         assertTrue(someProperty.contains("Property_NewInstance"), "property factory should call Property_NewInstance");
-        assertTrue(gen.generatedFiles.get("iid/IID.h").contains("#define IID_"), "IID.h should define IID macros");
+        assertTrue(gen.generatedFiles.get("product/iid/IID.h").contains("#define IID_"), "IID.h should define IID macros");
+        assertTrue(gen.generatedFiles.get("impl/product_impl.h").contains("get_"),
+                "product_impl.h should declare getters");
     }
 
     static Stream<Arguments> validSpecInstances() throws IOException {
