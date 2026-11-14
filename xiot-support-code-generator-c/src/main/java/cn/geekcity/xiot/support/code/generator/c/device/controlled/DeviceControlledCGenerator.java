@@ -229,17 +229,29 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
 
         // ============ product_impl 接口 ============
 
-        /** get_{siid}_{piid}_{PropName} */
+        /**
+         * get_{siid}_{piid}_{PropName}
+         *
+         * @return product_impl 的 getter 函数名
+         */
         public String implGetterId() {
             return "get_" + service.service.iid() + "_" + property.iid() + "_" + CNaming.pascal(property.type().name());
         }
 
-        /** set_{siid}_{piid}_{PropName} */
+        /**
+         * set_{siid}_{piid}_{PropName}
+         *
+         * @return product_impl 的 setter 函数名
+         */
         public String implSetterId() {
             return "set_" + service.service.iid() + "_" + property.iid() + "_" + CNaming.pascal(property.type().name());
         }
 
-        /** impl 接口用的 C 值类型。 */
+        /**
+         * impl 接口用的 C 值类型。
+         *
+         * @return 对应的 C 类型字符串
+         */
         public String implType() {
             switch (property.format()) {
                 case BOOL:
@@ -269,17 +281,30 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             }
         }
 
-        /** doGet 里把 getter 返回值包成 JsonValue 的完整表达式。 */
+        /**
+         * doGet 里把 getter 返回值包成 JsonValue 的完整表达式。
+         *
+         * @return 形如 {@code JsonValue_NewXxx(...)} 的表达式
+         */
         public String getValueExpr() {
             return wrapValueExpr(implGetterId() + "()");
         }
 
-        /** doSet 里从 {@code o->value} 取原始值的表达式，作为 setter 实参。 */
+        /**
+         * doSet 里从 {@code o->value} 取原始值的表达式，作为 setter 实参。
+         *
+         * @return 形如 {@code set_x_y_Z(xxx)} 的表达式
+         */
         public String setValueArgExpr() {
             return implSetterId() + "(" + extractValueExpr("o->value") + ")";
         }
 
-        /** 从指定 JsonValue* 表达式取出原始值。 */
+        /**
+         * 从指定 JsonValue* 表达式取出原始值。
+         *
+         * @param valueRef JsonValue 指针表达式，如 {@code o->value}
+         * @return 取出原始值的表达式
+         */
         public String extractValueExpr(String valueRef) {
             switch (property.format()) {
                 case BOOL:
@@ -295,7 +320,12 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             }
         }
 
-        /** 把原始值表达式包成 JsonValue_NewXxx(...) 。 */
+        /**
+         * 把原始值表达式包成 JsonValue_NewXxx(...) 。
+         *
+         * @param valueExpr 原始值表达式
+         * @return 包装后的表达式
+         */
         public String wrapValueExpr(String valueExpr) {
             switch (property.format()) {
                 case BOOL:
@@ -311,7 +341,11 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             }
         }
 
-        /** 组合属性成员（同服务其余属性），按 members() 顺序。 */
+        /**
+         * 组合属性成员（同服务其余属性），按 members() 顺序。
+         *
+         * @return 组合成员属性列表
+         */
         public List<PropertyView> memberProperties() {
             List<PropertyView> out = new ArrayList<>();
             for (Integer iid : property.members()) {
@@ -326,6 +360,8 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         /**
          * 组合属性的叶成员（递归展开嵌套组合），即真正携带值读取/写入的非组合属性。
          * 供 doGet/doSet 组装组合值。
+         *
+         * @return 叶成员属性列表（子组合已递归展开）
          */
         public List<PropertyView> leafMembers() {
             List<PropertyView> out = new ArrayList<>();
@@ -390,7 +426,11 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return argProps(action.out());
         }
 
-        /** invoke 调用实参：in_0, in_1, ..., out_0 指针引用等。 */
+        /**
+         * invoke 调用实参：in_0, in_1, ..., out_0 指针引用等。
+         *
+         * @return 逗号分隔的实参列表
+         */
         public String invokeCallArgs() {
             StringBuilder sb = new StringBuilder();
             List<PropertyView> in = inArgProps();
@@ -410,7 +450,11 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return sb.toString();
         }
 
-        /** invoke 声明参数列表：in_0 传值，out_0 指针输出。 */
+        /**
+         * invoke 声明参数列表：in_0 传值，out_0 指针输出。
+         *
+         * @return 逗号分隔的形参声明列表
+         */
         public String invokeArgsDecl() {
             StringBuilder sb = new StringBuilder();
             List<PropertyView> in = inArgProps();

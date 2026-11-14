@@ -18,7 +18,12 @@ public final class CNaming {
     private CNaming() {
     }
 
-    /** "device-information" -&gt; "DeviceInformation" */
+    /**
+     * "device-information" -&gt; "DeviceInformation"
+     *
+     * @param name URN 名称，段之间以 '-'（或 '.'）分隔
+     * @return 每段首字母大写的拼接结果
+     */
     public static String pascal(String name) {
         String[] parts = name.replace(".", "-").split("-");
         StringBuilder sb = new StringBuilder();
@@ -69,12 +74,22 @@ public final class CNaming {
         return "Product_" + pascal(org) + (mdl.isEmpty() ? "" : "_" + mdl);
     }
 
-    /** urn.value() (int) -&gt; "0x00000005" */
+    /**
+     * urn.value() (int) -&gt; "0x00000005"
+     *
+     * @param value 类型码整数值
+     * @return 8 位大写十六进制字面量，如 "0x00000005"
+     */
     public static String typeCode(int value) {
         return String.format("0x%08X", value);
     }
 
-    /** DataFormat -&gt; 枚举名 FORMAT_* */
+    /**
+     * DataFormat -&gt; 枚举名 FORMAT_*
+     *
+     * @param f 数据类型
+     * @return 对应的 FORMAT_* 宏枚举名
+     */
     public static String format(DataFormat f) {
         switch (f) {
             case BOOL:
@@ -108,7 +123,14 @@ public final class CNaming {
         }
     }
 
-    /** read/write/notify -&gt; ACCESS_* 宏（read-only 为 ACCESS_READ，组合位为 RW/RN/WN/RWN） */
+    /**
+     * read/write/notify -&gt; ACCESS_* 宏（read-only 为 ACCESS_READ，组合位为 RW/RN/WN/RWN）
+     *
+     * @param writable   是否可写
+     * @param readable   是否可读
+     * @param notifiable 是否可通知
+     * @return ACCESS_* 宏名，三项全不可用时为 "NONE"
+     */
     public static String access(boolean writable, boolean readable, boolean notifiable) {
         if (readable && writable && notifiable) {
             return "ACCESS_RWN";
