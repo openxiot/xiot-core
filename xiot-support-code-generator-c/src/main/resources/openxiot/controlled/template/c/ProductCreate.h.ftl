@@ -2,7 +2,7 @@
 #define __ProductCreate_H__
 
 #include <tinycore/tiny_typedef.h>
-#include <tinyspec/iot_typedef/product/product.h>
+#include <tinyspec/typedef/product/product.h>
 
 TINY_BEGIN_DECLS
 

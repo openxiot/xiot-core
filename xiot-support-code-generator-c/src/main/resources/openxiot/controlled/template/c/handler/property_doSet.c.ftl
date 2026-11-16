@@ -2,8 +2,8 @@
 #include <tinycore/json_number.h>
 #include <tinycore/json_string.h>
 #include <tinycore/json_object.h>
-#include <tinyspec/iot_typedef/product/product.h>
-#include <tinyspec/iot_typedef/status/iot_status.h>
+#include <tinyspec/typedef/product/product.h>
+#include <tinyspec/typedef/status/iot_status.h>
 #include "impl/product_impl.h"
 
 void ${pv.id()}_doSet(PropertyOperation *o, Product *product)

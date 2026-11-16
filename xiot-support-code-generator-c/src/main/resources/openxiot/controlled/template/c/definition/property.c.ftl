@@ -1,8 +1,8 @@
 #include "${pv.id()}.h"
 #include "product/iid/IID.h"
 #include <tinycore/json_value.h>
-#include <tinyspec/iot_typedef/device/property/constraint/value_range.h>
-#include <tinyspec/iot_typedef/device/property/constraint/value_list.h>
+#include <tinyspec/typedef/device/property/constraint/value_range.h>
+#include <tinyspec/typedef/device/property/constraint/value_list.h>
 
 Property * ${pv.id()}(void)
 {

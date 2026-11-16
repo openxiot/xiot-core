@@ -1,7 +1,7 @@
 #ifndef __${av.id()?upper_case}_H__
 #define __${av.id()?upper_case}_H__
 
-#include <tinyspec/iot_typedef/device/action.h>
+#include <tinyspec/typedef/device/action.h>
 
 TINY_BEGIN_DECLS
 

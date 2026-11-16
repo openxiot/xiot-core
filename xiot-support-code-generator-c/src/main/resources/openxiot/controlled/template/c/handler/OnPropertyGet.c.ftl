@@ -1,6 +1,6 @@
 #include <tinycore/tiny_log.h>
-#include <tinyspec/iot_typedef/product/product.h>
-#include <tinyspec/iot_typedef/status/iot_status.h>
+#include <tinyspec/typedef/product/product.h>
+#include <tinyspec/typedef/status/iot_status.h>
 #include "OnPropertyGet.h"
 #include "product/iid/IID.h"
 <#list services as s>

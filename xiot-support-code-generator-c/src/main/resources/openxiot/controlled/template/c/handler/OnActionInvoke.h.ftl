@@ -1,8 +1,8 @@
 #ifndef __OnActionInvoke_H__
 #define __OnActionInvoke_H__
 
-#include <tinyspec/iot_typedef/operation/action_operation.h>
-#include <tinyspec/iot_typedef/product/product.h>
+#include <tinyspec/typedef/operation/action_operation.h>
+#include <tinyspec/typedef/product/product.h>
 
 TINY_BEGIN_DECLS
 

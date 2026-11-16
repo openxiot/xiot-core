@@ -1,7 +1,7 @@
 #ifndef __${productId?upper_case}_H__
 #define __${productId?upper_case}_H__
 
-#include <tinyspec/iot_typedef/product/product.h>
+#include <tinyspec/typedef/product/product.h>
 
 TINY_BEGIN_DECLS
 

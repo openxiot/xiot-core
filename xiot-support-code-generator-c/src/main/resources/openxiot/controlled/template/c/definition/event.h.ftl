@@ -1,7 +1,7 @@
 #ifndef __${ev.id()?upper_case}_H__
 #define __${ev.id()?upper_case}_H__
 
-#include <tinyspec/iot_typedef/device/event.h>
+#include <tinyspec/typedef/device/event.h>
 
 TINY_BEGIN_DECLS
 

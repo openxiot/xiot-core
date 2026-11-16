@@ -1,7 +1,7 @@
 #include "${svc.id()}_doSet.h"
 #include "product/iid/IID.h"
-#include <tinyspec/iot_typedef/product/product.h>
-#include <tinyspec/iot_typedef/status/iot_status.h>
+#include <tinyspec/typedef/product/product.h>
+#include <tinyspec/typedef/status/iot_status.h>
 
 <#list svc.properties as p>
 <#if p.property.writable()>
