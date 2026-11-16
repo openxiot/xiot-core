@@ -1,0 +1,2949 @@
+{
+  "reflection": [
+    {
+      "type": "apple.security.AppleProvider",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ConstraintValue"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueDefinition",
+      "methods": [
+        {
+          "name": "description",
+          "parameterTypes": []
+        },
+        {
+          "name": "value",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueDefinitionBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueDefinitionCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueList",
+      "methods": [
+        {
+          "name": "values",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueListBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueListCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueRange",
+      "methods": [
+        {
+          "name": "maxValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "minValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "stepValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueRangeBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.ValueRangeCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.DataValue"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.DataValueBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.DataValueCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vfloat",
+      "methods": [
+        {
+          "name": "rawValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.VfloatBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.VfloatCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint16",
+      "methods": [
+        {
+          "name": "rawValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint16BeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint16Customizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint32",
+      "methods": [
+        {
+          "name": "rawValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint32BeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint32Customizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint8",
+      "methods": [
+        {
+          "name": "rawValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint8BeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vint8Customizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint16",
+      "methods": [
+        {
+          "name": "rawValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint16BeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint16Customizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint32",
+      "methods": [
+        {
+          "name": "rawValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint32BeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint32Customizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint8",
+      "methods": [
+        {
+          "name": "rawValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint8BeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.property.data.value.Vuint8Customizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.ActionType"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.ActionTypeBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.ActionTypeCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.EventType"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.EventTypeBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.EventTypeCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.PropertyType"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.PropertyTypeBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.PropertyTypeCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.ServiceType"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.ServiceTypeBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.ServiceTypeCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.Urn",
+      "methods": [
+        {
+          "name": "name",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.UrnBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.definition.urn.UrnCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.Action",
+      "methods": [
+        {
+          "name": "type",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.ActionBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.ActionCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.Event",
+      "methods": [
+        {
+          "name": "type",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.EventBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.EventCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.Property",
+      "methods": [
+        {
+          "name": "readable",
+          "parameterTypes": []
+        },
+        {
+          "name": "type",
+          "parameterTypes": []
+        },
+        {
+          "name": "writable",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.PropertyBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.PropertyCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.Service",
+      "methods": [
+        {
+          "name": "type",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.ServiceBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.spec.instance.ServiceCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$ActionView",
+      "methods": [
+        {
+          "name": "argumentInIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "argumentOutIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAction",
+          "parameterTypes": []
+        },
+        {
+          "name": "id",
+          "parameterTypes": []
+        },
+        {
+          "name": "iid",
+          "parameterTypes": []
+        },
+        {
+          "name": "iidMacro",
+          "parameterTypes": []
+        },
+        {
+          "name": "implInvokeId",
+          "parameterTypes": []
+        },
+        {
+          "name": "inArgProps",
+          "parameterTypes": []
+        },
+        {
+          "name": "invokeArgsDecl",
+          "parameterTypes": []
+        },
+        {
+          "name": "invokeCallArgs",
+          "parameterTypes": []
+        },
+        {
+          "name": "outArgProps",
+          "parameterTypes": []
+        },
+        {
+          "name": "typeCode",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$ActionViewBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$ActionViewCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$EventView",
+      "methods": [
+        {
+          "name": "getEvent",
+          "parameterTypes": []
+        },
+        {
+          "name": "id",
+          "parameterTypes": []
+        },
+        {
+          "name": "iid",
+          "parameterTypes": []
+        },
+        {
+          "name": "iidMacro",
+          "parameterTypes": []
+        },
+        {
+          "name": "typeCode",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$EventViewBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$EventViewCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$PropertyView",
+      "methods": [
+        {
+          "name": "access",
+          "parameterTypes": []
+        },
+        {
+          "name": "combination",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "constraintType",
+          "parameterTypes": []
+        },
+        {
+          "name": "extractValueExpr",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "format",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCombinationMember",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProperty",
+          "parameterTypes": []
+        },
+        {
+          "name": "getValueExpr",
+          "parameterTypes": []
+        },
+        {
+          "name": "id",
+          "parameterTypes": []
+        },
+        {
+          "name": "iid",
+          "parameterTypes": []
+        },
+        {
+          "name": "iidMacro",
+          "parameterTypes": []
+        },
+        {
+          "name": "implGetterId",
+          "parameterTypes": []
+        },
+        {
+          "name": "implSetterId",
+          "parameterTypes": []
+        },
+        {
+          "name": "implType",
+          "parameterTypes": []
+        },
+        {
+          "name": "leafMembers",
+          "parameterTypes": []
+        },
+        {
+          "name": "maxLength",
+          "parameterTypes": []
+        },
+        {
+          "name": "maxValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "memberProperties",
+          "parameterTypes": []
+        },
+        {
+          "name": "minValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "setValueArgExpr",
+          "parameterTypes": []
+        },
+        {
+          "name": "stepValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "stringKind",
+          "parameterTypes": []
+        },
+        {
+          "name": "typeCode",
+          "parameterTypes": []
+        },
+        {
+          "name": "unit",
+          "parameterTypes": []
+        },
+        {
+          "name": "valueList",
+          "parameterTypes": []
+        },
+        {
+          "name": "wrapValueExpr",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$PropertyViewBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$PropertyViewCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$ServiceView",
+      "methods": [
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActions",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEvents",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProperties",
+          "parameterTypes": []
+        },
+        {
+          "name": "getService",
+          "parameterTypes": []
+        },
+        {
+          "name": "id",
+          "parameterTypes": []
+        },
+        {
+          "name": "iid",
+          "parameterTypes": []
+        },
+        {
+          "name": "iidMacro",
+          "parameterTypes": []
+        },
+        {
+          "name": "ns",
+          "parameterTypes": []
+        },
+        {
+          "name": "typeCode",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$ServiceViewBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.c.device.controlled.DeviceControlledCGenerator$ServiceViewCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.DescriptionFtl",
+      "methods": [
+        {
+          "name": "name",
+          "parameterTypes": []
+        },
+        {
+          "name": "value",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.DescriptionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.DescriptionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractActionFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractArgument",
+      "methods": [
+        {
+          "name": "formatString",
+          "parameterTypes": []
+        },
+        {
+          "name": "hasMember",
+          "parameterTypes": []
+        },
+        {
+          "name": "list",
+          "parameterTypes": []
+        },
+        {
+          "name": "max",
+          "parameterTypes": []
+        },
+        {
+          "name": "min",
+          "parameterTypes": []
+        },
+        {
+          "name": "optional",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractArgumentBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractArgumentCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractEventFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractEventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractEventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractPropertyFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "dataFormat",
+          "parameterTypes": []
+        },
+        {
+          "name": "iid",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        },
+        {
+          "name": "javaFormat",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractPropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractPropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractServiceFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        },
+        {
+          "name": "packageName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.AbstractServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.SourceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.SourceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.common.ftl.device.SourceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ActionFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ArgumentFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ArgumentFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ArgumentFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.EventFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.EventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.EventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.PropertyFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.PropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.PropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ServiceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controlled.ftl.ServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ActionFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ArgumentFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ArgumentFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ArgumentFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.EventFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.EventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.EventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.PropertyFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.PropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.PropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ServiceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.java.device.controller.ftl.ServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.DescriptionFtl",
+      "methods": [
+        {
+          "name": "name",
+          "parameterTypes": []
+        },
+        {
+          "name": "value",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.DescriptionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.DescriptionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractActionFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "fileName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractArgument",
+      "methods": [
+        {
+          "name": "formatString",
+          "parameterTypes": []
+        },
+        {
+          "name": "hasMember",
+          "parameterTypes": []
+        },
+        {
+          "name": "list",
+          "parameterTypes": []
+        },
+        {
+          "name": "optional",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractArgumentBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractArgumentCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractEventFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "fileName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractEventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractEventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractPropertyFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "combination",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "dataFormat",
+          "parameterTypes": []
+        },
+        {
+          "name": "fileName",
+          "parameterTypes": []
+        },
+        {
+          "name": "iid",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        },
+        {
+          "name": "pythonFormat",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractPropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractPropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractServiceFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "fileName",
+          "parameterTypes": []
+        },
+        {
+          "name": "folderName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.AbstractServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.SourceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.SourceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.common.ftl.device.SourceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ActionFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ArgumentFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ArgumentFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ArgumentFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.EventFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.EventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.EventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.PropertyFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.PropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.PropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ServiceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controlled.ftl.ServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ActionFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ArgumentFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ArgumentFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ArgumentFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.EventFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.EventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.EventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.PropertyFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.PropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.PropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ServiceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.python.device.controller.ftl.ServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.DescriptionFtl",
+      "methods": [
+        {
+          "name": "name",
+          "parameterTypes": []
+        },
+        {
+          "name": "value",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.DescriptionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.DescriptionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractActionFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractArgument",
+      "methods": [
+        {
+          "name": "argumentValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "hasMember",
+          "parameterTypes": []
+        },
+        {
+          "name": "list",
+          "parameterTypes": []
+        },
+        {
+          "name": "max",
+          "parameterTypes": []
+        },
+        {
+          "name": "min",
+          "parameterTypes": []
+        },
+        {
+          "name": "optional",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractArgumentBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractArgumentCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractEventFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractEventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractEventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractPropertyFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "iid",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        },
+        {
+          "name": "tsFormat",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractPropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractPropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractServiceFtl",
+      "methods": [
+        {
+          "name": "className",
+          "parameterTypes": []
+        },
+        {
+          "name": "comment",
+          "parameterTypes": []
+        },
+        {
+          "name": "folderName",
+          "parameterTypes": []
+        },
+        {
+          "name": "instanceName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.AbstractServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.SourceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.SourceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.common.ftl.device.SourceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ActionFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ArgumentFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ArgumentFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ArgumentFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.EventFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.EventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.EventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.PropertyFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.PropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.PropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ServiceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controlled.ftl.ServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ActionFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ActionFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ActionFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ArgumentFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ArgumentFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ArgumentFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.EventFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.EventFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.EventFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.PropertyFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.PropertyFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.PropertyFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ServiceFtl"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ServiceFtlBeanInfo"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.code.generator.ts.device.controller.ftl.ServiceFtlCustomizer"
+    },
+    {
+      "type": "cn.geekcity.xiot.support.codegen.cli.Main",
+      "fields": [
+        {
+          "name": "langs"
+        },
+        {
+          "name": "out"
+        },
+        {
+          "name": "role"
+        },
+        {
+          "name": "spec"
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.AESCipher$General",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.ARCFOURCipher",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.ChaCha20Cipher$ChaCha20Poly1305",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.DESCipher",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.DESedeCipher",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.DHParameters",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.GaloisCounterMode$AESGCM",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.HKDFKeyDerivation$HKDFSHA384",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "javax.crypto.KDFParameters"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.HmacCore$HmacSHA384",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.crypto.provider.TlsMasterSecretGenerator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "freemarker.core._2_4_OrLaterMarker"
+    },
+    {
+      "type": "freemarker.core._Java8Impl",
+      "fields": [
+        {
+          "name": "INSTANCE"
+        }
+      ]
+    },
+    {
+      "type": "freemarker.ext.jython.JythonModel"
+    },
+    {
+      "type": "groovy.lang.Closure"
+    },
+    {
+      "type": "java.beans.PropertyVetoException"
+    },
+    {
+      "type": "java.io.FileNotFoundException",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Boolean",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "getBoolean",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Class"
+    },
+    {
+      "type": "java.lang.ClassLoader"
+    },
+    {
+      "type": "java.lang.Class[]"
+    },
+    {
+      "type": "java.lang.Object"
+    },
+    {
+      "type": "java.lang.ObjectBeanInfo"
+    },
+    {
+      "type": "java.lang.ObjectCustomizer"
+    },
+    {
+      "type": "java.lang.Package"
+    },
+    {
+      "type": "java.lang.Runtime"
+    },
+    {
+      "type": "java.lang.String"
+    },
+    {
+      "type": "java.lang.System",
+      "methods": [
+        {
+          "name": "console",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Thread"
+    },
+    {
+      "type": "java.lang.ThreadGroup"
+    },
+    {
+      "type": "java.lang.Throwable"
+    },
+    {
+      "type": "java.lang.annotation.Annotation"
+    },
+    {
+      "type": "java.lang.constant.ClassDesc"
+    },
+    {
+      "type": "java.lang.reflect.AccessibleObject"
+    },
+    {
+      "type": "java.lang.reflect.AnnotatedType"
+    },
+    {
+      "type": "java.lang.reflect.Constructor"
+    },
+    {
+      "type": "java.lang.reflect.Executable"
+    },
+    {
+      "type": "java.lang.reflect.Field"
+    },
+    {
+      "type": "java.lang.reflect.GenericDeclaration"
+    },
+    {
+      "type": "java.lang.reflect.Member"
+    },
+    {
+      "type": "java.lang.reflect.Method"
+    },
+    {
+      "type": "java.lang.reflect.Parameter"
+    },
+    {
+      "type": "java.lang.reflect.Type"
+    },
+    {
+      "type": "java.lang.reflect.TypeVariable"
+    },
+    {
+      "type": "java.net.URI"
+    },
+    {
+      "type": "java.net.URL"
+    },
+    {
+      "type": "java.nio.file.Path"
+    },
+    {
+      "type": "java.nio.file.Paths",
+      "methods": [
+        {
+          "name": "get",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.String[]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.security.AlgorithmParametersSpi"
+    },
+    {
+      "type": "java.security.KeyStoreSpi"
+    },
+    {
+      "type": "java.security.ProtectionDomain"
+    },
+    {
+      "type": "java.security.interfaces.ECPrivateKey"
+    },
+    {
+      "type": "java.security.interfaces.ECPublicKey"
+    },
+    {
+      "type": "java.sql.Connection"
+    },
+    {
+      "type": "java.sql.Driver"
+    },
+    {
+      "type": "java.sql.DriverManager"
+    },
+    {
+      "type": "java.sql.Time"
+    },
+    {
+      "type": "java.sql.Timestamp"
+    },
+    {
+      "type": "java.time.Duration"
+    },
+    {
+      "type": "java.time.Instant"
+    },
+    {
+      "type": "java.time.LocalDate"
+    },
+    {
+      "type": "java.time.LocalDateTime"
+    },
+    {
+      "type": "java.time.LocalTime"
+    },
+    {
+      "type": "java.time.MonthDay"
+    },
+    {
+      "type": "java.time.OffsetDateTime"
+    },
+    {
+      "type": "java.time.OffsetTime"
+    },
+    {
+      "type": "java.time.Period"
+    },
+    {
+      "type": "java.time.Year"
+    },
+    {
+      "type": "java.time.YearMonth"
+    },
+    {
+      "type": "java.time.ZoneId"
+    },
+    {
+      "type": "java.time.ZoneOffset"
+    },
+    {
+      "type": "java.time.ZonedDateTime"
+    },
+    {
+      "type": "java.util.concurrent.ConcurrentMap"
+    },
+    {
+      "type": "org.apache.log.Logger"
+    },
+    {
+      "type": "org.apache.log4j.Logger"
+    },
+    {
+      "type": "org.python.core.PyObject"
+    },
+    {
+      "type": "org.zeroturnaround.javarebel.ClassEventListener"
+    },
+    {
+      "type": "picocli.CommandLine$AutoHelpMixin",
+      "fields": [
+        {
+          "name": "helpRequested"
+        },
+        {
+          "name": "versionRequested"
+        }
+      ]
+    },
+    {
+      "type": "sun.net.www.protocol.http.Handler",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.net.www.protocol.https.Handler",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.pkcs12.PKCS12KeyStore",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.pkcs12.PKCS12KeyStore$DualFormatPKCS12",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.DSA$SHA224withDSA",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.DSA$SHA256withDSA",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.JavaKeyStore$DualFormatJKS",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.JavaKeyStore$JKS",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.NativePRNG",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.security.SecureRandomParameters"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA2$SHA224",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA2$SHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA5$SHA384",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA5$SHA512",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.X509Factory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.certpath.PKIXCertPathValidator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.rsa.PSSParameters",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.rsa.RSAKeyFactory$Legacy",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.rsa.RSAPSSSignature",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.rsa.RSASignature$SHA224withRSA",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.ssl.KeyManagerFactoryImpl$SunX509",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.ssl.SSLContextImpl$DefaultSSLContext",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.ssl.TrustManagerFactoryImpl$PKIXFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.AuthorityInfoAccessExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.AuthorityKeyIdentifierExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.BasicConstraintsExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.CRLDistributionPointsExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.CertificatePoliciesExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.ExtendedKeyUsageExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.KeyUsageExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.NetscapeCertTypeExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.PrivateKeyUsageExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.SubjectAlternativeNameExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.x509.SubjectKeyIdentifierExtension",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.Boolean",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.text.resources.CollationData"
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData"
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData_en"
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData_en_US"
+    },
+    {
+      "type": "sun.util.resources.cldr.CalendarData"
+    }
+  ],
+  "resources": [
+    {
+      "glob": "META-INF/services/io.vertx.core.spi.JsonFactory"
+    },
+    {
+      "glob": "META-INF/services/java.net.spi.InetAddressResolverProvider"
+    },
+    {
+      "glob": "META-INF/services/java.net.spi.URLStreamHandlerProvider"
+    },
+    {
+      "glob": "freemarker/ext/beans/DefaultMemberAccessPolicy-rules"
+    },
+    {
+      "glob": "freemarker/version.properties"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/ProductCreate.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/ProductCreate.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/ProductCreate.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/ProductCreate.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/ProductCreate.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/ProductCreate.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/ProductCreate.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/ProductCreate.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/action.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/action.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/action.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/action.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/action.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/action.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/action.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/action.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/event.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/event.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/event.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/event.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/event.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/event.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/event.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/event.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/product.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/product.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/product.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/product.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/product.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/product.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/product.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/product.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/property.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/property.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/property.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/property.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/property.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/property.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/property.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/property.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/service.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/service.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/service.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/service.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/service.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/service.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/service.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/definition/service.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnActionInvoke.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnActionInvoke.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnActionInvoke.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnActionInvoke.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnActionInvoke.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnActionInvoke.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnActionInvoke.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnActionInvoke.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertyGet.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertyGet.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertyGet.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertyGet.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertyGet.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertyGet.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertyGet.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertyGet.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertySet.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertySet.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertySet.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertySet.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertySet.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertySet.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertySet.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/OnPropertySet.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/action_doInvoke.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/action_doInvoke.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/action_doInvoke.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/action_doInvoke.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/action_doInvoke.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/action_doInvoke.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/action_doInvoke.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/action_doInvoke.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doGet.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doGet.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doGet.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doGet.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doGet.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doGet.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doGet.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doGet.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doInvoke.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doInvoke.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doInvoke.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doInvoke.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doInvoke.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doInvoke.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doInvoke.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doInvoke.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doSet.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doSet.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doSet.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doSet.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doSet.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doSet.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doSet.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/doSet.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doGet.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doGet.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doGet.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doGet.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doGet.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doGet.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doGet.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doGet.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doSet.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doSet.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doSet.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doSet.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doSet.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doSet.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doSet.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/handler/property_doSet.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/iid/IID.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/iid/IID.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/iid/IID.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/iid/IID.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/impl/product_impl.c.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/impl/product_impl.c_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/impl/product_impl.c_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/impl/product_impl.c_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/impl/product_impl.h.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/impl/product_impl.h_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/impl/product_impl.h_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/c/impl/product_impl.h_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/actions/action.java.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/actions/action.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/actions/action.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/actions/action.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/events/event.java.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/events/event.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/events/event.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/events/event.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/properties/property.java.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/properties/property.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/properties/property.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/properties/property.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/service.java.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/service.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/service.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/_service/service.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/model.java.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/model.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/model.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/java/device/organization/_device/_model/model.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/actions/action.py.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/actions/action.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/actions/action.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/actions/action.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/events/event.py.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/events/event.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/events/event.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/events/event.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/properties/property.py.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/properties/property.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/properties/property.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/properties/property.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/service.py.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/service.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/service.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/_service/service.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/model.py.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/model.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/model.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/python/device/organization/_device/_model/model.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/actions/action.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/actions/action.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/actions/action.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/actions/action.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/events/event.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/events/event.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/events/event.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/events/event.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/properties/property.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/properties/property.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/properties/property.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/properties/property.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/service.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/service.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/service.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/_service/service.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/model.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/model.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/model.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controlled/template/ts/device/organization/_device/_model/model.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/actions/action.java.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/actions/action.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/actions/action.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/actions/action.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/events/event.java.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/events/event.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/events/event.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/events/event.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/properties/property.java.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/properties/property.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/properties/property.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/properties/property.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/service.java.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/service.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/service.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/_service/service.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/model.java.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/model.java_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/model.java_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/java/device/organization/_device/_model/model.java_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/device_mapping.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/device_mapping.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/device_mapping.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/device_mapping.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/__init__.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/__init__.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/__init__.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/__init__.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/__init__.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/__init__.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/__init__.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/__init__.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/__init__.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/__init__.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/__init__.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/__init__.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/__init__.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/__init__.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/__init__.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/__init__.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/actions/__init__.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/actions/__init__.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/actions/__init__.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/actions/__init__.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/actions/action.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/actions/action.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/actions/action.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/actions/action.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/events/__init__.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/events/__init__.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/events/__init__.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/events/__init__.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/events/event.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/events/event.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/events/event.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/events/event.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/properties/__init__.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/properties/__init__.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/properties/__init__.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/properties/__init__.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/properties/property.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/properties/property.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/properties/property.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/properties/property.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/service.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/service.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/service.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/_service/service.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/model.py.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/model.py_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/model.py_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/python/device/organization/_device/_model/model.py_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/actions/action.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/actions/action.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/actions/action.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/actions/action.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/events/event.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/events/event.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/events/event.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/events/event.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/properties/property.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/properties/property.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/properties/property.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/properties/property.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/service.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/service.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/service.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/_service/service.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/model.ts.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/model.ts_zh.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/model.ts_zh_CN.ftl"
+    },
+    {
+      "glob": "openxiot/controller/template/ts/device/organization/_device/_model/model.ts_zh_CN_#Hans.ftl"
+    },
+    {
+      "module": "java.base",
+      "glob": "jdk/internal/icu/impl/data/icudt76b/nfc.nrm"
+    },
+    {
+      "module": "java.base",
+      "glob": "jdk/internal/icu/impl/data/icudt76b/nfkc.nrm"
+    },
+    {
+      "module": "java.base",
+      "glob": "jdk/internal/icu/impl/data/icudt76b/uprops.icu"
+    },
+    {
+      "module": "java.base",
+      "glob": "sun/net/idn/uidna.spp"
+    }
+  ]
+}

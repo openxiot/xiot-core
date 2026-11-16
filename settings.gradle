@@ -39,6 +39,7 @@ include 'xiot-spec'
 include 'xiot-spec-codec-vertx'
 
 include 'xiot-support-code-generator-common'
+include 'xiot-support-codegen-cli'
 include 'xiot-support-code-generator-java'
 include 'xiot-support-code-generator-python'
 include 'xiot-support-code-generator-ts'

@@ -1,0 +1,38 @@
+apply plugin: 'java-library'
+apply plugin: 'application'
+apply from: '../deploy.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'xiot-support-codegen-cli'
+
+application {
+    mainClass = 'cn.geekcity.xiot.support.codegen.cli.Main'
+    applicationName = 'xiot-codegen'
+}
+
+dependencies {
+    implementation project(":xiot-support-code-generator-common")
+    implementation project(":xiot-support-code-generator-java")
+    implementation project(":xiot-support-code-generator-python")
+    implementation project(":xiot-support-code-generator-ts")
+    implementation project(":xiot-support-code-generator-c")
+    implementation project(":xiot-spec-codec-vertx")
+
+    implementation "info.picocli:picocli:4.7.6"
+    annotationProcessor "info.picocli:picocli-codegen:4.7.6"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.1'
+    testImplementation project(":xiot-spec-codec-vertx")
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}
