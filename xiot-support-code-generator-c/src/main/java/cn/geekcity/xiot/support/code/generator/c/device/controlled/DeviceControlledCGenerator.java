@@ -615,12 +615,11 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         root.put("definitionFolder", definitionFolder);
         root.put("handlerFolder", handlerFolder);
 
-        // 0. impl/product_impl.h/.c（工程师只改这个文件）
+        // 0. impl/product_impl.h（接口声明；product_impl.c 由工程师在工程内自行实现，生成器不再产出）
         Map<String, Object> implModel = new LinkedHashMap<>();
         implModel.put("services", services);
         implModel.put("productId", root.get("productId"));
         render("impl/product_impl.h.ftl", implFolder, "product_impl", ".h", implModel);
-        render("impl/product_impl.c.ftl", implFolder, "product_impl", ".c", implModel);
 
         // 1. IID.h → product/iid/IID.h
         render("iid/IID.h.ftl", productFolder + "/iid", "IID", ".h", root);
