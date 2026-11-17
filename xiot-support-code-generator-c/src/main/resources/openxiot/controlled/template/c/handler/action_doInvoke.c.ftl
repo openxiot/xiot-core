@@ -13,12 +13,22 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
     JsonValue *v${pv?index} = JsonArray_GetValue(&o->in, ${pv?index});
     ${pv.implType()} in_${pv?index} = ${pv.extractValueExpr("v" + pv?index)};
 </#list>
+    <#if av.hasOut()>
+    const ${av.implResultId()} *result = ${av.implInvokeId()}(${av.invokeCallArgs()});
+    if (result != NULL)
+    {
 <#list av.outArgProps() as pv>
-    ${pv.implType()} out_${pv?index};
+        JsonArray_AddValue(&o->out, ${pv.wrapValueExpr("result->" + pv.resultMemberName())});
 </#list>
-    <#if av.invokeCallArgs()?has_content>${av.implInvokeId()}(${av.invokeCallArgs()});<#else>${av.implInvokeId()}();</#if>
-<#list av.outArgProps() as pv>
-    JsonArray_AddValue(&o->out, ${pv.wrapValueExpr("out_" + pv?index)});
-</#list>
+        ${av.implResultId()}_Delete((${av.implResultId()} *)result);
+        o->status = IOT_STATUS_COMPLETED;
+    }
+    else
+    {
+        o->status = IOT_STATUS_INTERNAL_ERROR;
+    }
+    <#else>
+    ${av.implInvokeId()}(${av.invokeCallArgs()});
     o->status = IOT_STATUS_COMPLETED;
+    </#if>
 }

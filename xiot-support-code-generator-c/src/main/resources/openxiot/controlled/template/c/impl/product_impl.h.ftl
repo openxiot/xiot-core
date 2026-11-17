@@ -2,7 +2,7 @@
 #define __PRODUCT_IMPL_H__
 
 #include <tinycore/tiny_typedef.h>
-#include <tinycore/json_value.h>
+#include "action_results.h"
 
 TINY_BEGIN_DECLS
 
@@ -19,7 +19,9 @@ void ${p.implSetterId()}(${p.implType()} value);
 </#list>
 <#list s.actions as a>
 // 动作：${s.comment()}.${a.comment()}
-void ${a.implInvokeId()}(${a.invokeArgsDecl()});
+<#if a.hasOut()>const ${a.implResultId()} * ${a.implInvokeId()}(${a.invokeArgsDecl()});
+<#else>void ${a.implInvokeId()}(${a.invokeArgsDecl()});
+</#if>
 </#list>
 </#list>
 

@@ -322,6 +322,29 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             }
         }
 
+        /** 属性是否为字符串类（结果结构中对应 owned 的 char * 成员） */
+        public boolean isResultString() {
+            switch (property.format()) {
+                case STRING:
+                case HEX:
+                case TLV8:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /** 结果结构成员类型：字符串类用 owned 的 char *，数值用其值类型 */
+        public String resultType() {
+            return isResultString() ? "char *" : implType();
+        }
+
+        /** 结果结构成员名：取属性类型名并转为 snake_case（如 slave-id -> slave_id） */
+        public String resultMemberName() {
+            String n = property.type().name();
+            return (n != null && !n.isEmpty()) ? n.replace('-', '_') : ("arg" + iid());
+        }
+
         /**
          * 把原始值表达式包成 JsonValue_NewXxx(...) 。
          *
@@ -428,8 +451,18 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return argProps(action.out());
         }
 
+        /** 动作是否有 out 参数（有则返回结果结构，无则返回 void） */
+        public boolean hasOut() {
+            return !outArgProps().isEmpty();
+        }
+
+        /** 结果结构类型名，如 Result_2_1_AddFieldDevice */
+        public String implResultId() {
+            return "Result_" + service.service.iid() + "_" + action.iid() + "_" + CNaming.pascal(action.type().name());
+        }
+
         /**
-         * invoke 调用实参：in_0, in_1, ..., out_0 指针引用等。
+         * invoke 调用实参（仅 in，传 doInvoke 的局部变量 in_0/in_1/...）。
          *
          * @return 逗号分隔的实参列表
          */
@@ -442,19 +475,12 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                 }
                 sb.append("in_").append(i);
             }
-            List<PropertyView> out = outArgProps();
-            for (int i = 0; i < out.size(); i++) {
-                if (sb.length() > 0) {
-                    sb.append(", ");
-                }
-                sb.append("&out_").append(i);
-            }
             return sb.toString();
         }
 
         /**
-         * invoke 声明参数列表：in 传值、out 指针输出，参数名取自对应属性类型名
-         * （如属性 “slave-id” -> 形参名 “slave_id”）。
+         * invoke 声明参数列表：仅 in，参数名取自对应属性类型名（如 slave-id -> slave_id）。
+         * out 已移入返回的结果结构。
          *
          * @return 逗号分隔的形参声明列表
          */
@@ -466,30 +492,20 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                String name = invokeParamName(in.get(i), i, false, used);
+                String name = invokeParamName(in.get(i), i, used);
                 sb.append(in.get(i).implType()).append(" ").append(name);
-            }
-            List<PropertyView> out = outArgProps();
-            for (int i = 0; i < out.size(); i++) {
-                if (sb.length() > 0) {
-                    sb.append(", ");
-                }
-                String name = invokeParamName(out.get(i), i, true, used);
-                sb.append(out.get(i).implType()).append(" * ").append(name);
             }
             return sb.toString();
         }
 
-        /**
-         * 由属性类型名（如 slave-id）推导形参名（slave_id）；
-         * 当 out 与已用名（通常是同名的 in）冲突时加 "out_" 前缀避免重名。
-         */
-        private String invokeParamName(PropertyView pv, int index, boolean isOut, Set<String> used) {
+        /** 由属性类型名（如 slave-id）推导形参名（slave_id）；与其 in 内同名则加后缀避免重复 */
+        private String invokeParamName(PropertyView pv, int index, Set<String> used) {
             String urnName = pv.getProperty().type().name();
             String base = (urnName != null && !urnName.isEmpty()) ? urnName.replace('-', '_') : ("arg" + index);
             String name = base;
-            if (isOut && used.contains(name)) {
-                name = "out_" + name;
+            int k = 2;
+            while (used.contains(name)) {
+                name = base + "_" + k++;
             }
             used.add(name);
             return name;
@@ -641,6 +657,8 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         implModel.put("services", services);
         implModel.put("productId", root.get("productId"));
         render("impl/product_impl.h.ftl", implFolder, "product_impl", ".h", implModel);
+        render("impl/action_results.h.ftl", implFolder, "action_results", ".h", implModel);
+        render("impl/action_results.c.ftl", implFolder, "action_results", ".c", implModel);
 
         // 1. IID.h → product/iid/IID.h
         render("iid/IID.h.ftl", productFolder + "/iid", "IID", ".h", root);
