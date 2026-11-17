@@ -2,6 +2,9 @@
 <#list svc.properties as p>
 #include "${definitionFolder}/${svc.id()}/properties/${p.id()}.h"
 </#list>
+<#list svc.actions as a>
+#include "${definitionFolder}/${svc.id()}/actions/${a.id()}.h"
+</#list>
 #include "product/iid/IID.h"
 
 Service * ${svc.id()}(void)
@@ -26,6 +29,23 @@ Service * ${svc.id()}(void)
         }
 
         if (RET_FAILED(TinyList_AddTail(&thiz->properties, prop_${p.iid()})))
+        {
+            Service_Delete(thiz);
+            thiz = NULL;
+            break;
+        }
+
+</#list>
+<#list svc.actions as a>
+        Action *act_${a.iid()} = ${a.id()}();
+        if (act_${a.iid()} == NULL)
+        {
+            Service_Delete(thiz);
+            thiz = NULL;
+            break;
+        }
+
+        if (RET_FAILED(TinyList_AddTail(&thiz->actions, act_${a.iid()})))
         {
             Service_Delete(thiz);
             thiz = NULL;
