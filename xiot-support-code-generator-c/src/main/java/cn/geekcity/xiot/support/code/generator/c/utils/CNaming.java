@@ -153,6 +153,6 @@ public final class CNaming {
         if (notifiable) {
             return "ACCESS_NOTIFY";
         }
-        return "NONE";
+        return "0";
     }
 }

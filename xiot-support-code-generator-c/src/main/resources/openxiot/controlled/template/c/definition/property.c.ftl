@@ -10,7 +10,7 @@ Property * ${pv.id()}(void)
 
     do
     {
-        thiz = Property_NewInstance(${pv.iidMacro()}, "${svc.ns()}", "${pv.property.type().name()}", ${pv.typeCode()}, NULL, ${pv.format()}, ${pv.access()}, NONE);
+        thiz = Property_NewInstance(${pv.iidMacro()}, "${svc.ns()}", "${pv.property.type().name()}", ${pv.typeCode()}, NULL, ${pv.format()}, ${pv.access()}, NULL);
         if (thiz == NULL)
         {
             break;
