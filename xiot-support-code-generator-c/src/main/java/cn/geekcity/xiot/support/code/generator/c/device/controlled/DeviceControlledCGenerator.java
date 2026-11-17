@@ -19,9 +19,11 @@ import freemarker.template.Version;
 
 import java.io.StringWriter;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.StringJoiner;
 
 /**
@@ -451,27 +453,46 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         }
 
         /**
-         * invoke 声明参数列表：in_0 传值，out_0 指针输出。
+         * invoke 声明参数列表：in 传值、out 指针输出，参数名取自对应属性类型名
+         * （如属性 “slave-id” -> 形参名 “slave_id”）。
          *
          * @return 逗号分隔的形参声明列表
          */
         public String invokeArgsDecl() {
             StringBuilder sb = new StringBuilder();
+            Set<String> used = new HashSet<>();
             List<PropertyView> in = inArgProps();
             for (int i = 0; i < in.size(); i++) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(in.get(i).implType()).append(" in_").append(i);
+                String name = invokeParamName(in.get(i), i, false, used);
+                sb.append(in.get(i).implType()).append(" ").append(name);
             }
             List<PropertyView> out = outArgProps();
             for (int i = 0; i < out.size(); i++) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(out.get(i).implType()).append(" * out_").append(i);
+                String name = invokeParamName(out.get(i), i, true, used);
+                sb.append(out.get(i).implType()).append(" * ").append(name);
             }
             return sb.toString();
+        }
+
+        /**
+         * 由属性类型名（如 slave-id）推导形参名（slave_id）；
+         * 当 out 与已用名（通常是同名的 in）冲突时加 "out_" 前缀避免重名。
+         */
+        private String invokeParamName(PropertyView pv, int index, boolean isOut, Set<String> used) {
+            String urnName = pv.getProperty().type().name();
+            String base = (urnName != null && !urnName.isEmpty()) ? urnName.replace('-', '_') : ("arg" + index);
+            String name = base;
+            if (isOut && used.contains(name)) {
+                name = "out_" + name;
+            }
+            used.add(name);
+            return name;
         }
 
         private List<PropertyView> argProps(Map<Integer, Argument> args) {
