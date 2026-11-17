@@ -339,7 +339,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return isResultString() ? "char *" : implType();
         }
 
-        /** 结果结构成员名：取属性类型名并转为 snake_case（如 slave-id -> slave_id） */
+        /** 结果结构成员名：取属性类型名并转为 snake_case（如 {@code slave-id -> slave_id}） */
         public String resultMemberName() {
             String n = property.type().name();
             return (n != null && !n.isEmpty()) ? n.replace('-', '_') : ("arg" + iid());
@@ -479,7 +479,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         }
 
         /**
-         * invoke 声明参数列表：仅 in，参数名取自对应属性类型名（如 slave-id -> slave_id）。
+         * invoke 声明参数列表：仅 in，参数名取自对应属性类型名（如 {@code slave-id -> slave_id}）。
          * out 已移入返回的结果结构。
          *
          * @return 逗号分隔的形参声明列表
