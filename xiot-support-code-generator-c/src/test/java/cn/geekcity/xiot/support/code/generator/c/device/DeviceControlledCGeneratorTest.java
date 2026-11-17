@@ -99,8 +99,8 @@ class DeviceControlledCGeneratorTest {
         assertTrue(gen.generatedFiles.containsKey("product/iid/IID.h"), "IID.h missing");
         assertTrue(gen.generatedFiles.containsKey("product/ProductCreate.h"), "ProductCreate.h missing");
         assertTrue(gen.generatedFiles.containsKey("product/ProductCreate.c"), "ProductCreate.c missing");
+        // 注意：impl/product_impl.c 不再由生成器生成（由工程师在工程内自行实现，见 fcb8d5a）
         assertTrue(gen.generatedFiles.containsKey("impl/product_impl.h"), "product_impl.h missing");
-        assertTrue(gen.generatedFiles.containsKey("impl/product_impl.c"), "product_impl.c missing");
         assertTrue(gen.generatedFiles.containsKey("product/handler/OnPropertyGet.c"), "OnPropertyGet.c missing");
         assertTrue(gen.generatedFiles.containsKey("product/handler/OnPropertySet.c"), "OnPropertySet.c missing");
         assertTrue(gen.generatedFiles.containsKey("product/handler/OnActionInvoke.c"), "OnActionInvoke.c missing");
