@@ -616,21 +616,22 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return argNames().get(index);
         }
 
-        /** 第 index 个参数的 wire 值表达式：按 format 落 JsonArray_AddInteger/AddFloat/AddBoolean/AddString。 */
+        /** 第 index 个参数的 wire 值表达式：按 format 落 JsonArray_AddInteger/AddFloat/AddBoolean/AddString。
+         *  注意：值加到本参数的 values 数组（JsonArray *），不是外层 arg 对象（JsonObject *）。 */
         public String addValueExpr(int index) {
             PropertyView pv = args().get(index);
             String name = argName(index);
             switch (pv.property.format()) {
                 case BOOL:
-                    return "JsonArray_AddBoolean(arg, " + name + ")";
+                    return "JsonArray_AddBoolean(values, " + name + ")";
                 case STRING:
                 case HEX:
                 case TLV8:
-                    return "JsonArray_AddString(arg, " + name + ")";
+                    return "JsonArray_AddString(values, " + name + ")";
                 case FLOAT:
-                    return "JsonArray_AddFloat(arg, " + name + ")";
+                    return "JsonArray_AddFloat(values, " + name + ")";
                 default:
-                    return "JsonArray_AddInteger(arg, (int32_t)" + name + ")";
+                    return "JsonArray_AddInteger(values, (int32_t)" + name + ")";
             }
         }
 

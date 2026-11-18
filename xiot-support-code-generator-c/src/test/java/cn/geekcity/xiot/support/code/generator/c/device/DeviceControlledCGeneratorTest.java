@@ -159,13 +159,13 @@ class DeviceControlledCGeneratorTest {
             assertTrue(c.contains(argSig), ".c missing arg: " + argSig);
         }
 
-        // wire 组装：piid 用 IID 宏、值按 format 落 Add*
+        // wire 组装：piid 用 IID 宏、值按 format 落 Add*（加进 values 数组，不传给 arg 对象）
         assertTrue(c.contains("JsonObject_PutInteger(arg, \"piid\", IID_5_2_FirmwareSize)"), "piid macro missing");
-        assertTrue(c.contains("JsonArray_AddInteger(arg, (int32_t)firmware_size)"), "uint32 add missing");
-        assertTrue(c.contains("JsonArray_AddString(arg, firmware_md5)"), "string add missing");
-        assertTrue(c.contains("JsonArray_AddInteger(arg, (int32_t)progress)"), "uint8 add missing");
-        assertTrue(c.contains("JsonArray_AddBoolean(arg, verify)"), "bool add missing");
-        assertTrue(c.contains("JsonArray_AddFloat(arg, factor)"), "float add missing");
+        assertTrue(c.contains("JsonArray_AddInteger(values, (int32_t)firmware_size)"), "uint32 add missing");
+        assertTrue(c.contains("JsonArray_AddString(values, firmware_md5)"), "string add missing");
+        assertTrue(c.contains("JsonArray_AddInteger(values, (int32_t)progress)"), "uint8 add missing");
+        assertTrue(c.contains("JsonArray_AddBoolean(values, verify)"), "bool add missing");
+        assertTrue(c.contains("JsonArray_AddFloat(values, factor)"), "float add missing");
 
         // 通知调用：service iid 宏 + 事件 iid 宏
         assertTrue(c.contains("Product_NotifyEventOccurred(product, IID_5_UpgradeService, IID_5_2_UpgradeProgressChanged, args)"),
