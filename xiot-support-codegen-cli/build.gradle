@@ -14,6 +14,13 @@ application {
     applicationName = 'xiot-codegen'
 }
 
+processResources {
+    // 把 project.version（根 build.gradle 里的版本号）注入 codegen-version.properties，供 --version 使用
+    filesMatching('codegen-version.properties') {
+        expand(version: project.version)
+    }
+}
+
 dependencies {
     implementation project(":xiot-support-code-generator-common")
     implementation project(":xiot-support-code-generator-java")

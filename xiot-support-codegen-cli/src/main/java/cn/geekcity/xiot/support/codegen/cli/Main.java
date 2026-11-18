@@ -13,6 +13,7 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Properties;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.stream.Stream;
@@ -27,7 +29,7 @@ import java.util.stream.Stream;
 @Command(
         name = "xiot-codegen",
         mixinStandardHelpOptions = true,
-        version = "xiot-codegen 0.1.13",
+        versionProvider = Main.VersionProvider.class,
         description = "根据产品功能描述文档，生成设备端/控制端代码。"
                 + "%n输出目录结构：<out>/<role>/<lang>/<组织>/<类型>/<型号>/...")
 public final class Main implements Callable<Integer> {
@@ -172,5 +174,29 @@ public final class Main implements Callable<Integer> {
 
     private static boolean supportsController(String lang) {
         return "java".equals(lang) || "python".equals(lang) || "ts".equals(lang);
+    }
+
+    /** 供 picocli --version 输出版本号。版本号来自构建时注入的资源文件，避免与 build.gradle 里的 project.version 脱节。 */
+    public static final class VersionProvider implements CommandLine.IVersionProvider {
+        @Override
+        public String[] getVersion() {
+            return new String[]{"xiot-codegen " + loadVersion()};
+        }
+    }
+
+    private static String loadVersion() {
+        try (InputStream in = Main.class.getResourceAsStream("/codegen-version.properties")) {
+            if (in != null) {
+                Properties props = new Properties();
+                props.load(in);
+                String version = props.getProperty("version");
+                if (version != null && !version.trim().isEmpty()) {
+                    return version.trim();
+                }
+            }
+        } catch (IOException ignored) {
+            // 资源缺失或解析失败时退回 "dev"
+        }
+        return "dev";
     }
 }
