@@ -104,6 +104,9 @@ class DeviceControlledCGeneratorTest {
         assertTrue(gen.generatedFiles.containsKey("product/handler/OnPropertyGet.c"), "OnPropertyGet.c missing");
         assertTrue(gen.generatedFiles.containsKey("product/handler/OnPropertySet.c"), "OnPropertySet.c missing");
         assertTrue(gen.generatedFiles.containsKey("product/handler/OnActionInvoke.c"), "OnActionInvoke.c missing");
+        // b4 不含事件 → 不应生成事件通知封装
+        assertFalse(gen.generatedFiles.containsKey("impl/event_occurred.h"), "b4 has no events, event_occurred.h should not be generated");
+        assertFalse(gen.generatedFiles.containsKey("impl/event_occurred.c"), "b4 has no events, event_occurred.c should not be generated");
 
         // 至少一个 service 的 definition 与 handler
         boolean hasServiceDef = gen.generatedFiles.keySet().stream()
@@ -121,6 +124,52 @@ class DeviceControlledCGeneratorTest {
         assertTrue(gen.generatedFiles.get("product/iid/IID.h").contains("#define IID_"), "IID.h should define IID macros");
         assertTrue(gen.generatedFiles.get("impl/product_impl.h").contains("get_"),
                 "product_impl.h should declare getters");
+    }
+
+    /**
+     * 事件通知封装：含事件（含参数）的产品应生成 impl/event_occurred.{h,c}，
+     * 声明/实现/通知调用/wire 组装与手写样例 doc/c/loach_yt4g01_1 一致。
+     */
+    @Test
+    void testEventOccurredGenerated() throws Exception {
+        Path spec = Paths.get("src", "test", "resources", "event_notify.json").toAbsolutePath().normalize();
+        DeviceInstance instance = decode(spec);
+        TestCGenerator gen = new TestCGenerator();
+        gen.createFiles(instance);
+
+        assertTrue(gen.generatedFiles.containsKey("impl/event_occurred.h"), "event_occurred.h missing");
+        assertTrue(gen.generatedFiles.containsKey("impl/event_occurred.c"), "event_occurred.c missing");
+        String h = gen.generatedFiles.get("impl/event_occurred.h");
+        String c = gen.generatedFiles.get("impl/event_occurred.c");
+
+        // 函数声明（.h）与定义（.c）都存在，参数按 piid 升序
+        assertTrue(h.contains("#ifndef __EVENT_OCCURRED_H__"), "event_occurred.h guard missing");
+        assertTrue(h.contains("void event_5_2_upgrade_progress_changed("), "notify decl missing in .h");
+        assertTrue(c.contains("void event_5_2_upgrade_progress_changed("), "notify impl missing in .c");
+
+        for (String argSig : new String[]{
+                "uint32_t firmware_size",
+                "const char * firmware_md5",
+                "const char * firmware_revision",
+                "const char * firmware_url",
+                "uint8_t progress",
+                "bool verify",
+                "float factor"}) {
+            assertTrue(h.contains(argSig), ".h missing arg: " + argSig);
+            assertTrue(c.contains(argSig), ".c missing arg: " + argSig);
+        }
+
+        // wire 组装：piid 用 IID 宏、值按 format 落 Add*
+        assertTrue(c.contains("JsonObject_PutInteger(arg, \"piid\", IID_5_2_FirmwareSize)"), "piid macro missing");
+        assertTrue(c.contains("JsonArray_AddInteger(arg, (int32_t)firmware_size)"), "uint32 add missing");
+        assertTrue(c.contains("JsonArray_AddString(arg, firmware_md5)"), "string add missing");
+        assertTrue(c.contains("JsonArray_AddInteger(arg, (int32_t)progress)"), "uint8 add missing");
+        assertTrue(c.contains("JsonArray_AddBoolean(arg, verify)"), "bool add missing");
+        assertTrue(c.contains("JsonArray_AddFloat(arg, factor)"), "float add missing");
+
+        // 通知调用：service iid 宏 + 事件 iid 宏
+        assertTrue(c.contains("Product_NotifyEventOccurred(product, IID_5_UpgradeService, IID_5_2_UpgradeProgressChanged, args)"),
+                "notify call missing or iid macros wrong");
     }
 
     static Stream<Arguments> validSpecInstances() throws IOException {

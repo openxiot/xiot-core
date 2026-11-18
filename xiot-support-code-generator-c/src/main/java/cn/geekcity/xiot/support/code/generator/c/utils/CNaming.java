@@ -36,6 +36,19 @@ public final class CNaming {
         return sb.toString();
     }
 
+    /**
+     * "upgrade-progress-changed" -&gt; "upgrade_progress_changed"
+     *
+     * @param name URN 名称，段之间以 '-'（或'.'）分隔
+     * @return 全小写、以 '_' 连接的 snake_case
+     */
+    public static String snake(String name) {
+        if (name == null || name.isEmpty()) {
+            return "";
+        }
+        return name.replace("-", "_").replace(".", "_").toLowerCase();
+    }
+
     public static String serviceId(int siid, String urnName) {
         return "S_" + siid + "_" + pascal(urnName);
     }

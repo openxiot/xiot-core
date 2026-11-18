@@ -19,6 +19,7 @@ import freemarker.template.Version;
 
 import java.io.StringWriter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -322,7 +323,10 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             }
         }
 
-        /** 属性是否为字符串类（结果结构中对应 owned 的 char * 成员） */
+        /** 属性是否为字符串类（结果结构中对应 owned 的 char * 成员）。
+         *
+         * @return true 表示字符串类属性
+         */
         public boolean isResultString() {
             switch (property.format()) {
                 case STRING:
@@ -334,12 +338,18 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             }
         }
 
-        /** 结果结构成员类型：字符串类用 owned 的 char *，数值用其值类型 */
+        /** 结果结构成员类型：字符串类用 owned 的 char *，数值用其值类型。
+         *
+         * @return 结果结构成员类型
+         */
         public String resultType() {
             return isResultString() ? "char *" : implType();
         }
 
-        /** 结果结构成员名：取属性类型名并转为 snake_case（如 {@code slave-id -> slave_id}） */
+        /** 结果结构成员名：取属性类型名并转为 snake_case（如 {@code slave-id -> slave_id}）。
+         *
+         * @return 结果结构成员名
+         */
         public String resultMemberName() {
             String n = property.type().name();
             return (n != null && !n.isEmpty()) ? n.replace('-', '_') : ("arg" + iid());
@@ -451,12 +461,18 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return argProps(action.out());
         }
 
-        /** 动作是否有 out 参数（有则返回结果结构，无则返回 void） */
+        /** 动作是否有 out 参数（有则返回结果结构，无则返回 void）。
+         *
+         * @return true 表示动作含有 out 参数
+         */
         public boolean hasOut() {
             return !outArgProps().isEmpty();
         }
 
-        /** 结果结构类型名，如 Result_2_1_AddFieldDevice */
+        /** 结果结构类型名，如 Result_2_1_AddFieldDevice。
+         *
+         * @return 结果结构类型名
+         */
         public String implResultId() {
             return "Result_" + service.service.iid() + "_" + action.iid() + "_" + CNaming.pascal(action.type().name());
         }
@@ -573,6 +589,67 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         public String comment() {
             return commentText(desc(event.description()));
         }
+
+        // ============ 事件通知（impl/event_occurred.*） ============
+
+        /** 事件输出参数（按 piid 升序解析为同服务属性，缺失则跳过；对齐手写样例 2,3,4,5,6）。 */
+        public List<PropertyView> args() {
+            List<PropertyView> out = new ArrayList<>();
+            List<Integer> piids = new ArrayList<>(event.arguments().keySet());
+            Collections.sort(piids);
+            for (Integer piid : piids) {
+                PropertyView pv = service.propertyByIid.get(piid);
+                if (pv != null) {
+                    out.add(pv);
+                }
+            }
+            return out;
+        }
+
+        /** 通知函数名：event_{siid}_{eiid}_{snake(typeName)}，如 event_5_2_upgrade_progress_changed。 */
+        public String notifyId() {
+            return "event_" + service.service.iid() + "_" + event.iid() + "_" + CNaming.snake(event.type().name());
+        }
+
+        /** 事件参数形参名（按 args() 顺序，重名加 _2/_3 后缀；空类型名回退 arg{piid}）。 */
+        public String argName(int index) {
+            return argNames().get(index);
+        }
+
+        /** 第 index 个参数的 wire 值表达式：按 format 落 JsonArray_AddInteger/AddFloat/AddBoolean/AddString。 */
+        public String addValueExpr(int index) {
+            PropertyView pv = args().get(index);
+            String name = argName(index);
+            switch (pv.property.format()) {
+                case BOOL:
+                    return "JsonArray_AddBoolean(arg, " + name + ")";
+                case STRING:
+                case HEX:
+                case TLV8:
+                    return "JsonArray_AddString(arg, " + name + ")";
+                case FLOAT:
+                    return "JsonArray_AddFloat(arg, " + name + ")";
+                default:
+                    return "JsonArray_AddInteger(arg, (int32_t)" + name + ")";
+            }
+        }
+
+        private List<String> argNames() {
+            List<String> used = new ArrayList<>();
+            List<String> names = new ArrayList<>();
+            for (PropertyView pv : args()) {
+                String urnName = pv.getProperty().type().name();
+                String base = (urnName != null && !urnName.isEmpty()) ? CNaming.snake(urnName) : ("arg" + pv.iid());
+                String name = base;
+                int k = 2;
+                while (used.contains(name)) {
+                    name = base + "_" + k++;
+                }
+                used.add(name);
+                names.add(name);
+            }
+            return names;
+        }
     }
 
     private static String commentText(String zh) {
@@ -659,6 +736,12 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         render("impl/product_impl.h.ftl", implFolder, "product_impl", ".h", implModel);
         render("impl/action_results.h.ftl", implFolder, "action_results", ".h", implModel);
         render("impl/action_results.c.ftl", implFolder, "action_results", ".c", implModel);
+
+        // 0.5 impl/event_occurred.h/.c：事件通知封装（仅当产品含事件时生成）
+        if (hasEvents(services)) {
+            render("impl/event_occurred.h.ftl", implFolder, "event_occurred", ".h", implModel);
+            render("impl/event_occurred.c.ftl", implFolder, "event_occurred", ".c", implModel);
+        }
 
         // 1. IID.h → product/iid/IID.h
         render("iid/IID.h.ftl", productFolder + "/iid", "IID", ".h", root);
@@ -775,6 +858,16 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         render("ProductCreate.c.ftl", productFolder, "ProductCreate", ".c", pcModel);
 
         return clazz;
+    }
+
+    /** 产品是否含事件（决定是否生成 impl/event_occurred.*）。 */
+    private static boolean hasEvents(List<DeviceControlledCGenerator.ServiceView> services) {
+        for (DeviceControlledCGenerator.ServiceView svc : services) {
+            if (!svc.events.isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     protected List<DeviceControlledCGenerator.ServiceView> buildServices(DeviceInstance instance) {
