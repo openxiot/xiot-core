@@ -592,7 +592,11 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
 
         // ============ 事件通知（impl/event_occurred.*） ============
 
-        /** 事件输出参数（按 piid 升序解析为同服务属性，缺失则跳过；对齐手写样例 2,3,4,5,6）。 */
+        /**
+         * 事件输出参数（按 piid 升序解析为同服务属性，缺失则跳过；对齐手写样例 2,3,4,5,6）。
+         *
+         * @return 事件输出参数属性列表（按 piid 升序）
+         */
         public List<PropertyView> args() {
             List<PropertyView> out = new ArrayList<>();
             List<Integer> piids = new ArrayList<>(event.arguments().keySet());
@@ -606,18 +610,32 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return out;
         }
 
-        /** 通知函数名：event_{siid}_{eiid}_{snake(typeName)}，如 event_5_2_upgrade_progress_changed。 */
+        /**
+         * 通知函数名：event_{siid}_{eiid}_{snake(typeName)}，如 event_5_2_upgrade_progress_changed。
+         *
+         * @return 通知函数名
+         */
         public String notifyId() {
             return "event_" + service.service.iid() + "_" + event.iid() + "_" + CNaming.snake(event.type().name());
         }
 
-        /** 事件参数形参名（按 args() 顺序，重名加 _2/_3 后缀；空类型名回退 arg{piid}）。 */
+        /**
+         * 事件参数形参名（按 args() 顺序，重名加 _2/_3 后缀；空类型名回退 arg{piid}）。
+         *
+         * @param index 参数序号（0-based，对齐 args() 顺序）
+         * @return 第 index 个参数的形参名
+         */
         public String argName(int index) {
             return argNames().get(index);
         }
 
-        /** 第 index 个参数的 wire 值表达式：按 format 落 JsonArray_AddInteger/AddFloat/AddBoolean/AddString。
-         *  注意：值加到本参数的 values 数组（JsonArray *），不是外层 arg 对象（JsonObject *）。 */
+        /**
+         * 第 index 个参数的 wire 值表达式：按 format 落 JsonArray_AddInteger/AddFloat/AddBoolean/AddString。
+         * 注意：值加到本参数的 values 数组（JsonArray *），不是外层 arg 对象（JsonObject *）。
+         *
+         * @param index 参数序号（0-based，对齐 args() 顺序）
+         * @return 形如 {@code JsonArray_AddXxx(values, name)} 的表达式
+         */
         public String addValueExpr(int index) {
             PropertyView pv = args().get(index);
             String name = argName(index);
