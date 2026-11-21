@@ -2,19 +2,33 @@
 #define __PRODUCT_IMPL_H__
 
 #include <tinycore/tiny_typedef.h>
+<#if hasCombinations>
+#include "combination_values.h"
+</#if>
 #include "action_results.h"
 
 TINY_BEGIN_DECLS
 
 <#list services as s>
 <#list s.properties as p>
-<#if !p.combination() && (p.property.readable() || p.combinationMember)>
+<#if p.combination()>
+<#if p.property.readable()>
+// 读：${s.comment()}.${p.comment()}
+${p.structName()} ${p.implGetterId()}(void);
+</#if>
+<#if p.property.writable()>
+// 写：${s.comment()}.${p.comment()}
+void ${p.implSetterId()}(${p.structName()} value);
+</#if>
+<#else>
+<#if p.property.readable()>
 // 读：${s.comment()}.${p.comment()}
 ${p.implType()} ${p.implGetterId()}(void);
 </#if>
-<#if !p.combination() && (p.property.writable() || p.combinationMember)>
+<#if p.property.writable()>
 // 写：${s.comment()}.${p.comment()}
 void ${p.implSetterId()}(${p.implType()} value);
+</#if>
 </#if>
 </#list>
 <#list s.actions as a>

@@ -13,8 +13,8 @@ Action * ${av.id()}(void)
             break;
         }
 
-<#list av.argumentInIds() as a>
-        if (RET_FAILED(Action_InAdd(thiz, ${a?replace("P_", "IID_")})))
+<#list av.inArgs() as arg>
+        if (RET_FAILED(Action_InAddEx(thiz, ${arg.iidMacro()}, ${arg.minRepeat()}, ${arg.maxRepeat()})))
         {
             Action_Delete(thiz);
             thiz = NULL;
@@ -22,8 +22,8 @@ Action * ${av.id()}(void)
         }
 
 </#list>
-<#list av.argumentOutIds() as a>
-        if (RET_FAILED(Action_OutAdd(thiz, ${a?replace("P_", "IID_")})))
+<#list av.outArgs() as arg>
+        if (RET_FAILED(Action_OutAddEx(thiz, ${arg.iidMacro()}, ${arg.minRepeat()}, ${arg.maxRepeat()})))
         {
             Action_Delete(thiz);
             thiz = NULL;

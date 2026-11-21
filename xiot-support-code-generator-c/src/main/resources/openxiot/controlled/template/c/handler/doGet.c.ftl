@@ -8,9 +8,17 @@
 #include "properties/${p.id()}_doGet.h"
 </#if>
 </#list>
+<#assign hasGet = false>
+<#list svc.properties as p>
+<#if p.property.readable()><#assign hasGet = true></#if>
+</#list>
 
 void ${svc.id()}_doGet(PropertyOperation *o, Product *product)
 {
+<#if !hasGet>
+    (void) product;
+
+</#if>
     switch (o->pid.iid)
     {
 <#list svc.properties as p>

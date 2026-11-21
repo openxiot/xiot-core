@@ -2,6 +2,9 @@
 #define __ACTION_RESULTS_H__
 
 #include <tinycore/tiny_typedef.h>
+<#if hasCombinations>
+#include "combination_values.h"
+</#if>
 
 TINY_BEGIN_DECLS
 
@@ -11,8 +14,21 @@ TINY_BEGIN_DECLS
 /** 动作结果：${s.comment()}.${a.comment()} */
 typedef struct
 {
-<#list a.outArgProps() as pv>
-    ${pv.resultType()} ${pv.resultMemberName()};
+<#list a.outArgs() as arg>
+<#if arg.pv().combination()>
+<#if arg.list()>
+    ${arg.pv().listStructName()} ${arg.name()};
+<#else>
+    ${arg.pv().structName()} ${arg.name()};
+</#if>
+<#else>
+<#if arg.list()>
+    ${arg.pv().listPointerType()} ${arg.name()};
+    uint32_t ${arg.name()}_count;
+<#else>
+    ${arg.pv().resultType()} ${arg.name()};
+</#if>
+</#if>
 </#list>
 } ${a.implResultId()};
 

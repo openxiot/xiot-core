@@ -13,6 +13,15 @@ Event * ${ev.id()}(void)
             break;
         }
 
+<#list ev.args() as arg>
+        if (RET_FAILED(Event_ArgumentAddEx(thiz, ${arg.iidMacro()}, ${arg.minRepeat()}, ${arg.maxRepeat()})))
+        {
+            Event_Delete(thiz);
+            thiz = NULL;
+            break;
+        }
+
+</#list>
     } while (false);
 
     return thiz;

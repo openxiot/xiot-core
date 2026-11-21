@@ -144,8 +144,8 @@ class DeviceControlledCGeneratorTest {
 
         // 函数声明（.h）与定义（.c）都存在，参数按 piid 升序
         assertTrue(h.contains("#ifndef __EVENT_OCCURRED_H__"), "event_occurred.h guard missing");
-        assertTrue(h.contains("void event_5_2_upgrade_progress_changed("), "notify decl missing in .h");
-        assertTrue(c.contains("void event_5_2_upgrade_progress_changed("), "notify impl missing in .c");
+        assertTrue(h.contains("TinyRet event_5_2_upgrade_progress_changed("), "notify decl missing in .h");
+        assertTrue(c.contains("TinyRet event_5_2_upgrade_progress_changed("), "notify impl missing in .c");
 
         for (String argSig : new String[]{
                 "uint32_t firmware_size",
@@ -161,15 +161,70 @@ class DeviceControlledCGeneratorTest {
 
         // wire 组装：piid 用 IID 宏、值按 format 落 Add*（加进 values 数组，不传给 arg 对象）
         assertTrue(c.contains("JsonObject_PutInteger(arg, \"piid\", IID_5_2_FirmwareSize)"), "piid macro missing");
-        assertTrue(c.contains("JsonArray_AddInteger(values, (int32_t)firmware_size)"), "uint32 add missing");
+        assertTrue(c.contains("JsonArray_AddInteger(values, (int32_t) firmware_size)"), "uint32 add missing");
         assertTrue(c.contains("JsonArray_AddString(values, firmware_md5)"), "string add missing");
-        assertTrue(c.contains("JsonArray_AddInteger(values, (int32_t)progress)"), "uint8 add missing");
+        assertTrue(c.contains("JsonArray_AddInteger(values, (int32_t) progress)"), "uint8 add missing");
         assertTrue(c.contains("JsonArray_AddBoolean(values, verify)"), "bool add missing");
-        assertTrue(c.contains("JsonArray_AddFloat(values, factor)"), "float add missing");
+        assertTrue(c.contains("JsonArray_AddFloat(values, (double) factor)"), "float add missing");
 
         // 通知调用：service iid 宏 + 事件 iid 宏
         assertTrue(c.contains("Product_NotifyEventOccurred(product, IID_5_UpgradeService, IID_5_2_UpgradeProgressChanged, args)"),
                 "notify call missing or iid macros wrong");
+    }
+
+    /**
+     * 组合属性：整个组合用 C struct 表示，可重复参数生成 List 类型；
+     * 动作入参/出参以 struct / List 出现，事件参数以 struct 出现。
+     */
+    @Test
+    void testCombinationGenerated() throws Exception {
+        Path spec = Paths.get("src", "test", "resources", "loach_combination.json").toAbsolutePath().normalize();
+        DeviceInstance instance = decode(spec);
+        TestCGenerator gen = new TestCGenerator();
+        gen.createFiles(instance);
+
+        String comb = gen.generatedFiles.get("impl/combination_values.h");
+        assertNotNull(comb, "combination_values.h missing");
+        // 组合 struct：成员按声明顺序、字段类型正确
+        assertTrue(comb.contains("} RegisterField;"), "RegisterField struct missing:\n" + comb);
+        assertTrue(comb.contains("uint8_t register_area;"), "RegisterField.register_area missing");
+        assertTrue(comb.contains("uint16_t register_address;"), "RegisterField.register_address missing");
+        assertTrue(comb.contains("} RegisterValue;"), "RegisterValue struct missing");
+        assertTrue(comb.contains("const char * value;"), "RegisterValue.value should be const char *");
+        // register-field 作为 1..255 重复参数 → 需要 List；register-value 只做单值事件参数 → 不需要
+        assertTrue(comb.contains("} RegisterFieldList;"), "RegisterFieldList missing");
+        assertFalse(comb.contains("RegisterValueList"), "register-value is not repeat, no List expected");
+
+        String combC = gen.generatedFiles.get("impl/combination_values.c");
+        assertTrue(combC.contains("JsonObject * RegisterField_ToJsonObject(RegisterField value)"), "ToJsonObject missing");
+        assertTrue(combC.contains("TinyRet RegisterField_FromJsonObject(const JsonObject *object, RegisterField *value)"), "FromJsonObject missing");
+        assertTrue(combC.contains("RegisterFieldList * RegisterFieldList_New(uint32_t count)"), "List_New missing");
+        assertTrue(combC.contains("void RegisterFieldList_Delete(RegisterFieldList *thiz)"), "List_Delete missing");
+
+        String implHeader = gen.generatedFiles.get("impl/product_impl.h");
+        assertTrue(implHeader.contains("const RegisterFieldList *register_field"),
+                "action in-arg should be const RegisterFieldList *:\n" + implHeader);
+        assertFalse(implHeader.contains("bool register_field"), "combination must not degrade to bool");
+
+        String results = gen.generatedFiles.get("impl/action_results.h");
+        assertTrue(results.contains("RegisterFieldList register_field;"), "action out-arg should be RegisterFieldList");
+        assertFalse(results.contains("bool register_field"), "combination result must not degrade to bool");
+
+        String eventHeader = gen.generatedFiles.get("impl/event_occurred.h");
+        assertTrue(eventHeader.contains("RegisterValue register_value"), "event arg should be RegisterValue struct");
+
+        String eventImpl = gen.generatedFiles.get("impl/event_occurred.c");
+        assertTrue(eventImpl.contains("RegisterValue_ToJsonObject(register_value)"), "event should serialize combination struct");
+
+        String eventDef = gen.generatedFiles.get("product/definition/S_2_ModbusPollingService/events/E_2_2_PollingSucceeded.c");
+        assertTrue(eventDef.contains("Event_ArgumentAddEx(thiz, IID_2_15_RegisterValue, 1, 1)"),
+                "event definition should register combination argument");
+
+        String actionImpl = gen.generatedFiles.get("product/handler/S_2_ModbusPollingService/actions/A_2_1_AddPollingTask_doInvoke.c");
+        assertTrue(actionImpl.contains("ActionOperation_GetIn(o, IID_2_7_RegisterField)"), "doInvoke should read ArgumentOperation");
+        assertTrue(actionImpl.contains("RegisterFieldList_New(JsonArray_GetSize(&arg_5->values))"), "doInvoke should build List from values");
+        assertTrue(actionImpl.contains("RegisterField_FromJsonObject(item, &in_5->items[i])"), "doInvoke should decode each combination value");
+        assertTrue(actionImpl.contains("RegisterFieldList_Delete(in_5)"), "doInvoke should release the List");
     }
 
     static Stream<Arguments> validSpecInstances() throws IOException {

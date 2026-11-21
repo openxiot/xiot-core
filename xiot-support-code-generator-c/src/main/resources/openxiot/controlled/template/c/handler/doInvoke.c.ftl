@@ -9,6 +9,10 @@
 
 void ${svc.id()}_doInvoke(ActionOperation *o, Product *product)
 {
+<#if svc.actions?size == 0>
+    (void) product;
+
+</#if>
     switch (o->aid.iid)
     {
 <#list svc.actions as a>

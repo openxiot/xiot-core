@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -112,11 +113,10 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
     public static class PropertyView {
         public Property<?> property;
         public ServiceView service;
-        public boolean combinationMember = false;   /* 该属性是某组合属性的成员（含传递） */
-
-        public boolean getCombinationMember() {
-            return combinationMember;
-        }
+        /** 组合属性的 C struct 名（仅 combination() 有效，由 buildCombinationModel 赋值） */
+        public String combinationStructName;
+        /** 组合属性是否作为可重复（maxRepeat &gt; 1）的动作/事件参数使用，需要生成 List 类型 */
+        public boolean combinationListUsed = false;
 
         public Property<?> getProperty() {
             return property;
@@ -162,8 +162,163 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return cn.geekcity.xiot.spec.definition.property.data.DataFormat.COMBINATION == property.format();
         }
 
+        public boolean boolKind() {
+            return cn.geekcity.xiot.spec.definition.property.data.DataFormat.BOOL == property.format();
+        }
+
+        public boolean floatKind() {
+            return cn.geekcity.xiot.spec.definition.property.data.DataFormat.FLOAT == property.format();
+        }
+
         public boolean stringKind() {
             return cn.geekcity.xiot.spec.definition.property.data.DataFormat.STRING == property.format();
+        }
+
+        /**
+         * 组合属性的 C struct 名（如 {@code RegisterField}）。
+         *
+         * @return 组合 struct 类型名；非组合属性返回 null
+         */
+        public String structName() {
+            return combinationStructName;
+        }
+
+        /**
+         * 组合属性的 C 列表类型名（如 {@code RegisterFieldList}）。
+         *
+         * @return 组合 List 类型名；非组合属性返回 null
+         */
+        public String listStructName() {
+            return combinationStructName == null ? null : combinationStructName + "List";
+        }
+
+        public boolean combinationListUsed() {
+            return combinationListUsed;
+        }
+
+        /**
+         * 组合 struct 成员名 / 动作形参名：URN 名转 snake_case（如 {@code register-area -> register_area}）。
+         *
+         * @return 成员名；无 URN 名时回退 {@code arg<piid>}
+         */
+        public String memberName() {
+            String n = property.type().name();
+            return (n != null && !n.isEmpty()) ? CNaming.snake(n) : ("arg" + property.iid());
+        }
+
+        /**
+         * 组合 struct 内该成员的 C 类型：嵌套组合用其 struct 类型，字符串用 {@code const char *}。
+         *
+         * @return 成员声明类型
+         */
+        public String structFieldType() {
+            if (combination()) {
+                return combinationStructName;
+            }
+            if (isResultString()) {
+                return "const char *";
+            }
+            return implType();
+        }
+
+        /**
+         * 标量列表作为动作形参时的类型（如 {@code const uint8_t *}）。
+         *
+         * @return 形参类型
+         */
+        public String constListPointerType() {
+            /* char ** -> const char ** 不是合法的隐式转换，字符串列表保持 char ** */
+            return isResultString() ? "char **" : ("const " + implType() + " *");
+        }
+
+        /**
+         * 标量列表在生成代码中的局部变量类型（可写）。
+         *
+         * @return 局部变量类型
+         */
+        public String listLocalType() {
+            return isResultString() ? "char **" : (implType() + " *");
+        }
+
+        /**
+         * 标量列表元素在 calloc 中的尺寸表达式。
+         *
+         * @return sizeof 表达式
+         */
+        public String listItemSizeExpr() {
+            return isResultString() ? "sizeof(char *)" : ("sizeof(" + implType() + ")");
+        }
+
+        /**
+         * 标量未赋值时的零值表达式（供 doInvoke 的局部变量初始化）。
+         *
+         * @return 零值字面量
+         */
+        public String zeroValue() {
+            if (isResultString()) {
+                return "NULL";
+            }
+            if (boolKind()) {
+                return "false";
+            }
+            if (floatKind()) {
+                return "0.0f";
+            }
+            return "0";
+        }
+
+        /**
+         * 标量值追加到 JSON 数组的表达式（{@code JsonArray_AddXxx(array, value)}）。
+         *
+         * @param arrayRef JsonArray 指针表达式（如 {@code values}、{@code &out_0->values}）
+         * @param valueRef 原始值表达式
+         * @return Add 调用表达式
+         */
+        public String jsonArrayAddExpr(String arrayRef, String valueRef) {
+            switch (property.format()) {
+                case BOOL:
+                    return "JsonArray_AddBoolean(" + arrayRef + ", " + valueRef + ")";
+                case STRING:
+                case HEX:
+                case TLV8:
+                    return "JsonArray_AddString(" + arrayRef + ", " + valueRef + ")";
+                case FLOAT:
+                    return "JsonArray_AddFloat(" + arrayRef + ", (double) " + valueRef + ")";
+                default:
+                    return "JsonArray_AddInteger(" + arrayRef + ", (int32_t) " + valueRef + ")";
+            }
+        }
+
+        /**
+         * 标量列表作为结果成员时的类型（如 {@code uint8_t *}、{@code char **}）。
+         *
+         * @return 结果成员类型
+         */
+        public String listPointerType() {
+            return isResultString() ? "char **" : (implType() + " *");
+        }
+
+        /**
+         * 标量值写入 JSON 对象的表达式（{@code JsonObject_PutXxx(object, "iid", value)}）。
+         *
+         * @param objectRef JsonObject 指针表达式
+         * @param valueRef  原始值表达式
+         * @return Put 调用表达式
+         */
+        public String jsonPutExpr(String objectRef, String valueRef) {
+            String key = "\"" + property.iid() + "\"";
+            switch (property.format()) {
+                case BOOL:
+                    return "JsonObject_PutBoolean(" + objectRef + ", " + key + ", " + valueRef + ")";
+                case STRING:
+                case HEX:
+                case TLV8:
+                    return "JsonObject_PutString(" + objectRef + ", " + key + ", " + valueRef + ")";
+                case FLOAT:
+                    return "JsonObject_PutFloat(" + objectRef + ", " + key + ", (double) " + valueRef + ")";
+                default:
+                    return "JsonObject_PutInteger(" + objectRef + ", " + key + ", (int32_t) " + valueRef + ")";
+            }
         }
 
         public int maxLength() {
@@ -279,6 +434,8 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                     return "int32_t";
                 case INT64:
                     return "int64_t";
+                case COMBINATION:
+                    return combinationStructName;
                 default:
                     return "bool";
             }
@@ -317,9 +474,10 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                 case TLV8:
                     return "JsonString_GetValue(" + valueRef + "->data.string)";
                 case FLOAT:
-                    return "JsonNumber_GetFloat(" + valueRef + "->data.number)";
+                    return "(float) JsonNumber_GetFloat(" + valueRef + "->data.number)";
                 default:
-                    return "JsonNumber_GetInteger(" + valueRef + "->data.number)";
+                    /* JsonNumber_GetInteger 返回 int32_t，显式转型避免 -Wconversion 告警 */
+                    return "(" + implType() + ") JsonNumber_GetInteger(" + valueRef + "->data.number)";
             }
         }
 
@@ -393,25 +551,140 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         }
 
         /**
-         * 组合属性的叶成员（递归展开嵌套组合），即真正携带值读取/写入的非组合属性。
-         * 供 doGet/doSet 组装组合值。
+         * 组合属性的直接成员（按成员声明顺序；嵌套组合保持嵌套、不拍平）。
          *
-         * @return 叶成员属性列表（子组合已递归展开）
+         * @return 直接成员属性列表
          */
-        public List<PropertyView> leafMembers() {
+        public List<PropertyView> memberViews() {
             List<PropertyView> out = new ArrayList<>();
             for (Integer iid : property.members()) {
                 PropertyView pv = service.propertyByIid.get(iid);
-                if (pv == null) {
-                    continue;
-                }
-                if (pv.combination()) {
-                    out.addAll(pv.leafMembers());
-                } else {
+                if (pv != null) {
                     out.add(pv);
                 }
             }
             return out;
+        }
+    }
+
+    /** 动作入参/出参、事件参数：属性 + repeat 范围 + 去重后的形参名。 */
+    public static class ArgumentView {
+        public final PropertyView property;
+        public final int minRepeat;
+        public final int maxRepeat;
+        public final String paramName;
+
+        public ArgumentView(PropertyView property, int minRepeat, int maxRepeat, String paramName) {
+            this.property = property;
+            this.minRepeat = minRepeat;
+            this.maxRepeat = maxRepeat;
+            this.paramName = paramName;
+        }
+
+        /**
+         * 关联属性。
+         *
+         * <p>故意不提供 {@code getProperty()}：FreeMarker 会把 {@code getXxx()} 暴露为属性，
+         * 从而使模板里的 {@code arg.property().foo()} 解析成“对属性值再取方法”而抛出
+         * {@code NonMethodException}。用纯方法 {@code pv()} 可避免与属性同名。</p>
+         *
+         * @return 关联的属性视图
+         */
+        public PropertyView pv() {
+            return property;
+        }
+
+        /** 形参名 / 结果结构成员名（如 {@code register_field}）。 */
+        public String name() {
+            return paramName;
+        }
+
+        public int minRepeat() {
+            return minRepeat;
+        }
+
+        public int maxRepeat() {
+            return maxRepeat;
+        }
+
+        /** 是否可重复（生成列表类型/数组形参）。 */
+        public boolean list() {
+            return maxRepeat > 1;
+        }
+
+        /** 是否可选（minRepeat == 0）。 */
+        public boolean optional() {
+            return minRepeat == 0;
+        }
+
+        public String iidMacro() {
+            return property.iidMacro();
+        }
+
+        public String id() {
+            return property.id();
+        }
+
+        public String comment() {
+            return property.comment();
+        }
+
+        /** 单值参数在实现里的值表达式（可选参数为指针，需解引用）。 */
+        public String valueExpr() {
+            return (optional() && !list()) ? ("*" + paramName) : paramName;
+        }
+
+        /**
+         * 形参声明（类型 + 名称），用于 product_impl 的 invoke 声明与事件通知函数。
+         * 组合属性用 struct / List 类型；标量列表拆成 {@code 指针 + 计数} 两个形参。
+         *
+         * @return 形参声明片段
+         */
+        public String decl() {
+            PropertyView pv = property;
+
+            if (pv.combination())
+            {
+                if (list())
+                {
+                    return "const " + pv.listStructName() + " *" + paramName;
+                }
+                if (optional())
+                {
+                    return "const " + pv.structName() + " *" + paramName;
+                }
+                return pv.structName() + " " + paramName;
+            }
+
+            if (list())
+            {
+                return pv.constListPointerType() + " " + paramName + ", uint32_t " + paramName + "_count";
+            }
+
+            if (optional())
+            {
+                return "const " + pv.implType() + " *" + paramName;
+            }
+
+            return pv.implType() + " " + paramName;
+        }
+    }
+
+    /** 产品级组合属性模型：struct 拓扑序 + 需要生成的 List 类型。 */
+    public static class CombinationModel {
+        public final List<PropertyView> structs = new ArrayList<>();
+        public final List<PropertyView> listStructs = new ArrayList<>();
+
+        public List<PropertyView> getStructs() {
+            return structs;
+        }
+
+        public List<PropertyView> getListStructs() {
+            return listStructs;
+        }
+
+        public boolean isEmpty() {
+            return structs.isEmpty();
         }
     }
 
@@ -453,12 +726,14 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             return "invoke_" + service.service.iid() + "_" + action.iid() + "_" + CNaming.pascal(action.type().name());
         }
 
-        public List<PropertyView> inArgProps() {
-            return argProps(action.in());
+        /** 动作入参（按 piid 升序）。 */
+        public List<ArgumentView> inArgs() {
+            return argViews(action.in());
         }
 
-        public List<PropertyView> outArgProps() {
-            return argProps(action.out());
+        /** 动作出参（按 piid 升序）。 */
+        public List<ArgumentView> outArgs() {
+            return argViews(action.out());
         }
 
         /** 动作是否有 out 参数（有则返回结果结构，无则返回 void）。
@@ -466,7 +741,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
          * @return true 表示动作含有 out 参数
          */
         public boolean hasOut() {
-            return !outArgProps().isEmpty();
+            return !outArgs().isEmpty();
         }
 
         /** 结果结构类型名，如 Result_2_1_AddFieldDevice。
@@ -479,43 +754,69 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
 
         /**
          * invoke 调用实参（仅 in，传 doInvoke 的局部变量 in_0/in_1/...）。
+         * 标量列表形参拆成 {@code in_i, in_i_count} 两个实参。
          *
          * @return 逗号分隔的实参列表
          */
         public String invokeCallArgs() {
             StringBuilder sb = new StringBuilder();
-            List<PropertyView> in = inArgProps();
+            List<ArgumentView> in = inArgs();
             for (int i = 0; i < in.size(); i++) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append("in_").append(i);
+                ArgumentView arg = in.get(i);
+                if (arg.optional() && !arg.list()) {
+                    sb.append("(arg_").append(i).append(" != NULL ? &in_").append(i).append(" : NULL)");
+                } else {
+                    sb.append("in_").append(i);
+                }
+                if (arg.list() && !arg.property.combination()) {
+                    sb.append(", in_").append(i).append("_count");
+                }
             }
             return sb.toString();
         }
 
         /**
          * invoke 声明参数列表：仅 in，参数名取自对应属性类型名（如 {@code slave-id -> slave_id}）。
-         * out 已移入返回的结果结构。
+         * out 已移入返回的结果结构；组合参数用其 struct / List 类型。
          *
          * @return 逗号分隔的形参声明列表
          */
         public String invokeArgsDecl() {
             StringBuilder sb = new StringBuilder();
-            Set<String> used = new HashSet<>();
-            List<PropertyView> in = inArgProps();
+            List<ArgumentView> in = inArgs();
             for (int i = 0; i < in.size(); i++) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                String name = invokeParamName(in.get(i), i, used);
-                sb.append(in.get(i).implType()).append(" ").append(name);
+                sb.append(in.get(i).decl());
             }
             return sb.toString();
         }
 
-        /** 由属性类型名（如 slave-id）推导形参名（slave_id）；与其 in 内同名则加后缀避免重复 */
-        private String invokeParamName(PropertyView pv, int index, Set<String> used) {
+        /** 按 piid 升序把参数定义解析为 ArgumentView（属性缺失则跳过），并分配去重的形参名 */
+        private List<ArgumentView> argViews(Map<Integer, Argument> args) {
+            List<ArgumentView> out = new ArrayList<>();
+            List<Integer> piids = new ArrayList<>(args.keySet());
+            Collections.sort(piids);
+
+            Set<String> used = new HashSet<>();
+            for (Integer piid : piids) {
+                PropertyView pv = service.propertyByIid.get(piid);
+                if (pv == null) {
+                    continue;
+                }
+                Argument a = args.get(piid);
+                String name = paramName(pv, out.size(), used);
+                out.add(new ArgumentView(pv, a.minRepeat(), a.maxRepeat(), name));
+            }
+            return out;
+        }
+
+        /** 由属性类型名（如 slave-id）推导形参名（slave_id）；同一动作内同名则加后缀避免重复 */
+        private String paramName(PropertyView pv, int index, Set<String> used) {
             String urnName = pv.getProperty().type().name();
             String base = (urnName != null && !urnName.isEmpty()) ? urnName.replace('-', '_') : ("arg" + index);
             String name = base;
@@ -525,17 +826,6 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             }
             used.add(name);
             return name;
-        }
-
-        private List<PropertyView> argProps(Map<Integer, Argument> args) {
-            List<PropertyView> out = new ArrayList<>();
-            for (Map.Entry<Integer, Argument> e : args.entrySet()) {
-                PropertyView pv = service.propertyByIid.get(e.getKey());
-                if (pv != null) {
-                    out.add(pv);
-                }
-            }
-            return out;
         }
 
         public List<String> argumentOutIds() {
@@ -548,8 +838,10 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
 
         private List<String> argumentIds(Map<Integer, Argument> args) {
             List<String> out = new ArrayList<>();
-            for (Map.Entry<Integer, Argument> e : args.entrySet()) {
-                PropertyView pv = service.propertyByIid.get(e.getKey());
+            List<Integer> piids = new ArrayList<>(args.keySet());
+            Collections.sort(piids);
+            for (Integer piid : piids) {
+                PropertyView pv = service.propertyByIid.get(piid);
                 if (pv != null) {
                     out.add(pv.id());
                 }
@@ -593,19 +885,31 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         // ============ 事件通知（impl/event_occurred.*） ============
 
         /**
-         * 事件输出参数（按 piid 升序解析为同服务属性，缺失则跳过；对齐手写样例 2,3,4,5,6）。
+         * 事件参数（按 piid 升序解析为同服务属性，缺失则跳过；对齐手写样例 2,3,4,5,6）。
          *
-         * @return 事件输出参数属性列表（按 piid 升序）
+         * @return 事件参数列表（按 piid 升序，已分配去重的形参名）
          */
-        public List<PropertyView> args() {
-            List<PropertyView> out = new ArrayList<>();
+        public List<ArgumentView> args() {
+            List<ArgumentView> out = new ArrayList<>();
             List<Integer> piids = new ArrayList<>(event.arguments().keySet());
             Collections.sort(piids);
+
+            List<String> used = new ArrayList<>();
             for (Integer piid : piids) {
                 PropertyView pv = service.propertyByIid.get(piid);
-                if (pv != null) {
-                    out.add(pv);
+                if (pv == null) {
+                    continue;
                 }
+                Argument a = event.arguments().get(piid);
+                String urnName = pv.getProperty().type().name();
+                String base = (urnName != null && !urnName.isEmpty()) ? CNaming.snake(urnName) : ("arg" + pv.iid());
+                String name = base;
+                int k = 2;
+                while (used.contains(name)) {
+                    name = base + "_" + k++;
+                }
+                used.add(name);
+                out.add(new ArgumentView(pv, a.minRepeat(), a.maxRepeat(), name));
             }
             return out;
         }
@@ -617,57 +921,6 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
          */
         public String notifyId() {
             return "event_" + service.service.iid() + "_" + event.iid() + "_" + CNaming.snake(event.type().name());
-        }
-
-        /**
-         * 事件参数形参名（按 args() 顺序，重名加 _2/_3 后缀；空类型名回退 arg{piid}）。
-         *
-         * @param index 参数序号（0-based，对齐 args() 顺序）
-         * @return 第 index 个参数的形参名
-         */
-        public String argName(int index) {
-            return argNames().get(index);
-        }
-
-        /**
-         * 第 index 个参数的 wire 值表达式：按 format 落 JsonArray_AddInteger/AddFloat/AddBoolean/AddString。
-         * 注意：值加到本参数的 values 数组（JsonArray *），不是外层 arg 对象（JsonObject *）。
-         *
-         * @param index 参数序号（0-based，对齐 args() 顺序）
-         * @return 形如 {@code JsonArray_AddXxx(values, name)} 的表达式
-         */
-        public String addValueExpr(int index) {
-            PropertyView pv = args().get(index);
-            String name = argName(index);
-            switch (pv.property.format()) {
-                case BOOL:
-                    return "JsonArray_AddBoolean(values, " + name + ")";
-                case STRING:
-                case HEX:
-                case TLV8:
-                    return "JsonArray_AddString(values, " + name + ")";
-                case FLOAT:
-                    return "JsonArray_AddFloat(values, " + name + ")";
-                default:
-                    return "JsonArray_AddInteger(values, (int32_t)" + name + ")";
-            }
-        }
-
-        private List<String> argNames() {
-            List<String> used = new ArrayList<>();
-            List<String> names = new ArrayList<>();
-            for (PropertyView pv : args()) {
-                String urnName = pv.getProperty().type().name();
-                String base = (urnName != null && !urnName.isEmpty()) ? CNaming.snake(urnName) : ("arg" + pv.iid());
-                String name = base;
-                int k = 2;
-                while (used.contains(name)) {
-                    name = base + "_" + k++;
-                }
-                used.add(name);
-                names.add(name);
-            }
-            return names;
         }
     }
 
@@ -731,6 +984,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         DeviceClazz clazz = new DeviceClazz(instance.type());
 
         List<DeviceControlledCGenerator.ServiceView> services = buildServices(instance);
+        CombinationModel combinations = buildCombinationModel(services);
 
         Map<String, Object> root = new LinkedHashMap<>();
         root.put("productId", CNaming.productId(instance.type().organization(), instance.type().model()));
@@ -739,6 +993,8 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         root.put("model", instance.type().model());
         root.put("comment", commentText(desc(instance.description())));
         root.put("services", services);
+        root.put("combinations", combinations);
+        root.put("hasCombinations", !combinations.isEmpty());
 
         String implFolder = "impl";
         String productFolder = "product";
@@ -752,6 +1008,15 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         Map<String, Object> implModel = new LinkedHashMap<>();
         implModel.put("services", services);
         implModel.put("productId", root.get("productId"));
+        implModel.put("combinations", combinations);
+        implModel.put("hasCombinations", !combinations.isEmpty());
+
+        // 0.0 impl/combination_values.h/.c：组合属性 struct 与转换函数（仅当产品含组合属性时生成）
+        if (!combinations.isEmpty()) {
+            render("impl/combination_values.h.ftl", implFolder, "combination_values", ".h", implModel);
+            render("impl/combination_values.c.ftl", implFolder, "combination_values", ".c", implModel);
+        }
+
         render("impl/product_impl.h.ftl", implFolder, "product_impl", ".h", implModel);
         render("impl/action_results.h.ftl", implFolder, "action_results", ".h", implModel);
         render("impl/action_results.c.ftl", implFolder, "action_results", ".c", implModel);
@@ -903,17 +1168,6 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                 svc.propertyByIid.put(p.iid(), pv);
             }
 
-            // 标记"是某组合属性的成员"（组合叶成员，即使自身 access 为空也要有 impl 读写）
-            for (DeviceControlledCGenerator.PropertyView pv : svc.properties) {
-                if (pv.combination()) {
-                    for (Integer miid : pv.property.members()) {
-                        DeviceControlledCGenerator.PropertyView mp = svc.propertyByIid.get(miid);
-                        if (mp != null) {
-                            mp.combinationMember = true;
-                        }
-                    }
-                }
-            }
             for (Action a : s.actions().values()) {
                 DeviceControlledCGenerator.ActionView av = new DeviceControlledCGenerator.ActionView();
                 av.action = a;
@@ -929,6 +1183,80 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
             services.add(svc);
         }
         return services;
+    }
+
+    /**
+     * 组合属性模型：
+     *  1. 为每个组合属性分配唯一的 struct 名（同名时追加 _siid_piid）；
+     *  2. 按嵌套依赖输出拓扑序（嵌套 struct 先声明）；
+     *  3. 标记作为可重复动作/事件参数使用的组合属性（需要生成 List 类型）。
+     *
+     * @param services 服务视图
+     * @return 产品级组合模型
+     */
+    protected CombinationModel buildCombinationModel(List<DeviceControlledCGenerator.ServiceView> services) {
+        CombinationModel model = new CombinationModel();
+
+        List<PropertyView> all = new ArrayList<>();
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        for (ServiceView svc : services) {
+            for (PropertyView pv : svc.properties) {
+                if (!pv.combination()) {
+                    continue;
+                }
+                all.add(pv);
+                String base = CNaming.pascal(pv.property.type().name());
+                counts.merge(base, 1, Integer::sum);
+            }
+        }
+
+        for (PropertyView pv : all) {
+            String base = CNaming.pascal(pv.property.type().name());
+            if (counts.get(base) > 1) {
+                pv.combinationStructName = base + "_" + pv.service.service.iid() + "_" + pv.iid();
+            } else {
+                pv.combinationStructName = base;
+            }
+        }
+
+        Set<PropertyView> visited = new LinkedHashSet<>();
+        for (PropertyView pv : all) {
+            addStructTopologically(pv, visited, model.structs);
+        }
+
+        for (ServiceView svc : services) {
+            for (ActionView av : svc.actions) {
+                markListTypes(av.inArgs(), model);
+                markListTypes(av.outArgs(), model);
+            }
+            for (EventView ev : svc.events) {
+                markListTypes(ev.args(), model);
+            }
+        }
+
+        return model;
+    }
+
+    private void addStructTopologically(PropertyView pv, Set<PropertyView> visited, List<PropertyView> out) {
+        if (pv == null || !pv.combination() || visited.contains(pv)) {
+            return;
+        }
+        visited.add(pv);
+        for (PropertyView child : pv.memberViews()) {
+            addStructTopologically(child, visited, out);
+        }
+        out.add(pv);
+    }
+
+    private void markListTypes(List<ArgumentView> args, CombinationModel model) {
+        for (ArgumentView arg : args) {
+            PropertyView pv = arg.property;
+            if (!pv.combination() || !arg.list() || pv.combinationListUsed) {
+                continue;
+            }
+            pv.combinationListUsed = true;
+            model.listStructs.add(pv);
+        }
     }
 
     protected void render(String template, String folder, String name, String ext, Map<String, Object> model)

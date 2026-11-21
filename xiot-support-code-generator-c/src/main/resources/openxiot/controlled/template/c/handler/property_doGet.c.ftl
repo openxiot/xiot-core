@@ -9,12 +9,27 @@
 
 void ${pv.id()}_doGet(PropertyOperation *o, Product *product)
 {
+    (void) product;
+
 <#if pv.combination()>
-    JsonObject *obj = JsonObject_New();
-<#list pv.leafMembers() as m>
-    JsonObject_PutValue(obj, "${m.iid()}", ${m.getValueExpr()});
-</#list>
-    o->value = JsonValue_NewObject(obj);
+    JsonObject *object = NULL;
+    ${pv.structName()} value = ${pv.implGetterId()}();
+
+    object = ${pv.structName()}_ToJsonObject(value);
+    if (object == NULL)
+    {
+        o->status = IOT_STATUS_INTERNAL_ERROR;
+        return;
+    }
+
+    o->value = JsonValue_NewObject(object);
+    if (o->value == NULL)
+    {
+        JsonObject_Delete(object);
+        o->status = IOT_STATUS_INTERNAL_ERROR;
+        return;
+    }
+
     o->status = IOT_STATUS_COMPLETED;
 <#else>
     o->value = ${pv.getValueExpr()};

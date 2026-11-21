@@ -5,6 +5,9 @@
 <#list svc.actions as a>
 #include "${definitionFolder}/${svc.id()}/actions/${a.id()}.h"
 </#list>
+<#list svc.events as e>
+#include "${definitionFolder}/${svc.id()}/events/${e.id()}.h"
+</#list>
 #include "product/iid/IID.h"
 
 Service * ${svc.id()}(void)
@@ -53,10 +56,33 @@ Service * ${svc.id()}(void)
         }
 
 </#list>
+<#list svc.events as e>
+        Event *evt_${e.iid()} = ${e.id()}();
+        if (evt_${e.iid()} == NULL)
+        {
+            Service_Delete(thiz);
+            thiz = NULL;
+            break;
+        }
+
+        if (RET_FAILED(TinyList_AddTail(&thiz->events, evt_${e.iid()})))
+        {
+            Service_Delete(thiz);
+            thiz = NULL;
+            break;
+        }
+
+</#list>
 <#list svc.properties as p>
 <#if p.combination()>
-<#list p.memberProperties() as m>
-        Property_MemberAdd(prop_${p.iid()}, prop_${m.iid()});
+<#list p.memberViews() as m>
+        if (RET_FAILED(Property_MemberAdd(prop_${p.iid()}, prop_${m.iid()})))
+        {
+            Service_Delete(thiz);
+            thiz = NULL;
+            break;
+        }
+
 </#list>
 </#if>
 </#list>

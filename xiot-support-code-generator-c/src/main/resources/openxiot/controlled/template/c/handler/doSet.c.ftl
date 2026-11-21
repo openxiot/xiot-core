@@ -8,9 +8,17 @@
 #include "properties/${p.id()}_doSet.h"
 </#if>
 </#list>
+<#assign hasSet = false>
+<#list svc.properties as p>
+<#if p.property.writable()><#assign hasSet = true></#if>
+</#list>
 
 void ${svc.id()}_doSet(PropertyOperation *o, Product *product)
 {
+<#if !hasSet>
+    (void) product;
+
+</#if>
     switch (o->pid.iid)
     {
 <#list svc.properties as p>
