@@ -24,7 +24,8 @@ public enum DataFormat {
     HEX("hex"),
     TLV8("tlv8"),
     COMBINATION("combination"),
-    ARRAY("array")
+    ARRAY("array"),
+    TIMESTAMP("timestamp"),
     ;
 
     private static final String TAG = "DataFormat";
@@ -93,6 +94,9 @@ public enum DataFormat {
             case ARRAY:
                 return (value.getClass() == Varray.class);
 
+            case TIMESTAMP:
+                return (value.getClass() == Vtimestamp.class);
+
             default:
                 break;
         }
@@ -138,6 +142,9 @@ public enum DataFormat {
             case ARRAY:
                 return "array";
 
+            case TIMESTAMP:
+                return "long";
+
             default:
                 return "unknown";
         }
@@ -157,6 +164,7 @@ public enum DataFormat {
 
             case UINT32:
             case INT64:
+            case TIMESTAMP:
                 return "Long";
 
             case FLOAT:
@@ -222,6 +230,9 @@ public enum DataFormat {
             case ARRAY:
                 return Varray.class;
 
+            case TIMESTAMP:
+                return Vtimestamp.class;
+
             default:
                 throw new RuntimeException("DataFormat invalid");
         }
@@ -242,6 +253,7 @@ public enum DataFormat {
             case INT16:
             case INT32:
             case INT64:
+            case TIMESTAMP:
                 v = Long.valueOf(string);
                 break;
 
@@ -330,6 +342,10 @@ public enum DataFormat {
                 v = new Varray();
                 break;
 
+            case TIMESTAMP:
+                v = new Vtimestamp();
+                break;
+
             default:
                 throw new IllegalArgumentException("createObjectValue failed, invalid type");
         }
@@ -395,6 +411,10 @@ public enum DataFormat {
 
             case ARRAY:
                 v = Varray.valueOf(value);
+                break;
+
+            case TIMESTAMP:
+                v = Vtimestamp.valueOf(value);
                 break;
 
             default:

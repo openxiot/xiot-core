@@ -105,6 +105,7 @@ public abstract class AbstractPropertyFtl extends SourceFtl {
 
             case UINT32:
             case INT64:
+            case TIMESTAMP:
                 return "int";
 
             case FLOAT:

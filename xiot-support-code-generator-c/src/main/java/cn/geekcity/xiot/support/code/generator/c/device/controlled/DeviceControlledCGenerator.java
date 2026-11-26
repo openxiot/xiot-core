@@ -434,6 +434,8 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                     return "int32_t";
                 case INT64:
                     return "int64_t";
+                case TIMESTAMP:
+                    return "int64_t";
                 case COMBINATION:
                     return combinationStructName;
                 default:

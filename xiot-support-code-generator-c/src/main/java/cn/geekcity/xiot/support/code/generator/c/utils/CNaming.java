@@ -131,6 +131,8 @@ public final class CNaming {
                 return "FORMAT_TLV8";
             case COMBINATION:
                 return "FORMAT_COMBINATION";
+            case TIMESTAMP:
+                return "FORMAT_TIMESTAMP";
             default:
                 return "FORMAT_UNDEFINED";
         }
