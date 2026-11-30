@@ -60,6 +60,7 @@ mkdir -p "$(dirname "$out_bin")"
 "$native_image" \
     -cp "$cp" \
     -H:+ReportExceptionStackTraces \
+    -H:IncludeResources='openxiot/controlled/template/.*' \
     --no-fallback \
     -o "$out_bin" \
     "$main_class"

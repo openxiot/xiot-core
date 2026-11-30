@@ -24,6 +24,9 @@ mkdir -p "$prefix"
 target="$prefix/$name"
 
 if [ -x "$native_bin" ]; then
+    # 目标可能是旧版安装的符号链接；先删除，避免 cp 跟随链接
+    # 把 build/install 下的 JVM 启动脚本覆盖成二进制
+    rm -f "$target"
     cp "$native_bin" "$target"
     chmod +x "$target"
     echo "已安装 native 版本: $target"

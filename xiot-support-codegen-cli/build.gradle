@@ -15,6 +15,10 @@ application {
 }
 
 processResources {
+    // 版本号来自根 build.gradle 的 project.version；把根 build.gradle 声明为输入，
+    // 否则提升版本后该任务仍会被判为 UP-TO-DATE，资源里保留旧版本号。
+    inputs.file(rootProject.file('build.gradle'))
+
     // 把 project.version（根 build.gradle 里的版本号）注入 codegen-version.properties，供 --version 使用
     filesMatching('codegen-version.properties') {
         expand(version: project.version)
