@@ -25,12 +25,23 @@ Property * ${pv.id()}(void)
 
 </#if>
 <#if pv.constraintType() == "value-range">
-        thiz->valueRange = ValueRange_New(${pv.minValue()}, ${pv.maxValue()}, ${pv.stepValue()});
-        if (thiz->valueRange == NULL)
         {
-            Property_Delete(thiz);
-            thiz = NULL;
-            break;
+            JsonValue *min = ${pv.minValue()};
+            JsonValue *max = ${pv.maxValue()};
+            JsonValue *step = ${pv.stepValue()};
+
+            /* ValueRange_New 深拷贝入参；原值由本函数负责释放 */
+            thiz->valueRange = ValueRange_New(min, max, step);
+            JsonValue_Delete(min);
+            JsonValue_Delete(max);
+            JsonValue_Delete(step);
+
+            if (thiz->valueRange == NULL)
+            {
+                Property_Delete(thiz);
+                thiz = NULL;
+                break;
+            }
         }
 
 <#elseif pv.constraintType() == "value-list">
@@ -43,11 +54,19 @@ Property * ${pv.id()}(void)
         }
 
 <#list pv.valueList() as v>
-        if (RET_FAILED(ValueList_Put(thiz->valueList, ${v})))
         {
-            Property_Delete(thiz);
-            thiz = NULL;
-            break;
+            JsonValue *value = ${v};
+
+            /* ValueList_Put 深拷贝入参；原值由本函数负责释放 */
+            if (value == NULL || RET_FAILED(ValueList_Put(thiz->valueList, value)))
+            {
+                JsonValue_Delete(value);
+                Property_Delete(thiz);
+                thiz = NULL;
+                break;
+            }
+
+            JsonValue_Delete(value);
         }
 
 </#list>

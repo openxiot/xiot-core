@@ -9,6 +9,18 @@
 #include <tinyspec/typedef/status/iot_status.h>
 #include "product/iid/IID.h"
 #include "impl/product_impl.h"
+<#macro freePrevListInputs currentIndex indent>
+<#list av.inArgs() as prev>
+<#assign ppv = prev.pv()>
+<#if prev?index lt currentIndex && prev.list()>
+<#if ppv.combination()>
+${indent}${ppv.listStructName()}_Delete(in_${prev?index});
+<#else>
+${indent}tiny_free(in_${prev?index});
+</#if>
+</#if>
+</#list>
+</#macro>
 
 void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
 {
@@ -57,6 +69,7 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
         in_${arg?index} = ${pv.listStructName()}_New(JsonArray_GetSize(&arg_${arg?index}->values));
         if (in_${arg?index} == NULL)
         {
+<@freePrevListInputs currentIndex=arg?index indent="            "/>
             o->status = IOT_STATUS_INTERNAL_ERROR;
             return;
         }
@@ -68,6 +81,7 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
             if (item == NULL || RET_FAILED(${pv.structName()}_FromJsonObject(item, &in_${arg?index}->items[i])))
             {
                 ${pv.listStructName()}_Delete(in_${arg?index});
+<@freePrevListInputs currentIndex=arg?index indent="                "/>
                 o->status = IOT_STATUS_ACTION_IN_VALUE_INVALID;
                 return;
             }
@@ -81,6 +95,7 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
 
         if (item == NULL || RET_FAILED(${pv.structName()}_FromJsonObject(item, &in_${arg?index})))
         {
+<@freePrevListInputs currentIndex=arg?index indent="            "/>
             o->status = IOT_STATUS_ACTION_IN_VALUE_INVALID;
             return;
         }
@@ -99,6 +114,7 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
             in_${arg?index} = (${pv.listLocalType()}) tiny_calloc(in_${arg?index}_count, ${pv.listItemSizeExpr()});
             if (in_${arg?index} == NULL)
             {
+<@freePrevListInputs currentIndex=arg?index indent="                "/>
                 o->status = IOT_STATUS_INTERNAL_ERROR;
                 return;
             }
@@ -111,6 +127,7 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
             if (item == NULL)
             {
                 tiny_free(in_${arg?index});
+<@freePrevListInputs currentIndex=arg?index indent="                "/>
                 o->status = IOT_STATUS_ACTION_IN_VALUE_INVALID;
                 return;
             }
@@ -126,6 +143,7 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
 
         if (item == NULL)
         {
+<@freePrevListInputs currentIndex=arg?index indent="            "/>
             o->status = IOT_STATUS_ACTION_IN_VALUE_INVALID;
             return;
         }
@@ -168,10 +186,10 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
                         break;
                     }
 
+                    /* AddObject 接管 value 的所有权（失败时 JsonValue_NewObject 也已释放） */
                     ret = JsonArray_AddObject(&out_${arg?index}->values, value);
                     if (RET_FAILED(ret))
                     {
-                        JsonObject_Delete(value);
                         break;
                     }
                 }
@@ -193,11 +211,8 @@ void ${av.id()}_doInvoke(ActionOperation *o, Product *product)
                 }
                 else
                 {
+                    /* AddObject 接管 value 的所有权（失败时 JsonValue_NewObject 也已释放） */
                     ret = JsonArray_AddObject(&out_${arg?index}->values, value);
-                    if (RET_FAILED(ret))
-                    {
-                        JsonObject_Delete(value);
-                    }
                 }
             }
 </#if>

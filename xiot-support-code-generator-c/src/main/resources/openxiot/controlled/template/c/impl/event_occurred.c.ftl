@@ -74,10 +74,10 @@ TinyRet ${e.notifyId()}(
                             break;
                         }
 
+                        /* AddObject 接管 value 的所有权（失败时 JsonValue_NewObject 也已释放） */
                         ret = JsonArray_AddObject(values, value);
                         if (RET_FAILED(ret))
                         {
-                            JsonObject_Delete(value);
                             break;
                         }
                     }
@@ -92,11 +92,8 @@ TinyRet ${e.notifyId()}(
                     }
                     else
                     {
+                        /* AddObject 接管 value 的所有权（失败时 JsonValue_NewObject 也已释放） */
                         ret = JsonArray_AddObject(values, value);
-                        if (RET_FAILED(ret))
-                        {
-                            JsonObject_Delete(value);
-                        }
                     }
                 }
 </#if>
@@ -128,20 +125,16 @@ TinyRet ${e.notifyId()}(
 
             if (!RET_FAILED(ret))
             {
+                /* PutArray 接管 values 的所有权（失败时 JsonValue_NewArray 也已释放） */
                 ret = JsonObject_PutArray(arg, "values", values);
-                if (!RET_FAILED(ret))
-                {
-                    values = NULL;   /* PutArray 接管 values 的所有权 */
-                }
+                values = NULL;
             }
 
             if (!RET_FAILED(ret))
             {
+                /* AddObject 接管 arg 的所有权（失败时 JsonValue_NewObject 也已释放） */
                 ret = JsonArray_AddObject(args, arg);
-                if (!RET_FAILED(ret))
-                {
-                    arg = NULL;      /* AddObject 接管 arg 的所有权 */
-                }
+                arg = NULL;
             }
 
             JsonArray_Delete(values);
