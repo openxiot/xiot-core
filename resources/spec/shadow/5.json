@@ -1,0 +1,18 @@
+{
+    "shadows": [
+        {
+            "siid": 1,
+            "piid": 2,
+            "status": 0,
+            "value": "aaa",
+            "timestamp": 1700000000000
+        },
+        {
+            "siid": 8,
+            "piid": 2,
+            "status": -425,
+            "description": "xxxx",
+            "timestamp": 1700000000123
+        }
+    ]
+}

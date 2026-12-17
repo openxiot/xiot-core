@@ -11,6 +11,8 @@ public class Shadow {
     private Object value;
     private int status;
     private String description;
+    /** 落库时间（epoch 毫秒），可空 —— 与历史记录同一时基 */
+    private Long timestamp;
 
     public Shadow(String did, int siid, int piid, Object value) {
         this.did = did;
@@ -74,6 +76,15 @@ public class Shadow {
 
     public Shadow description(String description) {
         this.description = description;
+        return this;
+    }
+
+    public Long timestamp() {
+        return timestamp;
+    }
+
+    public Shadow timestamp(Long timestamp) {
+        this.timestamp = timestamp;
         return this;
     }
 }

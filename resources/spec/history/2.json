@@ -1,0 +1,26 @@
+{
+    "did": "did-2",
+    "properties": [
+        {
+            "timestamp": 1,
+            "pid": "did-2.1.1",
+            "value": "str"
+        },
+        {
+            "timestamp": 2,
+            "pid": "did-2.1.2",
+            "value": true
+        },
+        {
+            "timestamp": 3,
+            "pid": "did-2.1.3",
+            "value": [1, 2, 3]
+        },
+        {
+            "timestamp": 4,
+            "pid": "did-2.1.4",
+            "value": null
+        }
+    ],
+    "events": []
+}

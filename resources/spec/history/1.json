@@ -1,0 +1,38 @@
+{
+    "did": "did-1",
+    "properties": [
+        {
+            "timestamp": 1700000000000,
+            "pid": "did-1.2.1",
+            "value": 26.5
+        },
+        {
+            "timestamp": 1700000001000,
+            "pid": "did-1.2.1",
+            "value": 27
+        },
+        {
+            "timestamp": 1700000002000,
+            "pid": "did-1.2.2",
+            "value": {
+                "#2": 300,
+                "#3": 10
+            }
+        }
+    ],
+    "events": [
+        {
+            "timestamp": 1700000003000,
+            "eid": "did-1.3.1",
+            "oid": "did-1.4.1",
+            "arguments": {
+                "1": [42],
+                "2": ["on", true]
+            }
+        },
+        {
+            "timestamp": 1700000004000,
+            "eid": "did-1.3.2"
+        }
+    ]
+}

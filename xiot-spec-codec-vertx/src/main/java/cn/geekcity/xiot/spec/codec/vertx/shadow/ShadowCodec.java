@@ -42,8 +42,9 @@ public final class ShadowCodec {
 
         int status = o.getInteger("status", 0);
         String description = o.getString("description", "");
+        Long timestamp = o.getLong("timestamp");
 
-        return new Shadow(siid, piid, value).status(status).description(description);
+        return new Shadow(siid, piid, value).status(status).description(description).timestamp(timestamp);
     }
 
     public static JsonArray encode(Collection<Shadow> shadows) {
@@ -66,6 +67,11 @@ public final class ShadowCodec {
             o.put("value", m.value());
         } else {
             o.put("description", m.description());
+        }
+
+        // 可选字段：为 null 不写键 —— 旧数据（无 timestamp）decode→encode 后仍与原文逐字相等
+        if (m.timestamp() != null) {
+            o.put("timestamp", m.timestamp());
         }
 
         return o;
