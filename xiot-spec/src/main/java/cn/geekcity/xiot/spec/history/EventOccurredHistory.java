@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 一条事件历史记录。字段与 service-event 落库的 EventHistory 同形。
+ * 一条事件历史记录。字段与 service-event 落库的 EventOccurredHistory 同形。
  *
  * @author ouyang
  */
-public class EventHistory {
+public class EventOccurredHistory {
 
     /** 记录时间（epoch 毫秒） */
     private Long timestamp;
@@ -19,7 +19,7 @@ public class EventHistory {
     /** 入参：参数序号 → 取值列表 */
     private Map<Integer, List<Object>> arguments;
 
-    public EventHistory(Long timestamp, String eid, String oid, Map<Integer, List<Object>> arguments) {
+    public EventOccurredHistory(Long timestamp, String eid, String oid, Map<Integer, List<Object>> arguments) {
         this.timestamp = timestamp;
         this.eid = eid;
         this.oid = oid;
@@ -30,7 +30,7 @@ public class EventHistory {
         return timestamp;
     }
 
-    public EventHistory timestamp(Long timestamp) {
+    public EventOccurredHistory timestamp(Long timestamp) {
         this.timestamp = timestamp;
         return this;
     }
@@ -39,7 +39,7 @@ public class EventHistory {
         return eid;
     }
 
-    public EventHistory eid(String eid) {
+    public EventOccurredHistory eid(String eid) {
         this.eid = eid;
         return this;
     }
@@ -48,7 +48,7 @@ public class EventHistory {
         return oid;
     }
 
-    public EventHistory oid(String oid) {
+    public EventOccurredHistory oid(String oid) {
         this.oid = oid;
         return this;
     }
@@ -57,7 +57,7 @@ public class EventHistory {
         return arguments;
     }
 
-    public EventHistory arguments(Map<Integer, List<Object>> arguments) {
+    public EventOccurredHistory arguments(Map<Integer, List<Object>> arguments) {
         this.arguments = arguments;
         return this;
     }
