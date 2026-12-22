@@ -1,0 +1,265 @@
+{
+  "type": "urn:xiot-spec:device:switch:00000001:loach:b4:1",
+  "description": {
+    "en-US": "three key switch",
+    "zh-TW": "三键开关",
+    "zh-CN": "三键开关"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:xiot-spec:service:device-information:00000002:loach:b4:1",
+      "description": {
+        "en-US": "Device Information",
+        "zh-TW": "設備信息",
+        "zh-CN": "设备信息"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:xiot-spec:property:firmware-revision:00000006:loach:b4:1",
+          "description": {
+            "en-US": "Firmware Revision",
+            "zh-TW": "固件版本",
+            "zh-CN": "固件版本"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:xiot-spec:property:manufacturer:00000003:loach:b4:1",
+          "description": {
+            "en-US": "Manufacturer",
+            "zh-TW": "製造商",
+            "zh-CN": "制造商"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:xiot-spec:property:model:00000004:loach:b4:1",
+          "description": {
+            "en-US": "Model",
+            "zh-TW": "型號",
+            "zh-CN": "型号"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:xiot-spec:property:serial-number:00000005:loach:b4:1",
+          "description": {
+            "en-US": "Serial Number",
+            "zh-TW": "序列號",
+            "zh-CN": "序列号"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:xiot-spec:property:software-revision:0000001f:loach:b4:1",
+          "description": {
+            "en-US": "Software revision",
+            "zh-TW": "軟件版本",
+            "zh-CN": "软件版本"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:xiot-spec:property:name:00000020:loach:b4:1",
+          "description": {
+            "en-US": "Name",
+            "zh-TW": "名称",
+            "zh-CN": "名称"
+          },
+          "format": "string",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 2,
+      "type": "urn:xiot-spec:service:switch:00000005:loach:b4:1",
+      "description": {
+        "en-US": "switch 1",
+        "zh-TW": "开关1",
+        "zh-CN": "开关1"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:xiot-spec:property:on:0000000b:loach:b4:1",
+          "description": {
+            "en-US": "on",
+            "zh-TW": "开关",
+            "zh-CN": "开关"
+          },
+          "format": "bool",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:xiot-spec:property:name:00000020:loach:b4:1",
+          "description": {
+            "en-US": "Name",
+            "zh-TW": "名称",
+            "zh-CN": "名称"
+          },
+          "format": "string",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:xiot-spec:service:switch:00000005:loach:b4:1",
+      "description": {
+        "en-US": "switch 2",
+        "zh-TW": "开关2",
+        "zh-CN": "开关2"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:xiot-spec:property:on:0000000b:loach:b4:1",
+          "description": {
+            "en-US": "on",
+            "zh-TW": "开关",
+            "zh-CN": "开关"
+          },
+          "format": "bool",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:xiot-spec:property:name:00000020:loach:b4:1",
+          "description": {
+            "en-US": "Name",
+            "zh-TW": "名称",
+            "zh-CN": "名称"
+          },
+          "format": "string",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:xiot-spec:service:switch:00000005:loach:b4:1",
+      "description": {
+        "en-US": "switch 3",
+        "zh-TW": "开关3",
+        "zh-CN": "开关3"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:xiot-spec:property:on:0000000b:loach:b4:1",
+          "description": {
+            "en-US": "on",
+            "zh-TW": "开关",
+            "zh-CN": "开关"
+          },
+          "format": "bool",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:xiot-spec:property:name:00000020:loach:b4:1",
+          "description": {
+            "en-US": "Name",
+            "zh-TW": "名称",
+            "zh-CN": "名称"
+          },
+          "format": "string",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 5,
+      "type": "urn:xiot-spec:service:switch:00000005:loach:b4:1",
+      "description": {
+        "en-US": "switch 4",
+        "zh-TW": "开关4",
+        "zh-CN": "开关4"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:xiot-spec:property:on:0000000b:loach:b4:1",
+          "description": {
+            "en-US": "on",
+            "zh-TW": "开关",
+            "zh-CN": "开关"
+          },
+          "format": "bool",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:xiot-spec:property:name:00000020:loach:b4:1",
+          "description": {
+            "en-US": "Name",
+            "zh-TW": "名称",
+            "zh-CN": "名称"
+          },
+          "format": "string",
+          "access": [
+            "read",
+            "write",
+            "notify"
+          ]
+        }
+      ]
+    }
+  ]
+}

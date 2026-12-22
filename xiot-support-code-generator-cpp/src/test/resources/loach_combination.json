@@ -1,0 +1,813 @@
+{
+  "type": "urn:dtu-spec:device:dtu:00000001:loach:yt4g01:1",
+  "description": {
+    "zh-CN": "Modbus传输单元"
+  },
+  "services": [
+    {
+      "iid": 1,
+      "type": "urn:dtu-spec:service:device-information:00008004:loach:yt4g01:1",
+      "description": {
+        "zh-CN": "设备信息"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:dtu-spec:property:firmware-revision:0000000a:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "固件版本"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:dtu-spec:property:model:0000000c:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "型号"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:dtu-spec:property:serial-number:0000000b:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "序列号"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:dtu-spec:property:manufacturer:0000000d:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "制造商"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 2,
+      "type": "urn:dtu-spec:service:modbus-polling-service:00008008:loach:yt4g01:1",
+      "description": {
+        "zh-CN": "Modbus轮询服务"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:dtu-spec:property:enabled:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "启用"
+          },
+          "format": "bool",
+          "access": []
+        },
+        {
+          "iid": 3,
+          "type": "urn:dtu-spec:property:function-code:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "功能码"
+          },
+          "format": "uint8",
+          "access": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:dtu-spec:property:interval:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "间隔时间"
+          },
+          "format": "uint16",
+          "access": [],
+          "unit": "seconds"
+        },
+        {
+          "iid": 5,
+          "type": "urn:dtu-spec:property:name:00000008:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "名称"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 6,
+          "type": "urn:dtu-spec:property:quantity:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "数量"
+          },
+          "format": "uint16",
+          "access": []
+        },
+        {
+          "iid": 7,
+          "type": "urn:dtu-spec:property:register-field:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "寄存器字段"
+          },
+          "format": "combination",
+          "access": [],
+          "members": [
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:dtu-spec:property:register-area:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "寄存器区"
+          },
+          "format": "uint8",
+          "access": [],
+          "value-list": [
+            {
+              "value": 1,
+              "description": {
+                "zh-CN": "线圈"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "zh-CN": "离散输入"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "zh-CN": "保持寄存器"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "zh-CN": "输入寄存器"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 9,
+          "type": "urn:dtu-spec:property:register-address:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "寄存器地址"
+          },
+          "format": "uint16",
+          "access": []
+        },
+        {
+          "iid": 10,
+          "type": "urn:dtu-spec:property:data-type:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "数据类型"
+          },
+          "format": "uint8",
+          "access": [],
+          "value-list": [
+            {
+              "value": 0,
+              "description": {
+                "zh-CN": "int16"
+              }
+            },
+            {
+              "value": 1,
+              "description": {
+                "zh-CN": "uint16"
+              }
+            },
+            {
+              "value": 2,
+              "description": {
+                "zh-CN": "int32"
+              }
+            },
+            {
+              "value": 3,
+              "description": {
+                "zh-CN": "uint32"
+              }
+            },
+            {
+              "value": 4,
+              "description": {
+                "zh-CN": "int64"
+              }
+            },
+            {
+              "value": 5,
+              "description": {
+                "zh-CN": "uint64"
+              }
+            },
+            {
+              "value": 6,
+              "description": {
+                "zh-CN": "float32"
+              }
+            },
+            {
+              "value": 10,
+              "description": {
+                "zh-CN": "string"
+              }
+            }
+          ]
+        },
+        {
+          "iid": 11,
+          "type": "urn:dtu-spec:property:slave-id:00000009:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "从站地址"
+          },
+          "format": "uint8",
+          "access": []
+        },
+        {
+          "iid": 12,
+          "type": "urn:dtu-spec:property:start-address:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "起始地址"
+          },
+          "format": "uint16",
+          "access": []
+        },
+        {
+          "iid": 13,
+          "type": "urn:dtu-spec:property:index:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "索引号"
+          },
+          "format": "uint8",
+          "access": []
+        },
+        {
+          "iid": 14,
+          "type": "urn:dtu-spec:property:reason:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "原因"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 15,
+          "type": "urn:dtu-spec:property:register-value:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "寄存器值"
+          },
+          "format": "combination",
+          "access": [],
+          "members": [
+            9,
+            8,
+            16
+          ]
+        },
+        {
+          "iid": 16,
+          "type": "urn:dtu-spec:property:value:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "值"
+          },
+          "format": "hex",
+          "access": []
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:dtu-spec:action:add-polling-task:000000b1:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "添加轮询任务"
+          },
+          "in": [
+            {
+              "piid": 2,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 3,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 4,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 5,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 6,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 7,
+              "repeat": [
+                1,
+                255
+              ]
+            },
+            {
+              "piid": 11,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 12,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": [
+            {
+              "piid": 13,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:dtu-spec:action:get-polling-task:000000b5:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "读取轮询任务"
+          },
+          "in": [
+            {
+              "piid": 13,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ],
+          "out": [
+            {
+              "piid": 2,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 3,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 4,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 6,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 7,
+              "repeat": [
+                1,
+                255
+              ]
+            },
+            {
+              "piid": 11,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 12,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 13,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:dtu-spec:action:get-polling-tasks:000000b6:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "读取所有轮询任务"
+          },
+          "out": [
+            {
+              "piid": 13,
+              "repeat": [
+                0,
+                255
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:dtu-spec:action:remove-polling-task:000000b4:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "删除轮询任务"
+          },
+          "in": [
+            {
+              "piid": 13,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:dtu-spec:action:update-polling-task:000000b3:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "修改轮询任务"
+          },
+          "in": [
+            {
+              "piid": 2,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 3,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 4,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 5,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 6,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 7,
+              "repeat": [
+                1,
+                255
+              ]
+            },
+            {
+              "piid": 11,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 12,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 13,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:dtu-spec:event:polling-failed:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "轮询失败"
+          },
+          "arguments": [
+            {
+              "piid": 11,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 13,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 14,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:dtu-spec:event:polling-succeeded:00000000:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "轮询成功"
+          },
+          "arguments": [
+            {
+              "piid": 11,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 13,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 15,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 3,
+      "type": "urn:dtu-spec:service:location:00008002:loach:yt4g01:1",
+      "description": {
+        "zh-CN": "位置服务"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:dtu-spec:property:latitude:00000002:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "纬度"
+          },
+          "format": "float",
+          "access": [
+            "read",
+            "notify"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:dtu-spec:property:longitude:00000001:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "经度"
+          },
+          "format": "float",
+          "access": [
+            "read",
+            "notify"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 4,
+      "type": "urn:dtu-spec:service:cellular-network:00008003:loach:yt4g01:1",
+      "description": {
+        "zh-CN": "蜂窝网络"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:dtu-spec:property:csq:00000004:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "信号强度"
+          },
+          "format": "int8",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 2,
+          "type": "urn:dtu-spec:property:imei:00000003:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "国际移动设备识别码"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "iid": 5,
+      "type": "urn:dtu-spec:service:upgrade-service:00000006:loach:yt4g01:1",
+      "description": {
+        "zh-CN": "升级服务"
+      },
+      "properties": [
+        {
+          "iid": 1,
+          "type": "urn:dtu-spec:property:firmware-md5:00000010:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "固件MD5"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 2,
+          "type": "urn:dtu-spec:property:firmware-revision:0000000a:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "固件版本"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:dtu-spec:property:firmware-size:0000000f:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "固件大小"
+          },
+          "format": "uint32",
+          "access": []
+        },
+        {
+          "iid": 4,
+          "type": "urn:dtu-spec:property:firmware-url:0000000e:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "固件地址"
+          },
+          "format": "string",
+          "access": []
+        },
+        {
+          "iid": 5,
+          "type": "urn:dtu-spec:property:progress:00000013:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "进度"
+          },
+          "format": "uint8",
+          "access": [],
+          "value-range": [
+            0,
+            100,
+            1
+          ],
+          "unit": "percentage"
+        }
+      ],
+      "actions": [
+        {
+          "iid": 1,
+          "type": "urn:dtu-spec:action:upgrade:000000a6:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "升级"
+          },
+          "in": [
+            {
+              "piid": 1,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 2,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 3,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "iid": 1,
+          "type": "urn:dtu-spec:event:upgrade-progress-changed:00000001:loach:yt4g01:1",
+          "description": {
+            "zh-CN": "升级进度发生变化"
+          },
+          "arguments": [
+            {
+              "piid": 1,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 2,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 3,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 4,
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            {
+              "piid": 5,
+              "repeat": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lifecycle": "released"
+}

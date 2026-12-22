@@ -2,6 +2,7 @@ package cn.geekcity.xiot.support.codegen.cli;
 
 import cn.geekcity.xiot.spec.instance.DeviceInstance;
 import cn.geekcity.xiot.support.codegen.cli.generator.ControlledCToDirectory;
+import cn.geekcity.xiot.support.codegen.cli.generator.ControlledCppToDirectory;
 import cn.geekcity.xiot.support.codegen.cli.generator.ControlledJavaToDirectory;
 import cn.geekcity.xiot.support.codegen.cli.generator.ControlledPythonToDirectory;
 import cn.geekcity.xiot.support.codegen.cli.generator.ControlledTsToDirectory;
@@ -39,7 +40,7 @@ public final class Main implements Callable<Integer> {
     String spec;
 
     @Option(names = "--lang", paramLabel = "<lang>", split = ",",
-            description = "目标语言，可重复或用逗号分隔：java、python、ts、c（默认 java）")
+            description = "目标语言，可重复或用逗号分隔：java、python、ts、c、cpp（默认 java）")
     List<String> langs = new ArrayList<>();
 
     @Option(names = "--role", paramLabel = "<role>",
@@ -50,7 +51,7 @@ public final class Main implements Callable<Integer> {
             description = "输出根目录（默认当前目录）")
     Path out = Paths.get(".");
 
-    private static final Set<String> LANGS = new HashSet<>(Arrays.asList("java", "python", "ts", "c"));
+    private static final Set<String> LANGS = new HashSet<>(Arrays.asList("java", "python", "ts", "c", "cpp"));
 
     public static void main(String[] args) {
         int code = new CommandLine(new Main()).execute(args);
@@ -75,7 +76,7 @@ public final class Main implements Callable<Integer> {
                             devices++;
                         }
                     } else if (wantDevice) {
-                        System.err.println("[warn] 语言 " + lang + " 不支持控制端，跳过 controller。");
+                        System.err.println("[warn] 语言 " + lang + " 不支持设备端，跳过 device。");
                     }
                     if (wantController && supportsController(lang)) {
                         generateController(lang, base, instance);
@@ -126,6 +127,8 @@ public final class Main implements Callable<Integer> {
                 return new ControlledTsToDirectory(sink).createFiles(instance) != null ? 1 : 0;
             case "c":
                 return new ControlledCToDirectory(sink).createFiles(instance) != null ? 1 : 0;
+            case "cpp":
+                return new ControlledCppToDirectory(sink).createFiles(instance) != null ? 1 : 0;
             default:
                 throw new IllegalStateException("不可到达: " + lang);
         }
@@ -150,7 +153,7 @@ public final class Main implements Callable<Integer> {
         for (String raw : langs) {
             String lang = raw.trim().toLowerCase();
             if (!LANGS.contains(lang)) {
-                System.err.println("[error] 不支持的语言: " + lang + "（可选 java/python/ts/c）");
+                System.err.println("[error] 不支持的语言: " + lang + "（可选 java/python/ts/c/cpp）");
                 throw new IllegalArgumentException("不支持的 --lang: " + lang);
             }
             if (!result.contains(lang)) {
@@ -169,7 +172,7 @@ public final class Main implements Callable<Integer> {
     }
 
     private static boolean supportsDevice(String lang) {
-        return "java".equals(lang) || "python".equals(lang) || "ts".equals(lang) || "c".equals(lang);
+        return "java".equals(lang) || "python".equals(lang) || "ts".equals(lang) || "c".equals(lang) || "cpp".equals(lang);
     }
 
     private static boolean supportsController(String lang) {

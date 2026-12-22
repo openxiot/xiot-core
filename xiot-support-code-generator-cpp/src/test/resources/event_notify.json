@@ -1,0 +1,123 @@
+{
+  "type": "urn:xiot-spec:device:gateway:0000A002:loach:event-demo:1",
+  "description": {
+    "en-US": "Event occurrence notification demo",
+    "zh-CN": "事件通知演示"
+  },
+  "services": [
+    {
+      "iid": 5,
+      "type": "urn:xiot-spec:service:upgrade-service:00000009:loach:event-demo:1",
+      "description": {
+        "en-US": "Upgrade Service",
+        "zh-CN": "升级服务"
+      },
+      "properties": [
+        {
+          "iid": 2,
+          "type": "urn:xiot-spec:property:firmware-size:00000513:loach:event-demo:1",
+          "description": {
+            "en-US": "Firmware Size",
+            "zh-CN": "固件大小"
+          },
+          "format": "uint32",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 3,
+          "type": "urn:xiot-spec:property:firmware-md5:00000514:loach:event-demo:1",
+          "description": {
+            "en-US": "Firmware MD5",
+            "zh-CN": "固件 MD5"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 4,
+          "type": "urn:xiot-spec:property:firmware-revision:00000515:loach:event-demo:1",
+          "description": {
+            "en-US": "Firmware Revision",
+            "zh-CN": "固件版本"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 5,
+          "type": "urn:xiot-spec:property:firmware-url:00000517:loach:event-demo:1",
+          "description": {
+            "en-US": "Firmware URL",
+            "zh-CN": "固件下载地址"
+          },
+          "format": "string",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 6,
+          "type": "urn:xiot-spec:property:progress:00000516:loach:event-demo:1",
+          "description": {
+            "en-US": "Progress",
+            "zh-CN": "进度"
+          },
+          "format": "uint8",
+          "access": [
+            "read",
+            "notify"
+          ]
+        },
+        {
+          "iid": 7,
+          "type": "urn:xiot-spec:property:verify:00000518:loach:event-demo:1",
+          "description": {
+            "en-US": "Verify",
+            "zh-CN": "校验结果"
+          },
+          "format": "bool",
+          "access": [
+            "read"
+          ]
+        },
+        {
+          "iid": 8,
+          "type": "urn:xiot-spec:property:factor:00000519:loach:event-demo:1",
+          "description": {
+            "en-US": "Factor",
+            "zh-CN": "系数"
+          },
+          "format": "float",
+          "access": [
+            "read"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "iid": 2,
+          "type": "urn:xiot-spec:event:upgrade-progress-changed:00005004:loach:event-demo:1",
+          "description": {
+            "en-US": "Upgrade progress changed",
+            "zh-CN": "升级进度发生变化"
+          },
+          "arguments": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

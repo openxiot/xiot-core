@@ -31,6 +31,7 @@ dependencies {
     implementation project(":xiot-support-code-generator-python")
     implementation project(":xiot-support-code-generator-ts")
     implementation project(":xiot-support-code-generator-c")
+    implementation project(":xiot-support-code-generator-cpp")
     implementation project(":xiot-spec-codec-vertx")
 
     implementation "info.picocli:picocli:4.7.6"
