@@ -1,0 +1,16 @@
+{
+  "type": "urn:xiot-spec:property:result:00000001",
+  "description": "result",
+  "format": "bool",
+  "access": ["read", "notify"],
+  "value-list": [
+    {
+      "value": true,
+      "description": "SUCCESS"
+    },
+    {
+      "value": false,
+      "description": "FAILURE"
+    }
+  ]
+}

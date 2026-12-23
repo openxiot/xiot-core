@@ -4,6 +4,7 @@ import cn.geekcity.xiot.spec.definition.property.data.DataFormat;
 import cn.geekcity.xiot.support.code.generator.python.device.common.ftl.DescriptionFtl;
 import cn.geekcity.xiot.support.code.generator.common.utils.SpecTypeUtils;
 import cn.geekcity.xiot.spec.constant.Spec;
+import cn.geekcity.xiot.spec.definition.property.ValueDefinition;
 import cn.geekcity.xiot.spec.definition.property.ValueLength;
 import cn.geekcity.xiot.spec.definition.property.ValueList;
 import cn.geekcity.xiot.spec.definition.property.ValueRange;
@@ -179,6 +180,28 @@ public abstract class AbstractPropertyFtl extends SourceFtl {
 
     public List<DescriptionFtl> descriptions() {
         return DescriptionFtl.from(property.description());
+    }
+
+    public String valueListLiteral(ValueDefinition<?> definition) {
+        Object raw = definition.value().rawValue();
+        if (raw instanceof Boolean) {
+            return ((Boolean) raw) ? "True" : "False";
+        }
+        if (raw instanceof String) {
+            return "\"" + raw + "\"";
+        }
+        return String.valueOf(raw);
+    }
+
+    public List<String> valueListLiterals() {
+        List<String> literals = new ArrayList<>();
+        if (!(property.constraintValue() instanceof ValueList)) {
+            return literals;
+        }
+        for (ValueDefinition<?> definition : ((ValueList<?>) property.constraintValue()).values()) {
+            literals.add(valueListLiteral(definition));
+        }
+        return literals;
     }
 
     public String comment() {

@@ -81,7 +81,7 @@ class ${className}(PropertyControlled[${pythonFormat}]):
             "${k}": "${v}",
         </#list>
         }
-        value_list.append(ValueDefinition(fmt = DataFormat.${dataFormat}, raw_value = ${item.value()}, description = desc_${item?index}))
+        value_list.append(ValueDefinition(fmt = DataFormat.${dataFormat}, raw_value = ${valueListLiterals[item?index]}, description = desc_${item?index}))
 
     </#list>
         self.constraint_value = ValueList(value_list)

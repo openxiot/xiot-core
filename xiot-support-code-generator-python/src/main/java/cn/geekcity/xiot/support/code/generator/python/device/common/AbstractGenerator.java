@@ -105,6 +105,7 @@ public abstract class AbstractGenerator implements FileHandler {
         dataModel.put("gettable", f.readable());
         dataModel.put("constraintType", f.constraintType());
         dataModel.put("constraintValue", f.property().constraintValue());
+        dataModel.put("valueListLiterals", f.valueListLiterals());
         dataModel.put("members", f.property().members());
 
         if (f.hasDefaultValue()) {
