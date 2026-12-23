@@ -133,6 +133,12 @@ public final class CNaming {
                 return "FORMAT_COMBINATION";
             case TIMESTAMP:
                 return "FORMAT_TIMESTAMP";
+            case BITMAP8:
+                return "FORMAT_BITMAP8";
+            case BITMAP16:
+                return "FORMAT_BITMAP16";
+            case BITMAP32:
+                return "FORMAT_BITMAP32";
             default:
                 return "FORMAT_UNDEFINED";
         }

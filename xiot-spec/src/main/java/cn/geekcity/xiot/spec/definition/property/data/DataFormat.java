@@ -26,6 +26,9 @@ public enum DataFormat {
     COMBINATION("combination"),
     ARRAY("array"),
     TIMESTAMP("timestamp"),
+    BITMAP8("8-bitmap"),
+    BITMAP16("16-bitmap"),
+    BITMAP32("32-bitmap"),
     ;
 
     private static final String TAG = "DataFormat";
@@ -97,6 +100,15 @@ public enum DataFormat {
             case TIMESTAMP:
                 return (value.getClass() == Vtimestamp.class);
 
+            case BITMAP8:
+                return (value.getClass() == Vbitmap8.class);
+
+            case BITMAP16:
+                return (value.getClass() == Vbitmap16.class);
+
+            case BITMAP32:
+                return (value.getClass() == Vbitmap32.class);
+
             default:
                 break;
         }
@@ -143,7 +155,12 @@ public enum DataFormat {
                 return "array";
 
             case TIMESTAMP:
+            case BITMAP32:
                 return "long";
+
+            case BITMAP8:
+            case BITMAP16:
+                return "int";
 
             default:
                 return "unknown";
@@ -165,7 +182,12 @@ public enum DataFormat {
             case UINT32:
             case INT64:
             case TIMESTAMP:
+            case BITMAP32:
                 return "Long";
+
+            case BITMAP8:
+            case BITMAP16:
+                return "Integer";
 
             case FLOAT:
                 return "Double";
@@ -233,6 +255,15 @@ public enum DataFormat {
             case TIMESTAMP:
                 return Vtimestamp.class;
 
+            case BITMAP8:
+                return Vbitmap8.class;
+
+            case BITMAP16:
+                return Vbitmap16.class;
+
+            case BITMAP32:
+                return Vbitmap32.class;
+
             default:
                 throw new RuntimeException("DataFormat invalid");
         }
@@ -254,6 +285,9 @@ public enum DataFormat {
             case INT32:
             case INT64:
             case TIMESTAMP:
+            case BITMAP8:
+            case BITMAP16:
+            case BITMAP32:
                 v = Long.valueOf(string);
                 break;
 
@@ -346,6 +380,18 @@ public enum DataFormat {
                 v = new Vtimestamp();
                 break;
 
+            case BITMAP8:
+                v = new Vbitmap8();
+                break;
+
+            case BITMAP16:
+                v = new Vbitmap16();
+                break;
+
+            case BITMAP32:
+                v = new Vbitmap32();
+                break;
+
             default:
                 throw new IllegalArgumentException("createObjectValue failed, invalid type");
         }
@@ -415,6 +461,18 @@ public enum DataFormat {
 
             case TIMESTAMP:
                 v = Vtimestamp.valueOf(value);
+                break;
+
+            case BITMAP8:
+                v = Vbitmap8.valueOf(value);
+                break;
+
+            case BITMAP16:
+                v = Vbitmap16.valueOf(value);
+                break;
+
+            case BITMAP32:
+                v = Vbitmap32.valueOf(value);
                 break;
 
             default:

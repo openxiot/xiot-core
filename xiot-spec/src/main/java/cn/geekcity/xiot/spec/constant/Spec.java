@@ -24,6 +24,7 @@ public interface Spec {
     String OUT = "out";
     String ARGUMENTS = "arguments";
     String VALUE = "value";
+    String BIT = "bit";
     String UNIT = "unit";
     String PIID = "piid";
     String PROPERTY = "property";

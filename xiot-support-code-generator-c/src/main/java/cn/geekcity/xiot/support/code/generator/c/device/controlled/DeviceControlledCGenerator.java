@@ -284,6 +284,9 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                     return "JsonArray_AddString(" + arrayRef + ", " + valueRef + ")";
                 case FLOAT:
                     return "JsonArray_AddFloat(" + arrayRef + ", (double) " + valueRef + ")";
+                case BITMAP8:
+                case BITMAP16:
+                case BITMAP32:
                 default:
                     return "JsonArray_AddInteger(" + arrayRef + ", (int32_t) " + valueRef + ")";
             }
@@ -316,6 +319,9 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                     return "JsonObject_PutString(" + objectRef + ", " + key + ", " + valueRef + ")";
                 case FLOAT:
                     return "JsonObject_PutFloat(" + objectRef + ", " + key + ", (double) " + valueRef + ")";
+                case BITMAP8:
+                case BITMAP16:
+                case BITMAP32:
                 default:
                     return "JsonObject_PutInteger(" + objectRef + ", " + key + ", (int32_t) " + valueRef + ")";
             }
@@ -436,6 +442,12 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                     return "int64_t";
                 case TIMESTAMP:
                     return "int64_t";
+                case BITMAP8:
+                    return "uint8_t";
+                case BITMAP16:
+                    return "uint16_t";
+                case BITMAP32:
+                    return "uint32_t";
                 case COMBINATION:
                     return combinationStructName;
                 default:
@@ -477,6 +489,9 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                     return "JsonString_GetValue(" + valueRef + "->data.string)";
                 case FLOAT:
                     return "(float) JsonNumber_GetFloat(" + valueRef + "->data.number)";
+                case BITMAP8:
+                case BITMAP16:
+                case BITMAP32:
                 default:
                     /* JsonNumber_GetInteger 返回 int32_t，显式转型避免 -Wconversion 告警 */
                     return "(" + implType() + ") JsonNumber_GetInteger(" + valueRef + "->data.number)";
@@ -531,6 +546,9 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
                     return "JsonValue_NewString(" + valueExpr + ")";
                 case FLOAT:
                     return "JsonValue_NewFloat(" + valueExpr + ")";
+                case BITMAP8:
+                case BITMAP16:
+                case BITMAP32:
                 default:
                     return "JsonValue_NewInteger(" + valueExpr + ")";
             }

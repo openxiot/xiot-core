@@ -4,6 +4,10 @@ import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.property.ValueDefinition;
 import cn.geekcity.xiot.spec.definition.property.ValueList;
 import cn.geekcity.xiot.spec.definition.property.data.DataFormat;
+import cn.geekcity.xiot.spec.definition.property.data.DataValue;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap8;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap16;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap32;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 
@@ -33,13 +37,27 @@ public final class ValueListCodec {
     }
 
     private static <T> ValueDefinition<T> decode(DataFormat format, JsonObject object) {
-        return new ValueDefinition<>(format, object.getValue(Spec.VALUE), DescriptionCodec.decode(object.getValue(Spec.DESCRIPTION)));
+        Object value = object.getValue(Spec.VALUE);
+        if (value == null && object.containsKey(Spec.BIT)) {
+            value = object.getValue(Spec.BIT);
+        }
+        return new ValueDefinition<>(format, value, DescriptionCodec.decode(object.getValue(Spec.DESCRIPTION)));
     }
 
     public static <T> JsonArray encode(ValueList<T> list) {
-        return new JsonArray(list.values().stream().map(x -> new JsonObject()
-                .put(Spec.VALUE, x.value().rawValue())
-                .put(Spec.DESCRIPTION, DescriptionCodec.encode(x.description())))
-                .collect(Collectors.toList()));
+        return new JsonArray(list.values().stream().map(x -> {
+            JsonObject o = new JsonObject();
+            if (isBitmap(x.value())) {
+                o.put(Spec.BIT, x.value().rawValue());
+            } else {
+                o.put(Spec.VALUE, x.value().rawValue());
+            }
+            o.put(Spec.DESCRIPTION, DescriptionCodec.encode(x.description()));
+            return o;
+        }).collect(Collectors.toList()));
+    }
+
+    private static boolean isBitmap(DataValue<?> value) {
+        return value instanceof Vbitmap8 || value instanceof Vbitmap16 || value instanceof Vbitmap32;
     }
 }

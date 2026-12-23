@@ -1,0 +1,24 @@
+{
+  "type": "urn:xiot-spec:property:capability-flags:00000003",
+  "description": "Capability Flags",
+  "format": "32-bitmap",
+  "access": ["read", "write"],
+  "value-list": [
+    {
+      "bit": 0,
+      "description": "Remote control"
+    },
+    {
+      "bit": 15,
+      "description": "Voice control"
+    },
+    {
+      "bit": 16,
+      "description": "Automatic mode"
+    },
+    {
+      "bit": 31,
+      "description": "Factory reset"
+    }
+  ]
+}

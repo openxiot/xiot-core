@@ -21,6 +21,13 @@ public class PropertyDefinitionCodecTest {
         decode("/definition/properties/homekit");
     }
 
+    @Test
+    public void testBitmap() throws URISyntaxException, IOException {
+        decode("/definition/properties/bitmap8");
+        decode("/definition/properties/bitmap16");
+        decode("/definition/properties/bitmap32");
+    }
+
     private void decode(String resource) throws URISyntaxException, IOException {
         String homePath = System.getProperty("user.dir");
         homePath = homePath.substring(0, homePath.lastIndexOf(File.separator)) + "/resources/spec" + resource;

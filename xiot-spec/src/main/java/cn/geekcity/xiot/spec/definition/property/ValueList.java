@@ -1,6 +1,9 @@
 package cn.geekcity.xiot.spec.definition.property;
 
 import cn.geekcity.xiot.spec.definition.property.data.DataValue;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap8;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap16;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap32;
 
 import java.util.List;
 
@@ -14,6 +17,20 @@ public class ValueList<T> implements ConstraintValue<T> {
 
     @Override
     public boolean validate(DataValue<T> value) {
+        if (isBitmap(value)) {
+            long raw = bitmapValue(value);
+            long defined = 0;
+            for (ValueDefinition<T> v : values) {
+                if (v.value() != null && v.value().rawValue() instanceof Number) {
+                    long bit = ((Number) v.value().rawValue()).longValue();
+                    if (bit >= 0 && bit < 64) {
+                        defined |= (1L << bit);
+                    }
+                }
+            }
+            return (raw & ~defined) == 0;
+        }
+
         for (ValueDefinition<T> v : values) {
             if (v.value().equals(value)) {
                 return true;
@@ -21,6 +38,22 @@ public class ValueList<T> implements ConstraintValue<T> {
         }
 
         return false;
+    }
+
+    private boolean isBitmap(DataValue<T> value) {
+        return value instanceof Vbitmap8 || value instanceof Vbitmap16 || value instanceof Vbitmap32;
+    }
+
+    private long bitmapValue(DataValue<T> value) {
+        if (value instanceof Vbitmap8) {
+            return ((Vbitmap8) value).rawValue();
+        }
+
+        if (value instanceof Vbitmap16) {
+            return ((Vbitmap16) value).rawValue();
+        }
+
+        return ((Vbitmap32) value).rawValue();
     }
 
     public List<ValueDefinition<T>> values() {

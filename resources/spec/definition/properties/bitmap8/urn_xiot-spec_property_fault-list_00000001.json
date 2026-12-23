@@ -1,0 +1,20 @@
+{
+  "type": "urn:xiot-spec:property:fault-list:00000001",
+  "description": "Fault List",
+  "format": "8-bitmap",
+  "access": ["read", "notify"],
+  "value-list": [
+    {
+      "bit": 0,
+      "description": "Temperature sensor fault"
+    },
+    {
+      "bit": 1,
+      "description": "Humidity sensor fault"
+    },
+    {
+      "bit": 2,
+      "description": "Fan fault"
+    }
+  ]
+}

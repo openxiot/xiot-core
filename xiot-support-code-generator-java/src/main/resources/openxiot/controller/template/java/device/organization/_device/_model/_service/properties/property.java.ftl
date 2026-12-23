@@ -39,7 +39,7 @@ public class ${className} extends PropertyController<${javaFormat}> {
         </#list>
 
         <#if constraintType == "value-range">
-        super.constraintValue(new ValueRange<>(DataFormat.${dataFormat}, ${constraintValue.minValue().rawValue()}, ${constraintValue.maxValue().rawValue()}<#if dataFormat == "UINT32" && constraintValue.maxValue().rawValue()?is_number && constraintValue.maxValue().rawValue()?long gt 2147483647>L</#if>, ${constraintValue.stepValue().rawValue()}));
+        super.constraintValue(new ValueRange<>(DataFormat.${dataFormat}, ${constraintValue.minValue().rawValue()}, ${constraintValue.maxValue().rawValue()}<#if (dataFormat == "UINT32" || dataFormat == "BITMAP32") && constraintValue.maxValue().rawValue()?is_number && constraintValue.maxValue().rawValue()?long gt 2147483647>L</#if>, ${constraintValue.stepValue().rawValue()}));
         <#elseif constraintType == "value-list">
         List<ValueDefinition<${javaFormat}>> valueList = new ArrayList<>();
         <#list constraintValue.values() as item >

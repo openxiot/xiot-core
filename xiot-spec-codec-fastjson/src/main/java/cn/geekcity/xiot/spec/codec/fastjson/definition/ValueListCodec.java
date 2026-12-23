@@ -6,6 +6,10 @@ import cn.geekcity.xiot.spec.constant.Spec;
 import cn.geekcity.xiot.spec.definition.property.ValueDefinition;
 import cn.geekcity.xiot.spec.definition.property.ValueList;
 import cn.geekcity.xiot.spec.definition.property.data.DataFormat;
+import cn.geekcity.xiot.spec.definition.property.data.DataValue;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap8;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap16;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap32;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +39,11 @@ public final class ValueListCodec {
     }
 
     private static <T> ValueDefinition<T> decode(DataFormat format, JSONObject object) {
-        return new ValueDefinition<>(format, object.get(Spec.VALUE), DescriptionCodec.decode(object.get(Spec.DESCRIPTION)));
+        Object value = object.get(Spec.VALUE);
+        if (value == null && object.containsKey(Spec.BIT)) {
+            value = object.get(Spec.BIT);
+        }
+        return new ValueDefinition<>(format, value, DescriptionCodec.decode(object.get(Spec.DESCRIPTION)));
     }
 
     public static <T> JSONArray encode(ValueList<T> list) {
@@ -43,12 +51,20 @@ public final class ValueListCodec {
 
         for (ValueDefinition<T> x : list.values()) {
             JSONObject o = new JSONObject();
-            o.put(Spec.VALUE, x.value().rawValue());
+            if (isBitmap(x.value())) {
+                o.put(Spec.BIT, x.value().rawValue());
+            } else {
+                o.put(Spec.VALUE, x.value().rawValue());
+            }
             o.put(Spec.DESCRIPTION, DescriptionCodec.encode(x.description()));
 
             array.add(o);
         }
 
         return array;
+    }
+
+    private static boolean isBitmap(DataValue<?> value) {
+        return value instanceof Vbitmap8 || value instanceof Vbitmap16 || value instanceof Vbitmap32;
     }
 }

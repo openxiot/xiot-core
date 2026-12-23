@@ -488,10 +488,13 @@ public abstract class DeviceControlledCppGenerator implements FileHandler {
             case INT8:
             case INT16:
             case INT32:
+            case BITMAP8:
+            case BITMAP16:
                 return "int";
             case UINT32:
             case INT64:
             case TIMESTAMP:
+            case BITMAP32:
                 return "int64_t";
             case FLOAT:
                 return "double";
@@ -537,10 +540,13 @@ public abstract class DeviceControlledCppGenerator implements FileHandler {
             case INT8:
             case INT16:
             case INT32:
+            case BITMAP8:
+            case BITMAP16:
                 return "::xiot::generated::intValue(" + jsonExpr + ")";
             case UINT32:
             case INT64:
             case TIMESTAMP:
+            case BITMAP32:
                 return "::xiot::generated::longValue(" + jsonExpr + ")";
             case FLOAT:
                 return "::xiot::generated::doubleValue(" + jsonExpr + ")";
