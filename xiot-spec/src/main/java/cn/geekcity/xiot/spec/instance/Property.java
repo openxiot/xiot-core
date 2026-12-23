@@ -120,6 +120,22 @@ public class Property<T> implements Comparable<Property<T>> {
         access.setNotifiable(notifiable);
     }
 
+    public boolean argument() {
+        return access.isArgument();
+    }
+
+    public void argument(boolean argument) {
+        access.setArgument(argument);
+    }
+
+    public boolean scene() {
+        return access.isScene();
+    }
+
+    public void scene(boolean scene) {
+        access.setScene(scene);
+    }
+
     public PropertyType type() {
         return type;
     }

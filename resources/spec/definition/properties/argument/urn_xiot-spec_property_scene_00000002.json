@@ -1,0 +1,6 @@
+{
+  "type": "urn:xiot-spec:property:scene:00000002",
+  "description": "Scene Property",
+  "format": "string",
+  "access": ["scene"]
+}

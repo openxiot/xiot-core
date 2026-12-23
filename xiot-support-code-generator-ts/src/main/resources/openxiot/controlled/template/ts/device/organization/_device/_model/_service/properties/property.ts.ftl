@@ -57,7 +57,7 @@ export class ${className} extends PropertyControlled {
             new PropertyType(${className}.TYPE),
             new Map<string, string>(),
             DataFormat.${dataFormat},
-            Access.of(${readable}, ${writable}, ${notifiable})
+            Access.of(${readable}, ${writable}, ${notifiable}, ${argument}, ${scene})
         ));
 
         <#list descriptions as d>

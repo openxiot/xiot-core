@@ -19,6 +19,7 @@ public class PropertyDefinitionCodecTest {
         decode("/definition/properties/miot");
         decode("/definition/properties/xiot");
         decode("/definition/properties/homekit");
+        decode("/definition/properties/argument");
     }
 
     @Test

@@ -155,6 +155,14 @@ public abstract class AbstractPropertyFtl extends SourceFtl {
         return property.notifiable();
     }
 
+    public boolean argument() {
+        return property.argument();
+    }
+
+    public boolean scene() {
+        return property.scene();
+    }
+
     public boolean hasDefaultValue() {
         return property.defaultValue() != null;
     }

@@ -1,0 +1,6 @@
+{
+  "type": "urn:xiot-spec:property:argument:00000001",
+  "description": "Argument Property",
+  "format": "string",
+  "access": ["argument"]
+}

@@ -52,7 +52,7 @@ export class ${className} extends PropertyController {
     public static TYPE = "${propertyType}";
 
     public constructor() {
-        super(new Property(${className}.IID, new PropertyType(${className}.TYPE), new Map<string, string>(), DataFormat.${dataFormat}, Access.of(${readable}, ${writable}, ${notifiable})));
+        super(new Property(${className}.IID, new PropertyType(${className}.TYPE), new Map<string, string>(), DataFormat.${dataFormat}, Access.of(${readable}, ${writable}, ${notifiable}, ${argument}, ${scene})));
 
         <#list descriptions as d>
         this.description.set("${d.name()}", "${d.value()}");

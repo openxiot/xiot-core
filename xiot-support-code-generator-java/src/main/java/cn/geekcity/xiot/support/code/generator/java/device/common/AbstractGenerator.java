@@ -87,6 +87,8 @@ public abstract class AbstractGenerator implements FileHandler {
         dataModel.put("writable", Boolean.toString(f.writable()));
         dataModel.put("readable", Boolean.toString(f.readable()));
         dataModel.put("notifiable", Boolean.toString(f.notifiable()));
+        dataModel.put("argument", Boolean.toString(f.argument()));
+        dataModel.put("scene", Boolean.toString(f.scene()));
         dataModel.put("settable", f.writable());
         dataModel.put("gettable", f.readable());
         dataModel.put("constraintType", f.constraintType());

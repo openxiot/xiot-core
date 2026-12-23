@@ -91,6 +91,8 @@ public abstract class AbstractGenerator {
         dataModel.put("writable", f.writable() ? "true" : "false");
         dataModel.put("readable", f.readable() ? "true" : "false");
         dataModel.put("notifiable", f.notifiable() ? "true" : "false");
+        dataModel.put("argument", f.argument() ? "true" : "false");
+        dataModel.put("scene", f.scene() ? "true" : "false");
         dataModel.put("settable", f.writable());
         dataModel.put("gettable", f.readable());
         dataModel.put("constraintType", f.constraintType());
@@ -156,6 +158,8 @@ public abstract class AbstractGenerator {
         dataModel.put("writable", f.writable() ? "true" : "false");
         dataModel.put("readable", f.readable() ? "true" : "false");
         dataModel.put("notifiable", f.notifiable() ? "true" : "false");
+        dataModel.put("argument", f.argument() ? "true" : "false");
+        dataModel.put("scene", f.scene() ? "true" : "false");
         dataModel.put("settable", f.writable());
         dataModel.put("gettable", f.readable());
         dataModel.put("constraintType", f.constraintType());

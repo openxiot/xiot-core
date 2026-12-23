@@ -145,35 +145,52 @@ public final class CNaming {
     }
 
     /**
-     * read/write/notify -&gt; ACCESS_* 宏（read-only 为 ACCESS_READ，组合位为 RW/RN/WN/RWN）
+     * read/write/notify/argument/scene -&gt; ACCESS_* 宏（read-only 为 ACCESS_READ，组合位为 RW/RN/WN/RWN）
      *
      * @param writable   是否可写
      * @param readable   是否可读
      * @param notifiable 是否可通知
-     * @return ACCESS_* 宏名，三项全不可用时为 "NONE"
+     * @param argument   是否为参数
+     * @param scene      是否为场景
+     * @return ACCESS_* 宏表达式，五项全不可用时为 "0"
      */
-    public static String access(boolean writable, boolean readable, boolean notifiable) {
+    public static String access(boolean writable, boolean readable, boolean notifiable,
+                                boolean argument, boolean scene) {
+        String base;
         if (readable && writable && notifiable) {
-            return "ACCESS_RWN";
+            base = "ACCESS_RWN";
+        } else if (readable && writable) {
+            base = "ACCESS_RW";
+        } else if (readable && notifiable) {
+            base = "ACCESS_RN";
+        } else if (writable && notifiable) {
+            base = "ACCESS_WN";
+        } else if (readable) {
+            base = "ACCESS_READ";
+        } else if (writable) {
+            base = "ACCESS_WRITE";
+        } else if (notifiable) {
+            base = "ACCESS_NOTIFY";
+        } else {
+            base = "";
         }
-        if (readable && writable) {
-            return "ACCESS_RW";
+
+        StringBuilder result = new StringBuilder();
+        if (!base.isEmpty()) {
+            result.append(base);
         }
-        if (readable && notifiable) {
-            return "ACCESS_RN";
+        if (argument) {
+            if (result.length() > 0) {
+                result.append(" | ");
+            }
+            result.append("ACCESS_ARGUMENT");
         }
-        if (writable && notifiable) {
-            return "ACCESS_WN";
+        if (scene) {
+            if (result.length() > 0) {
+                result.append(" | ");
+            }
+            result.append("ACCESS_SCENE");
         }
-        if (readable) {
-            return "ACCESS_READ";
-        }
-        if (writable) {
-            return "ACCESS_WRITE";
-        }
-        if (notifiable) {
-            return "ACCESS_NOTIFY";
-        }
-        return "0";
+        return result.length() == 0 ? "0" : result.toString();
     }
 }

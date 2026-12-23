@@ -91,6 +91,14 @@ public abstract class AbstractPropertyGroupFtl {
         return property.notifiable();
     }
 
+    public boolean argument() {
+        return property.argument();
+    }
+
+    public boolean scene() {
+        return property.scene();
+    }
+
     public List<DescriptionFtl> descriptions() {
         return DescriptionFtl.from(property.description());
     }
