@@ -23,6 +23,7 @@ public class PropertyDefinition<T> extends WithLifecycle {
     private Access access = new Access();
     private ConstraintValue<T> constraintValue;
     private String unit;
+    private Number scale;
     private List<PropertyType> members = new ArrayList<>();
     private ElementDefinition element;
 
@@ -124,6 +125,14 @@ public class PropertyDefinition<T> extends WithLifecycle {
 
     public void unit(String unit) {
         this.unit = unit;
+    }
+
+    public Number scale() {
+        return scale;
+    }
+
+    public void scale(Number scale) {
+        this.scale = scale;
     }
 
     public List<PropertyType> members() {

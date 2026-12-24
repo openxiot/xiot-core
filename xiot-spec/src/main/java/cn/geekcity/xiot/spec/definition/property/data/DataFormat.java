@@ -29,6 +29,11 @@ public enum DataFormat {
     BITMAP8("8-bitmap"),
     BITMAP16("16-bitmap"),
     BITMAP32("32-bitmap"),
+
+    BITMASK8("bitmask8"),
+    BITMASK16("bitmask16"),
+    SCALE16("scale16"),
+    SCALE32("scale32"),
     ;
 
     private static final String TAG = "DataFormat";
@@ -41,6 +46,10 @@ public enum DataFormat {
     @Override
     public String toString() {
         return string;
+    }
+
+    public boolean requiresScale() {
+        return this == SCALE16 || this == SCALE32;
     }
 
     public static DataFormat from(String s) throws IllegalArgumentException {
@@ -109,6 +118,18 @@ public enum DataFormat {
             case BITMAP32:
                 return (value.getClass() == Vbitmap32.class);
 
+            case BITMASK8:
+                return (value.getClass() == Vbitmask8.class);
+
+            case BITMASK16:
+                return (value.getClass() == Vbitmask16.class);
+
+            case SCALE16:
+                return (value.getClass() == Vscale16.class);
+
+            case SCALE32:
+                return (value.getClass() == Vscale32.class);
+
             default:
                 break;
         }
@@ -135,9 +156,11 @@ public enum DataFormat {
             case INT8:
             case INT16:
             case INT32:
+            case SCALE16:
                 return "int";
 
             case INT64:
+            case SCALE32:
                 return "long";
 
             case FLOAT:
@@ -160,6 +183,8 @@ public enum DataFormat {
 
             case BITMAP8:
             case BITMAP16:
+            case BITMASK8:
+            case BITMASK16:
                 return "int";
 
             default:
@@ -177,16 +202,20 @@ public enum DataFormat {
             case INT8:
             case INT16:
             case INT32:
+            case SCALE16:
                 return "Integer";
 
             case UINT32:
             case INT64:
             case TIMESTAMP:
             case BITMAP32:
+            case SCALE32:
                 return "Long";
 
             case BITMAP8:
             case BITMAP16:
+            case BITMASK8:
+            case BITMASK16:
                 return "Integer";
 
             case FLOAT:
@@ -264,6 +293,18 @@ public enum DataFormat {
             case BITMAP32:
                 return Vbitmap32.class;
 
+            case BITMASK8:
+                return Vbitmask8.class;
+
+            case BITMASK16:
+                return Vbitmask16.class;
+
+            case SCALE16:
+                return Vscale16.class;
+
+            case SCALE32:
+                return Vscale32.class;
+
             default:
                 throw new RuntimeException("DataFormat invalid");
         }
@@ -288,6 +329,10 @@ public enum DataFormat {
             case BITMAP8:
             case BITMAP16:
             case BITMAP32:
+            case BITMASK8:
+            case BITMASK16:
+            case SCALE16:
+            case SCALE32:
                 v = Long.valueOf(string);
                 break;
 
@@ -392,6 +437,22 @@ public enum DataFormat {
                 v = new Vbitmap32();
                 break;
 
+            case BITMASK8:
+                v = new Vbitmask8();
+                break;
+
+            case BITMASK16:
+                v = new Vbitmask16();
+                break;
+
+            case SCALE16:
+                v = new Vscale16();
+                break;
+
+            case SCALE32:
+                v = new Vscale32();
+                break;
+
             default:
                 throw new IllegalArgumentException("createObjectValue failed, invalid type");
         }
@@ -473,6 +534,22 @@ public enum DataFormat {
 
             case BITMAP32:
                 v = Vbitmap32.valueOf(value);
+                break;
+
+            case BITMASK8:
+                v = Vbitmask8.valueOf(value);
+                break;
+
+            case BITMASK16:
+                v = Vbitmask16.valueOf(value);
+                break;
+
+            case SCALE16:
+                v = Vscale16.valueOf(value);
+                break;
+
+            case SCALE32:
+                v = Vscale32.valueOf(value);
                 break;
 
             default:

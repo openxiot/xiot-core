@@ -8,6 +8,8 @@ import cn.geekcity.xiot.spec.definition.property.data.DataValue;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap8;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap16;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap32;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmask8;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmask16;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 
@@ -58,6 +60,7 @@ public final class ValueListCodec {
     }
 
     private static boolean isBitmap(DataValue<?> value) {
-        return value instanceof Vbitmap8 || value instanceof Vbitmap16 || value instanceof Vbitmap32;
+        return value instanceof Vbitmap8 || value instanceof Vbitmap16 || value instanceof Vbitmap32
+                || value instanceof Vbitmask8 || value instanceof Vbitmask16;
     }
 }

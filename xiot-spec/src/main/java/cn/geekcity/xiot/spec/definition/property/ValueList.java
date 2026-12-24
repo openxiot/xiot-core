@@ -4,6 +4,8 @@ import cn.geekcity.xiot.spec.definition.property.data.DataValue;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap8;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap16;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmap32;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmask8;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmask16;
 
 import java.util.List;
 
@@ -41,7 +43,8 @@ public class ValueList<T> implements ConstraintValue<T> {
     }
 
     private boolean isBitmap(DataValue<T> value) {
-        return value instanceof Vbitmap8 || value instanceof Vbitmap16 || value instanceof Vbitmap32;
+        return value instanceof Vbitmap8 || value instanceof Vbitmap16 || value instanceof Vbitmap32
+                || value instanceof Vbitmask8 || value instanceof Vbitmask16;
     }
 
     private long bitmapValue(DataValue<T> value) {
@@ -51,6 +54,14 @@ public class ValueList<T> implements ConstraintValue<T> {
 
         if (value instanceof Vbitmap16) {
             return ((Vbitmap16) value).rawValue();
+        }
+
+        if (value instanceof Vbitmask8) {
+            return ((Vbitmask8) value).rawValue();
+        }
+
+        if (value instanceof Vbitmask16) {
+            return ((Vbitmask16) value).rawValue();
         }
 
         return ((Vbitmap32) value).rawValue();

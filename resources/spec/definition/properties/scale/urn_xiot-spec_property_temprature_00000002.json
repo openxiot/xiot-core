@@ -1,0 +1,7 @@
+{
+  "type" : "urn:xiot-spec:property:temperature:00000002",
+  "description" : "temperature",
+  "format" : "scale16",
+  "access" : [],
+  "scale": 0.01
+}

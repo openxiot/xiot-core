@@ -1,0 +1,27 @@
+{
+  "type": "urn:xiot-spec:property:status-flags:00000002",
+  "description": {
+    "en-US": "Status Flags",
+    "zh-CN": "状态标志"
+  },
+  "format": "bitmask16",
+  "access": ["read", "write", "notify"],
+  "value-list": [
+    {
+      "bit": 0,
+      "description": "Power on"
+    },
+    {
+      "bit": 7,
+      "description": "Child lock"
+    },
+    {
+      "bit": 8,
+      "description": "Door open"
+    },
+    {
+      "bit": 15,
+      "description": "Fault"
+    }
+  ]
+}

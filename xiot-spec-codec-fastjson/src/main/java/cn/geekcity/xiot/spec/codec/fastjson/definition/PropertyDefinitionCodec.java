@@ -28,6 +28,10 @@ public final class PropertyDefinitionCodec {
         def.format(DataFormat.from(FastJsonUtil.getStringWithDefault(o, Spec.FORMAT, "")));
         def.access(AccessCodec.decode(o.getJSONArray(Spec.ACCESS)));
         def.unit(FastJsonUtil.getStringWithDefault(o, Spec.UNIT, null));
+        Object scale = o.get(Spec.SCALE);
+        if (scale instanceof Number) {
+            def.scale((Number) scale);
+        }
 
         switch (def.format()) {
             case COMBINATION:
@@ -57,6 +61,10 @@ public final class PropertyDefinitionCodec {
                 break;
         }
 
+        if (def.format().requiresScale() && def.scale() == null) {
+            throw new IllegalArgumentException("scale is required for format: " + def.format());
+        }
+
         return def;
     }
 
@@ -79,6 +87,10 @@ public final class PropertyDefinitionCodec {
 
         if (def.unit() != null) {
             o.put(Spec.UNIT, def.unit());
+        }
+
+        if (def.scale() != null) {
+            o.put(Spec.SCALE, def.scale());
         }
 
         if (def.element() != null) {

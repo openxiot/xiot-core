@@ -26,6 +26,7 @@ public interface Spec {
     String VALUE = "value";
     String BIT = "bit";
     String UNIT = "unit";
+    String SCALE = "scale";
     String PIID = "piid";
     String PROPERTY = "property";
     String REPEAT = "repeat";
