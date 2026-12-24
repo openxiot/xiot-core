@@ -157,10 +157,10 @@ public enum DataFormat {
             case INT16:
             case INT32:
             case SCALED16:
+            case SCALED32:
                 return "int";
 
             case INT64:
-            case SCALED32:
                 return "long";
 
             case FLOAT:
@@ -203,13 +203,13 @@ public enum DataFormat {
             case INT16:
             case INT32:
             case SCALED16:
+            case SCALED32:
                 return "Integer";
 
             case UINT32:
             case INT64:
             case TIMESTAMP:
             case BITMAP32:
-            case SCALED32:
                 return "Long";
 
             case BITMAP8:

@@ -5,7 +5,7 @@ import cn.geekcity.xiot.spec.definition.property.data.DataValue;
 import java.util.Objects;
 
 /**
- * 16-bit unsigned integer value with a scale factor declared on the property.
+ * 16-bit signed integer value with a scale factor declared on the property.
  * The raw value should be multiplied by the property's scale to get the actual value.
  */
 public class Vscaled16 extends DataValue<Integer> {

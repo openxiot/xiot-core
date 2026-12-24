@@ -103,6 +103,14 @@ public class PropertyDefinition<T> extends WithLifecycle {
         access.setScene(scene);
     }
 
+    public boolean timedWrite() {
+        return access.isTimedWrite();
+    }
+
+    public void timedWrite(boolean timedWrite) {
+        access.setTimedWrite(timedWrite);
+    }
+
     public PropertyType type() {
         return type;
     }

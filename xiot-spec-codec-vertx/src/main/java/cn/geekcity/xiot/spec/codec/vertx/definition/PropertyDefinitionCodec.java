@@ -40,6 +40,9 @@ public final class PropertyDefinitionCodec {
         def.unit(o.getString(Spec.UNIT, null));
         Object scale = o.getValue(Spec.SCALE);
         if (scale instanceof Number) {
+            if (((Number) scale).doubleValue() <= 0) {
+                throw new IllegalArgumentException("scale must be positive: " + scale);
+            }
             def.scale((Number) scale);
         }
 

@@ -5,12 +5,12 @@ import cn.geekcity.xiot.spec.definition.property.data.DataValue;
 import java.util.Objects;
 
 /**
- * 32-bit unsigned integer value with a scale factor declared on the property.
+ * 32-bit signed integer value with a scale factor declared on the property.
  * The raw value should be multiplied by the property's scale to get the actual value.
  */
-public class Vscaled32 extends DataValue<Long> {
+public class Vscaled32 extends DataValue<Integer> {
 
-    private final long value;
+    private final int value;
 
     public Vscaled32() {
         value = 0;
@@ -21,7 +21,7 @@ public class Vscaled32 extends DataValue<Long> {
     }
 
     public Vscaled32(long value) {
-        this.value = value;
+        this.value = (int) value;
     }
 
     @Override
@@ -53,11 +53,11 @@ public class Vscaled32 extends DataValue<Long> {
             return false;
         }
 
-        long minValue = ((Vscaled32) min).value;
-        long maxValue = ((Vscaled32) max).value;
-        long stepValue = ((Vscaled32) step).value;
+        int minValue = ((Vscaled32) min).value;
+        int maxValue = ((Vscaled32) max).value;
+        int stepValue = ((Vscaled32) step).value;
 
-        for (long v = minValue; v <= maxValue; v += stepValue) {
+        for (int v = minValue; v <= maxValue; v += stepValue) {
             if (v == this.value) {
                 return true;
             }
@@ -67,7 +67,7 @@ public class Vscaled32 extends DataValue<Long> {
     }
 
     @Override
-    public Long rawValue() {
+    public Integer rawValue() {
         return value;
     }
 

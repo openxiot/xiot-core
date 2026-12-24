@@ -163,6 +163,10 @@ public abstract class AbstractPropertyFtl extends SourceFtl {
         return property.scene();
     }
 
+    public boolean timedWrite() {
+        return property.timedWrite();
+    }
+
     public boolean hasDefaultValue() {
         return property.defaultValue() != null;
     }

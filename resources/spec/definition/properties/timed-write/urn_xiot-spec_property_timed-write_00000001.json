@@ -1,0 +1,6 @@
+{
+  "type": "urn:xiot-spec:property:timed-write:00000001",
+  "description": "Timed Write Property",
+  "format": "string",
+  "access": ["read", "timed-write", "notify"]
+}

@@ -145,6 +145,7 @@ public abstract class DeviceControlledCppGenerator implements FileHandler {
         boolean notifiable;
         boolean argument;
         boolean scene;
+        boolean timedWrite;
         boolean repeatedConflict;
         String comment;
         Map<String, String> descriptions = new LinkedHashMap<>();
@@ -274,6 +275,7 @@ public abstract class DeviceControlledCppGenerator implements FileHandler {
                 pm.notifiable = property.notifiable();
                 pm.argument = property.argument();
                 pm.scene = property.scene();
+                pm.timedWrite = property.timedWrite();
                 pm.comment = commentOf(property.description());
                 pm.descriptions = copyDescriptions(property.description());
                 sm.properties.add(pm);
@@ -948,11 +950,12 @@ public abstract class DeviceControlledCppGenerator implements FileHandler {
         sb.append(property.className).append("::").append(property.className).append("()\n");
         sb.append("    : ::xiot::support::PropertyControlled(IID, ::xiot::spec::PropertyType(TYPE),\n");
         sb.append("          ::xiot::spec::Access(")
-                .append(property.writable).append(", ")
+                .append(property.writable && !property.timedWrite).append(", ")
                 .append(property.readable).append(", ")
                 .append(property.notifiable).append(", ")
                 .append(property.argument).append(", ")
-                .append(property.scene).append("), ")
+                .append(property.scene).append(", ")
+                .append(property.timedWrite).append("), ")
                 .append("::xiot::spec::DataFormat::").append(property.format.name()).append(") {\n");
         sb.append(descriptionPuts(property.descriptions, "    "));
         if (property.property.unit() != null && !property.property.unit().isEmpty()) {

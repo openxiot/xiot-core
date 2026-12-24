@@ -31,6 +31,7 @@ public class PropertyDefinitionCodecTest {
         decode("/definition/properties/xiot");
         decode("/definition/properties/homekit");
         decode("/definition/properties/argument");
+        decode("/definition/properties/timed-write");
         decode("/definition/properties/bool");
         decode("/definition/properties/scale");
     }
@@ -82,15 +83,46 @@ public class PropertyDefinitionCodecTest {
         assertEquals(DataFormat.SCALED16, scaled16Definition.format());
         assertEquals(0.01, scaled16Definition.scale().doubleValue(), 0.000001);
         assertEquals(20.0, new Vscaled16(2000).rawValue() * scaled16Definition.scale().doubleValue(), 0.000001);
+        assertEquals(-5.5, new Vscaled16(-550).rawValue() * scaled16Definition.scale().doubleValue(), 0.000001);
         assertEquals(scaled16Object, PropertyDefinitionCodec.encode(scaled16Definition));
 
         File scaled32File = new File(resourcePath("/definition/properties/scale/urn_xiot-spec_property_temprature_00000003.json"));
         JsonObject scaled32Object = new JsonObject(new String(Files.readAllBytes(scaled32File.toPath())));
-        PropertyDefinition<Long> scaled32Definition = PropertyDefinitionCodec.decode(scaled32Object);
+        PropertyDefinition<Integer> scaled32Definition = PropertyDefinitionCodec.decode(scaled32Object);
         assertEquals(DataFormat.SCALED32, scaled32Definition.format());
         assertEquals(1000, scaled32Definition.scale().doubleValue(), 0.000001);
-        assertEquals(5000.0, ((Number) new Vscaled32(5).rawValue()).doubleValue() * scaled32Definition.scale().doubleValue(), 0.000001);
+        assertEquals(5000.0, new Vscaled32(5).rawValue() * scaled32Definition.scale().doubleValue(), 0.000001);
+        assertEquals(-5000.0, new Vscaled32(-5).rawValue() * scaled32Definition.scale().doubleValue(), 0.000001);
         assertEquals(scaled32Object, PropertyDefinitionCodec.encode(scaled32Definition));
+    }
+
+    @Test
+    public void testTimedWrite() {
+        JsonObject object = new JsonObject()
+                .put("type", "urn:xiot-spec:property:timed-write:00000002")
+                .put("description", "Timed Write Property")
+                .put("format", "string")
+                .put("access", new JsonArray().add("read").add("timed-write").add("notify"));
+
+        PropertyDefinition<?> definition = PropertyDefinitionCodec.decode(object);
+        assertTrue(definition.writable());
+        assertTrue(definition.timedWrite());
+        assertTrue(definition.readable());
+        assertTrue(definition.notifiable());
+        assertEquals(object, PropertyDefinitionCodec.encode(definition));
+
+        JsonObject conflict = new JsonObject()
+                .put("type", "urn:xiot-spec:property:timed-write:00000003")
+                .put("description", "Invalid Timed Write Property")
+                .put("format", "string")
+                .put("access", new JsonArray().add("write").add("timed-write"));
+
+        try {
+            PropertyDefinitionCodec.decode(conflict);
+            fail("write and timed-write are mutually exclusive");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getMessage().contains("timed-write"));
+        }
     }
 
     @Test
@@ -105,6 +137,20 @@ public class PropertyDefinitionCodecTest {
             try {
                 PropertyDefinitionCodec.decode(object);
                 fail("scale is required for format: " + format);
+            } catch (IllegalArgumentException e) {
+                assertTrue(e.getMessage().contains("scale"));
+            }
+
+            JsonObject invalidScale = new JsonObject()
+                    .put("type", "urn:xiot-spec:property:temperature:00000004")
+                    .put("description", "temperature")
+                    .put("format", format)
+                    .put("access", new JsonArray())
+                    .put("scale", 0);
+
+            try {
+                PropertyDefinitionCodec.decode(invalidScale);
+                fail("scale must be positive for format: " + format);
             } catch (IllegalArgumentException e) {
                 assertTrue(e.getMessage().contains("scale"));
             }

@@ -145,19 +145,46 @@ public final class CNaming {
     }
 
     /**
-     * read/write/notify/argument/scene -&gt; ACCESS_* 宏（read-only 为 ACCESS_READ，组合位为 RW/RN/WN/RWN）
+     * read/write/timed-write/notify/argument/scene -&gt; ACCESS_* 宏
+     * （read-only 为 ACCESS_READ，组合位为 RW/RN/WN/RWN）
      *
-     * @param writable   是否可写
+     * @param writable   是否可写（包含 timed-write）
      * @param readable   是否可读
      * @param notifiable 是否可通知
      * @param argument   是否为参数
      * @param scene      是否为场景
-     * @return ACCESS_* 宏表达式，五项全不可用时为 "0"
+     * @return ACCESS_* 宏表达式，各项全不可用时为 "0"
      */
     public static String access(boolean writable, boolean readable, boolean notifiable,
                                 boolean argument, boolean scene) {
+        return access(writable, readable, notifiable, argument, scene, false);
+    }
+
+    /**
+     * read/write/timed-write/notify/argument/scene -&gt; ACCESS_* 宏
+     *
+     * @param writable   是否可写（包含 timed-write）
+     * @param readable   是否可读
+     * @param notifiable 是否可通知
+     * @param argument   是否为参数
+     * @param scene      是否为场景
+     * @param timedWrite 是否为限时可写；true 时输出 ACCESS_TIMED_WRITE，不输出 ACCESS_WRITE
+     * @return ACCESS_* 宏表达式，各项全不可用时为 "0"
+     */
+    public static String access(boolean writable, boolean readable, boolean notifiable,
+                                boolean argument, boolean scene, boolean timedWrite) {
         String base;
-        if (readable && writable && notifiable) {
+        if (timedWrite) {
+            if (readable && notifiable) {
+                base = "ACCESS_RN";
+            } else if (readable) {
+                base = "ACCESS_READ";
+            } else if (notifiable) {
+                base = "ACCESS_NOTIFY";
+            } else {
+                base = "";
+            }
+        } else if (readable && writable && notifiable) {
             base = "ACCESS_RWN";
         } else if (readable && writable) {
             base = "ACCESS_RW";
@@ -190,6 +217,12 @@ public final class CNaming {
                 result.append(" | ");
             }
             result.append("ACCESS_SCENE");
+        }
+        if (timedWrite) {
+            if (result.length() > 0) {
+                result.append(" | ");
+            }
+            result.append("ACCESS_TIMED_WRITE");
         }
         return result.length() == 0 ? "0" : result.toString();
     }

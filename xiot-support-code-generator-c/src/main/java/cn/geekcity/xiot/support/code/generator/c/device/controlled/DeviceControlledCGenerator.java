@@ -151,7 +151,7 @@ public abstract class DeviceControlledCGenerator implements FileHandler {
         }
 
         public String access() {
-            return CNaming.access(property.writable(), property.readable(), property.notifiable(), property.argument(), property.scene());
+            return CNaming.access(property.writable() && !property.timedWrite(), property.readable(), property.notifiable(), property.argument(), property.scene(), property.timedWrite());
         }
 
         public String unit() {

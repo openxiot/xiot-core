@@ -32,7 +32,7 @@ public class ${className} extends PropertyController<${javaFormat}> {
     public static final String TYPE = "${propertyType}";
 
     public ${className}() {
-        super(IID, new PropertyType(TYPE), new Access(${writable}, ${readable}, ${notifiable}, ${argument}, ${scene}), DataFormat.${dataFormat});
+        super(IID, new PropertyType(TYPE), new Access(${accessWritable}, ${readable}, ${notifiable}, ${argument}, ${scene}, ${timedWrite}), DataFormat.${dataFormat});
 
         <#list descriptions as d>
         super.description().put("${d.name()}", "${d.value()}");

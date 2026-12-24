@@ -56,7 +56,7 @@ class ${className}(PropertyControlled[${pythonFormat}]):
         super().__init__(
             iid = self.IID,
             type_ = PropertyType(string = self.TYPE),
-            access = Access(readable=${readable}, writable=${writable}, notifiable=${notifiable}, argument=${argument}, scene=${scene}),
+            access = Access(readable=${readable}, writable=${accessWritable}, notifiable=${notifiable}, argument=${argument}, scene=${scene}, timed_write=${timedWrite}),
             fmt = DataFormat.${dataFormat}
         )
 <#list descriptions as d>

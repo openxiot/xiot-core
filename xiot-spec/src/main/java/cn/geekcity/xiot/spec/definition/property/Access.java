@@ -10,6 +10,7 @@ public class Access {
     public static final int NOTIFIABLE = 0x04;
     public static final int ARGUMENT = 0x08;
     public static final int SCENE = 0x10;
+    public static final int TIMED_WRITE = 0x20;
 
     private int value;
 
@@ -17,19 +18,28 @@ public class Access {
     }
 
     public Access(boolean writable, boolean readable, boolean notifiable) {
-        this(writable, readable, notifiable, false, false);
+        this(writable, readable, notifiable, false, false, false);
     }
 
     public Access(boolean writable, boolean readable, boolean notifiable, boolean argument, boolean scene) {
+        this(writable, readable, notifiable, argument, scene, false);
+    }
+
+    public Access(boolean writable, boolean readable, boolean notifiable, boolean argument, boolean scene, boolean timedWrite) {
         setWritable(writable);
         setReadable(readable);
         setNotifiable(notifiable);
         setArgument(argument);
         setScene(scene);
+        setTimedWrite(timedWrite);
     }
 
     public boolean isWritable() {
-        return ((value & WRITABLE) == WRITABLE);
+        return ((value & (WRITABLE | TIMED_WRITE)) != 0);
+    }
+
+    public boolean isTimedWrite() {
+        return ((value & TIMED_WRITE) == TIMED_WRITE);
     }
 
     public boolean isReadable() {
@@ -50,10 +60,21 @@ public class Access {
 
     public int setWritable(boolean settable) {
         if (settable) {
-            value = (value | WRITABLE);
+            value = (value | WRITABLE) & ~TIMED_WRITE;
         }
         else {
-            value = (value & ~WRITABLE);
+            value = (value & ~(WRITABLE | TIMED_WRITE));
+        }
+
+        return value;
+    }
+
+    public int setTimedWrite(boolean timedWrite) {
+        if (timedWrite) {
+            value = (value | TIMED_WRITE) & ~WRITABLE;
+        }
+        else {
+            value = (value & ~TIMED_WRITE);
         }
 
         return value;
@@ -105,6 +126,8 @@ public class Access {
 
     public static Access valueOf(List<String> list) {
         Access access = new Access();
+        boolean write = false;
+        boolean timedWrite = false;
 
         for (String v : list) {
             switch (v) {
@@ -113,7 +136,11 @@ public class Access {
                     break;
 
                 case "write":
-                    access.setWritable(true);
+                    write = true;
+                    break;
+
+                case "timed-write":
+                    timedWrite = true;
                     break;
 
                 case "notify":
@@ -133,6 +160,18 @@ public class Access {
             }
         }
 
+        if (write && timedWrite) {
+            throw new IllegalArgumentException("write and timed-write are mutually exclusive");
+        }
+
+        if (write) {
+            access.setWritable(true);
+        }
+
+        if (timedWrite) {
+            access.setTimedWrite(true);
+        }
+
         return access;
     }
 
@@ -143,7 +182,10 @@ public class Access {
             array.add("read");
         }
 
-        if (isWritable()) {
+        if (isTimedWrite()) {
+            array.add("timed-write");
+        }
+        else if (isWritable()) {
             array.add("write");
         }
 
@@ -164,6 +206,9 @@ public class Access {
 
     public static Access valueOf(int value) {
         Access type = new Access();
+        if ((value & TIMED_WRITE) == TIMED_WRITE) {
+            value = value & ~WRITABLE;
+        }
         type.value = value;
         return type;
     }

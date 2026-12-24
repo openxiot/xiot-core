@@ -99,6 +99,10 @@ public abstract class AbstractPropertyGroupFtl {
         return property.scene();
     }
 
+    public boolean timedWrite() {
+        return property.timedWrite();
+    }
+
     public List<DescriptionFtl> descriptions() {
         return DescriptionFtl.from(property.description());
     }
