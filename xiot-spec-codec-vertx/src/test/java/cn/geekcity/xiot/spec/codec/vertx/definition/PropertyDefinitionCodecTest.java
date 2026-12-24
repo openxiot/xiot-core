@@ -5,8 +5,8 @@ import cn.geekcity.xiot.spec.definition.property.data.DataFormat;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmask8;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbitmask16;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vbool;
-import cn.geekcity.xiot.spec.definition.property.data.value.Vscale16;
-import cn.geekcity.xiot.spec.definition.property.data.value.Vscale32;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vscaled16;
+import cn.geekcity.xiot.spec.definition.property.data.value.Vscaled32;
 import cn.geekcity.xiot.spec.definition.property.data.value.Vuint16;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
@@ -76,26 +76,26 @@ public class PropertyDefinitionCodecTest {
         assertEquals(20.0, new Vuint16(200).rawValue() * uint16Definition.scale().doubleValue(), 0.000001);
         assertEquals(uint16Object, PropertyDefinitionCodec.encode(uint16Definition));
 
-        File scale16File = new File(resourcePath("/definition/properties/scale/urn_xiot-spec_property_temprature_00000002.json"));
-        JsonObject scale16Object = new JsonObject(new String(Files.readAllBytes(scale16File.toPath())));
-        PropertyDefinition<Integer> scale16Definition = PropertyDefinitionCodec.decode(scale16Object);
-        assertEquals(DataFormat.SCALE16, scale16Definition.format());
-        assertEquals(0.01, scale16Definition.scale().doubleValue(), 0.000001);
-        assertEquals(20.0, new Vscale16(2000).rawValue() * scale16Definition.scale().doubleValue(), 0.000001);
-        assertEquals(scale16Object, PropertyDefinitionCodec.encode(scale16Definition));
+        File scaled16File = new File(resourcePath("/definition/properties/scale/urn_xiot-spec_property_temprature_00000002.json"));
+        JsonObject scaled16Object = new JsonObject(new String(Files.readAllBytes(scaled16File.toPath())));
+        PropertyDefinition<Integer> scaled16Definition = PropertyDefinitionCodec.decode(scaled16Object);
+        assertEquals(DataFormat.SCALED16, scaled16Definition.format());
+        assertEquals(0.01, scaled16Definition.scale().doubleValue(), 0.000001);
+        assertEquals(20.0, new Vscaled16(2000).rawValue() * scaled16Definition.scale().doubleValue(), 0.000001);
+        assertEquals(scaled16Object, PropertyDefinitionCodec.encode(scaled16Definition));
 
-        File scale32File = new File(resourcePath("/definition/properties/scale/urn_xiot-spec_property_temprature_00000003.json"));
-        JsonObject scale32Object = new JsonObject(new String(Files.readAllBytes(scale32File.toPath())));
-        PropertyDefinition<Long> scale32Definition = PropertyDefinitionCodec.decode(scale32Object);
-        assertEquals(DataFormat.SCALE32, scale32Definition.format());
-        assertEquals(1000, scale32Definition.scale().doubleValue(), 0.000001);
-        assertEquals(5000.0, ((Number) new Vscale32(5).rawValue()).doubleValue() * scale32Definition.scale().doubleValue(), 0.000001);
-        assertEquals(scale32Object, PropertyDefinitionCodec.encode(scale32Definition));
+        File scaled32File = new File(resourcePath("/definition/properties/scale/urn_xiot-spec_property_temprature_00000003.json"));
+        JsonObject scaled32Object = new JsonObject(new String(Files.readAllBytes(scaled32File.toPath())));
+        PropertyDefinition<Long> scaled32Definition = PropertyDefinitionCodec.decode(scaled32Object);
+        assertEquals(DataFormat.SCALED32, scaled32Definition.format());
+        assertEquals(1000, scaled32Definition.scale().doubleValue(), 0.000001);
+        assertEquals(5000.0, ((Number) new Vscaled32(5).rawValue()).doubleValue() * scaled32Definition.scale().doubleValue(), 0.000001);
+        assertEquals(scaled32Object, PropertyDefinitionCodec.encode(scaled32Definition));
     }
 
     @Test
     public void testScaleRequired() {
-        for (String format : new String[]{"scale16", "scale32"}) {
+        for (String format : new String[]{"scaled16", "scaled32"}) {
             JsonObject object = new JsonObject()
                     .put("type", "urn:xiot-spec:property:temperature:00000004")
                     .put("description", "temperature")

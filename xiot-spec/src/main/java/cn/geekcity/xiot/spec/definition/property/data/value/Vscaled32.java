@@ -8,19 +8,19 @@ import java.util.Objects;
  * 32-bit unsigned integer value with a scale factor declared on the property.
  * The raw value should be multiplied by the property's scale to get the actual value.
  */
-public class Vscale32 extends DataValue<Long> {
+public class Vscaled32 extends DataValue<Long> {
 
     private final long value;
 
-    public Vscale32() {
+    public Vscaled32() {
         value = 0;
     }
 
-    public Vscale32(int value) {
+    public Vscaled32(int value) {
         this.value = value;
     }
 
-    public Vscale32(long value) {
+    public Vscaled32(long value) {
         this.value = value;
     }
 
@@ -30,7 +30,7 @@ public class Vscale32 extends DataValue<Long> {
             return false;
         }
 
-        Vscale32 v = (Vscale32) maxValue;
+        Vscaled32 v = (Vscaled32) maxValue;
 
         return this.value <= v.value;
     }
@@ -41,8 +41,8 @@ public class Vscale32 extends DataValue<Long> {
             return false;
         }
 
-        Vscale32 min = (Vscale32) minValue;
-        Vscale32 max = (Vscale32) maxValue;
+        Vscaled32 min = (Vscaled32) minValue;
+        Vscaled32 max = (Vscaled32) maxValue;
 
         return this.value >= min.value && this.value <= max.value;
     }
@@ -53,9 +53,9 @@ public class Vscale32 extends DataValue<Long> {
             return false;
         }
 
-        long minValue = ((Vscale32) min).value;
-        long maxValue = ((Vscale32) max).value;
-        long stepValue = ((Vscale32) step).value;
+        long minValue = ((Vscaled32) min).value;
+        long maxValue = ((Vscaled32) max).value;
+        long stepValue = ((Vscaled32) step).value;
 
         for (long v = minValue; v <= maxValue; v += stepValue) {
             if (v == this.value) {
@@ -71,21 +71,21 @@ public class Vscale32 extends DataValue<Long> {
         return value;
     }
 
-    public static Vscale32 valueOf(Object value) {
+    public static Vscaled32 valueOf(Object value) {
         if (value instanceof Byte) {
-            return new Vscale32((Byte) value);
+            return new Vscaled32((Byte) value);
         }
 
         if (value instanceof Short) {
-            return new Vscale32((Short) value);
+            return new Vscaled32((Short) value);
         }
 
         if (value instanceof Integer) {
-            return new Vscale32((Integer) value);
+            return new Vscaled32((Integer) value);
         }
 
         if (value instanceof Long) {
-            return new Vscale32((Long) value);
+            return new Vscaled32((Long) value);
         }
 
         return null;
@@ -106,7 +106,7 @@ public class Vscale32 extends DataValue<Long> {
             return false;
         }
 
-        Vscale32 v = (Vscale32) o;
+        Vscaled32 v = (Vscaled32) o;
         return value == v.value;
     }
 

@@ -32,8 +32,8 @@ public enum DataFormat {
 
     BITMASK8("bitmask8"),
     BITMASK16("bitmask16"),
-    SCALE16("scale16"),
-    SCALE32("scale32"),
+    SCALED16("scaled16"),
+    SCALED32("scaled32"),
     ;
 
     private static final String TAG = "DataFormat";
@@ -49,7 +49,7 @@ public enum DataFormat {
     }
 
     public boolean requiresScale() {
-        return this == SCALE16 || this == SCALE32;
+        return this == SCALED16 || this == SCALED32;
     }
 
     public static DataFormat from(String s) throws IllegalArgumentException {
@@ -124,11 +124,11 @@ public enum DataFormat {
             case BITMASK16:
                 return (value.getClass() == Vbitmask16.class);
 
-            case SCALE16:
-                return (value.getClass() == Vscale16.class);
+            case SCALED16:
+                return (value.getClass() == Vscaled16.class);
 
-            case SCALE32:
-                return (value.getClass() == Vscale32.class);
+            case SCALED32:
+                return (value.getClass() == Vscaled32.class);
 
             default:
                 break;
@@ -156,11 +156,11 @@ public enum DataFormat {
             case INT8:
             case INT16:
             case INT32:
-            case SCALE16:
+            case SCALED16:
                 return "int";
 
             case INT64:
-            case SCALE32:
+            case SCALED32:
                 return "long";
 
             case FLOAT:
@@ -202,14 +202,14 @@ public enum DataFormat {
             case INT8:
             case INT16:
             case INT32:
-            case SCALE16:
+            case SCALED16:
                 return "Integer";
 
             case UINT32:
             case INT64:
             case TIMESTAMP:
             case BITMAP32:
-            case SCALE32:
+            case SCALED32:
                 return "Long";
 
             case BITMAP8:
@@ -299,11 +299,11 @@ public enum DataFormat {
             case BITMASK16:
                 return Vbitmask16.class;
 
-            case SCALE16:
-                return Vscale16.class;
+            case SCALED16:
+                return Vscaled16.class;
 
-            case SCALE32:
-                return Vscale32.class;
+            case SCALED32:
+                return Vscaled32.class;
 
             default:
                 throw new RuntimeException("DataFormat invalid");
@@ -331,8 +331,8 @@ public enum DataFormat {
             case BITMAP32:
             case BITMASK8:
             case BITMASK16:
-            case SCALE16:
-            case SCALE32:
+            case SCALED16:
+            case SCALED32:
                 v = Long.valueOf(string);
                 break;
 
@@ -445,12 +445,12 @@ public enum DataFormat {
                 v = new Vbitmask16();
                 break;
 
-            case SCALE16:
-                v = new Vscale16();
+            case SCALED16:
+                v = new Vscaled16();
                 break;
 
-            case SCALE32:
-                v = new Vscale32();
+            case SCALED32:
+                v = new Vscaled32();
                 break;
 
             default:
@@ -544,12 +544,12 @@ public enum DataFormat {
                 v = Vbitmask16.valueOf(value);
                 break;
 
-            case SCALE16:
-                v = Vscale16.valueOf(value);
+            case SCALED16:
+                v = Vscaled16.valueOf(value);
                 break;
 
-            case SCALE32:
-                v = Vscale32.valueOf(value);
+            case SCALED32:
+                v = Vscaled32.valueOf(value);
                 break;
 
             default:

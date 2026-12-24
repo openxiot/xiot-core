@@ -8,19 +8,19 @@ import java.util.Objects;
  * 16-bit unsigned integer value with a scale factor declared on the property.
  * The raw value should be multiplied by the property's scale to get the actual value.
  */
-public class Vscale16 extends DataValue<Integer> {
+public class Vscaled16 extends DataValue<Integer> {
 
     private final int value;
 
-    public Vscale16() {
+    public Vscaled16() {
         value = 0;
     }
 
-    public Vscale16(int value) {
+    public Vscaled16(int value) {
         this.value = value;
     }
 
-    public Vscale16(long value) {
+    public Vscaled16(long value) {
         this.value = (int) value;
     }
 
@@ -30,7 +30,7 @@ public class Vscale16 extends DataValue<Integer> {
             return false;
         }
 
-        Vscale16 v = (Vscale16) maxValue;
+        Vscaled16 v = (Vscaled16) maxValue;
 
         return this.value <= v.value;
     }
@@ -41,11 +41,11 @@ public class Vscale16 extends DataValue<Integer> {
             return false;
         }
 
-        Vscale16 min = (Vscale16) minValue;
-        Vscale16 max = (Vscale16) maxValue;
+        Vscaled16 min = (Vscaled16) minValue;
+        Vscaled16 max = (Vscaled16) maxValue;
 
         if (this.value < min.value || this.value > max.value) {
-            System.out.println("Vscale16.validate failed: " + value + " min: " + minValue + " max: " + maxValue);
+            System.out.println("Vscaled16.validate failed: " + value + " min: " + minValue + " max: " + maxValue);
             return false;
         }
 
@@ -58,9 +58,9 @@ public class Vscale16 extends DataValue<Integer> {
             return false;
         }
 
-        int minValue = ((Vscale16) min).value;
-        int maxValue = ((Vscale16) max).value;
-        int stepValue = ((Vscale16) step).value;
+        int minValue = ((Vscaled16) min).value;
+        int maxValue = ((Vscaled16) max).value;
+        int stepValue = ((Vscaled16) step).value;
 
         for (int v = minValue; v <= maxValue; v += stepValue) {
             if (v == this.value) {
@@ -68,7 +68,7 @@ public class Vscale16 extends DataValue<Integer> {
             }
         }
 
-        System.out.println("Vscale16.validate failed: " + value + " min: " + minValue + " max: " + maxValue + " step: " + step);
+        System.out.println("Vscaled16.validate failed: " + value + " min: " + minValue + " max: " + maxValue + " step: " + step);
 
         return false;
     }
@@ -78,21 +78,21 @@ public class Vscale16 extends DataValue<Integer> {
         return value;
     }
 
-    public static Vscale16 valueOf(Object value) {
+    public static Vscaled16 valueOf(Object value) {
         if (value instanceof Byte) {
-            return new Vscale16((Byte) value);
+            return new Vscaled16((Byte) value);
         }
 
         if (value instanceof Short) {
-            return new Vscale16((Short) value);
+            return new Vscaled16((Short) value);
         }
 
         if (value instanceof Integer) {
-            return new Vscale16((Integer) value);
+            return new Vscaled16((Integer) value);
         }
 
         if (value instanceof Long) {
-            return new Vscale16((Long) value);
+            return new Vscaled16((Long) value);
         }
 
         return null;
@@ -113,7 +113,7 @@ public class Vscale16 extends DataValue<Integer> {
             return false;
         }
 
-        Vscale16 v = (Vscale16) o;
+        Vscaled16 v = (Vscaled16) o;
         return value == v.value;
     }
 
